@@ -44,7 +44,7 @@ NOTE: L'agent Console réserve la plage d'UID et de GID de 19000 à 19200. Cette
 
 NetApp Console local deployment utilise un espace d'adressage fixe pour la communication inter-services. Les plages d'adresses IP 10.42.0.0/16 et 10.43.0.0/16 sont utilisées pour le réseau interne. Avant de déployer Console local deployment, assurez-vous que ces plages d'adresses IP ne sont pas attribuées à d'autres machines virtuelles, plages DHCP, enregistrements DNS ou pools VIP d'équilibreur de charge sur les VLANs mis à disposition pour Console local deployment.
 
-Consultez l'article de la base de connaissances Agent IP conflict with existing network pour obtenir des instructions sur la façon de modifier l'adresse IP des interfaces de l'agent.
+link:https://kb.netapp.com/Cloud/ncds/ncld/ncld_kbs/What_are_the_IP_ranges_NetApp_Console_Local_reserves_for_Kubernetes["Découvrez comment modifier l'adresse IP des interfaces de la machine virtuelle."^]
 
 Hyperviseur:: Un hyperviseur bare metal ou hébergé, certifié pour exécuter un système d'exploitation pris en charge, est requis.
 

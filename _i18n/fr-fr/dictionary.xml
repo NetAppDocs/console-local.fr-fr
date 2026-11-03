@@ -457,7 +457,6 @@
   <block id="6fc0cd97e3282b970c695d7dbeebf3f2" category="list-text">vSphere 7.0u3 ou supérieur, avec une version matérielle virtuelle 19 ou supérieure</block>
   <block id="fea0f702d4271201382c08e403cebafd" category="admonition">L'agent Console réserve la plage d'UID et de GID de 19000 à 19200. Cette plage est fixe et ne peut pas être modifiée. Si un logiciel tiers sur votre hôte utilise des UID ou des GID dans cette plage, l'installation de l'agent échouera. NetApp recommande d'utiliser un hôte exempt de logiciels tiers afin d'éviter tout conflit.</block>
   <block id="e19ab56fe7d068f23f59ec27ff41af1f" category="paragraph">NetApp Console local deployment utilise un espace d'adressage fixe pour la communication inter-services. Les plages d'adresses IP 10.42.0.0/16 et 10.43.0.0/16 sont utilisées pour le réseau interne. Avant de déployer Console local deployment, assurez-vous que ces plages d'adresses IP ne sont pas attribuées à d'autres machines virtuelles, plages DHCP, enregistrements DNS ou pools VIP d'équilibreur de charge sur les VLANs mis à disposition pour Console local deployment.</block>
-  <block id="7f8d694395341d127a68a60f906b9eb5" category="paragraph">Consultez l'article de la base de connaissances Agent IP conflict with existing network pour obtenir des instructions sur la façon de modifier l'adresse IP des interfaces de l'agent.</block>
   <block id="1b21b0d71706897b69f108572c444d40" category="list-text">Hyperviseur</block>
   <block id="06cfdcafd69514150ade31a714fa78db" category="list-text">Un hyperviseur bare metal ou hébergé, certifié pour exécuter un système d'exploitation pris en charge, est requis.</block>
   <block id="96c5b00de0b07499da2e803348fefa3a" category="list-text">[[podman-versions]]Configuration requise pour le système d'exploitation et les conteneurs</block>
@@ -3419,7 +3418,6 @@
   <block id="69c0257b1ba8a3ba7687d4f7a9883d7f" category="list-text">Configurez les canaux de notification par e-mail et webhook afin que les alertes parviennent aux bonnes équipes lorsque les conditions de stockage changent. Les webhooks s’intègrent à vos outils de surveillance et de gestion des incidents existants.</block>
   <block id="00c24ecc0e9a6f1c6a5202f40e8c96c1" category="paragraph">Le déploiement local de la console prend en charge les clusters ONTAP sur site ainsi que NetApp Backup and Recovery. Il s’intègre à Active Directory pour l’authentification fédérée et prend en charge l’authentification multifacteur pour les utilisateurs locaux.</block>
   <block id="be6ca74d1ea996c7c4fe59d3f22d39a4" category="paragraph">Le déploiement local sur console est parfaitement adapté aux organisations disposant de vastes environnements ONTAP sur site qui nécessitent un provisionnement basé sur des politiques, des contrôles de conformité automatisés et une souveraineté des données totale.</block>
-  <block id="70b86d6aa7fb00fd1d760b33b8607159" category="inline-link-macro">Découvrez le déploiement local de la NetApp Console^.</block>
   <block id="0161e3d40bdbea6ca6998c8c60165b33" category="section-title">Comparaison des fonctionnalités</block>
   <block id="21021ea0e52be8e9c599f4dff41e5be0" category="cell">Fonctionnalité</block>
   <block id="23dad8eedc041cc12dbd56726f7f5a94" category="cell">Oui (nécessite l’agent Console)</block>
@@ -3455,7 +3453,6 @@
   <block id="5d888c34f4251b9bdd3ba8412b69ff87" category="cell">Abonnements Marketplace et utilisation de votre propre licence</block>
   <block id="c7eca4d9dd171fc4b4a21c3425a47aa6" category="cell">Apportez votre propre licence</block>
   <block id="5ceffe99385ecce35b5a538a16ca57cb" category="paragraph"><block ref="dc7c11e9da585b9fa1e35ca44da95ccc" category="inline-link-rx"></block>.</block>
-  <block id="f64bf1d04df251b82d06554b478f9ae4" category="paragraph"><block ref="f64bf1d04df251b82d06554b478f9ae4" category="inline-link-macro-rx"></block></block>
   <block id="955bb7127a670884e7aac906d810238a" category="sidebar">Référence de l'API de déploiement local de la console</block>
   <block id="7886cf4f03a683503e8235a0eef59e73" category="list-text">*Anthropic* pour les modèles Claude d'Anthropic.</block>
   <block id="dc666edc3ed6edcb6babcae67d26fcd2" category="list-text">Téléchargez le logiciel de déploiement local de la Console à partir du <block ref="5574d9b8352359225831a51c7e6c17ee" category="inline-link-macro-rx"></block>.</block>
@@ -3744,4 +3741,8 @@
   <block id="73d0a6de3953116536b1666d0db7c78a" category="list-text">Sélectionnez un modèle dans la liste.</block>
   <block id="f646c307a4396cd41f6593ce84be57d7" category="list-text">Vérifiez la configuration, puis sélectionnez *Enregistrer*.</block>
   <block id="26033ba1ab8ce1319bdb0de963d1cdcc" category="paragraph">Vérifiez le type de fournisseur, l'URL du point de terminaison, la clé API et le modèle sélectionné avant d'enregistrer la configuration.</block>
+  <block id="81d1e7a3b14de10c56b06058647a18fc" category="inline-link-macro">Découvrez comment modifier l'adresse IP des interfaces de la machine virtuelle.</block>
+  <block id="91e8c43ac47611ef9752c24803152f9b" category="paragraph"><block ref="91e8c43ac47611ef9752c24803152f9b" category="inline-link-macro-rx"></block></block>
+  <block id="52ae244e9f2a39b24f6e7062c06f1548" category="inline-link-macro">Découvrez le déploiement local de NetApp Console.</block>
+  <block id="a8f4a115cb2472a4344e18b6a59c28a7" category="paragraph"><block ref="a8f4a115cb2472a4344e18b6a59c28a7" category="inline-link-macro-rx"></block></block>
 </blocks>
