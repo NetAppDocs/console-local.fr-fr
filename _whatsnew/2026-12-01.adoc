@@ -43,13 +43,13 @@ Vous pouvez désormais activer un utilisateur administrateur local pour conserve
 
 ==== Acheminer le trafic sortant via un proxy
 
-Vous pouvez désormais configurer un serveur proxy explicite ou transparent afin que le trafic Internet sortant provenant du déploiement local de NetApp Console respecte les politiques réseau de votre organisation. https://docs.netapp.com/us-en/console-local/task-proxy-configure.html["Découvrez la configuration d'un serveur proxy"^].
+Vous pouvez désormais configurer un serveur proxy explicite ou transparent pour le trafic Internet sortant du déploiement local de NetApp Console afin que ce trafic respecte les politiques réseau de votre organisation. https://docs.netapp.com/us-en/console-local/task-proxy-configure.html["Découvrez la configuration d'un serveur proxy"^].
 
 
 
 ==== Protégez les connexions avec un certificat signé par une autorité de certification
 
-Vous pouvez désormais installer un certificat HTTPS signé par une autorité de certification pour le déploiement local de NetApp Console afin que les connexions respectent les politiques de sécurité de votre organisation. https://docs.netapp.com/us-en/console-local/task-install-ca-cert.html["Découvrez les certificats HTTPS signés par une autorité de certification"^].
+Vous pouvez désormais installer un certificat signé par une autorité de certification pour le déploiement local de NetApp Console et respecter les politiques de sécurité de votre organisation. https://docs.netapp.com/us-en/console-local/task-install-ca-cert.html["Découvrez les certificats HTTPS signés par une autorité de certification"^].
 
 
 
@@ -71,15 +71,15 @@ Vous pouvez désormais exporter les journaux d'audit du déploiement local de Ne
 
 
 
-==== Modifiez le moment où AutoSupport envoie des journaux et des alertes à NetApp Support
+==== Activer AutoSupport et envoyer les journaux à NetApp Support
 
-Vous pouvez désormais consulter les paramètres de AutoSupport dans le déploiement local de NetApp Console et modifier le moment où il envoie les journaux et les alertes du système de stockage au support NetApp. AutoSupport est activé par défaut. https://docs.netapp.com/us-en/console-local/task-autosupport-enable.html["Découvrez la configuration de AutoSupport"^].
+AutoSupport est désormais disponible et activé par défaut. Vous pouvez l’activer ou le désactiver et choisir le jour de la semaine et l’heure auxquels les journaux sont envoyés à NetApp Support. Vous pouvez également envoyer un message AutoSupport à la demande https://docs.netapp.com/us-en/console-local/task-autosupport-enable.html["Découvrez la configuration de AutoSupport"^].
 
 
 
 ==== Déplacez les connexions hors des ports entrants bloqués avant la mise à niveau
 
-La version 5.1.0 bloque tout le trafic entrant vers le déploiement local de NetApp Console, sauf sur les ports TCP 22, 443 et 6443. Les intégrations qui utilisent d'autres ports, comme le port TCP 9083 pour l'interface web, cessent de fonctionner après l'installation ou la mise à niveau. Déplacez-les donc vers un port autorisé, tel que HTTPS sur le port 443, avant d'effectuer la mise à niveau https://docs.netapp.com/us-en/console-local/reference-ports-on-prem.html["Découvrez les ports réseau pour le déploiement local de NetApp Console"^].
+La version 5.1.0 bloque tout le trafic entrant vers le déploiement local de NetApp Console, sauf sur les ports TCP 22, 443 et 6443. Les intégrations qui utilisent d'autres ports, comme le port TCP 9083 pour l'interface Web, cessent de fonctionner après l'installation ou la mise à niveau. Déplacez-les donc vers un port autorisé, comme le port HTTPS 443, avant la mise à niveau. Le fait de ne laisser ouverts que les ports strictement nécessaires améliore considérablement votre niveau de sécurité https://docs.netapp.com/us-en/console-local/reference-ports-on-prem.html["Découvrez les ports réseau pour le déploiement local de NetApp Console"^].
 
 
 
@@ -89,9 +89,9 @@ Vous pouvez désormais déplacer vos clusters, utilisateurs et paramètres Activ
 
 
 
-==== Choisissez une taille de déploiement et augmentez-la ultérieurement
+==== Choisissez un déploiement en fonction de la taille de votre patrimoine NetApp
 
-Vous pouvez désormais choisir une taille de déploiement Petite, Moyenne ou Grande lors de l’installation du déploiement local de NetApp Console, en fonction du nombre de systèmes de stockage que vous prévoyez de gérer. Vous pouvez augmenter la taille à mesure que votre environnement se développe, mais vous ne pouvez pas revenir à une taille inférieure. https://docs.netapp.com/us-en/console-local/task-install-console-local-ova.html["Découvrez comment installer à partir d’un fichier OVA"^] et https://docs.netapp.com/us-en/console-local/task-console-local-increase-vm-size.html["Découvrez comment augmenter la taille de la machine virtuelle"^].
+Vous pouvez désormais choisir une taille de déploiement Petite, Moyenne ou Grande (Aperçu) lors de l’installation du déploiement local de NetApp Console, en fonction du nombre de systèmes de stockage que vous prévoyez de gérer. Vous pouvez augmenter la taille à mesure que votre environnement se développe, mais vous ne pouvez pas revenir à une taille inférieure. https://docs.netapp.com/us-en/console-local/task-install-console-local-ova.html["Découvrez comment installer à partir d’un fichier OVA"^] et https://docs.netapp.com/us-en/console-local/task-console-local-increase-vm-size.html["Découvrez comment augmenter la taille de la machine virtuelle"^].
 
 
 
