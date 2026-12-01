@@ -40,6 +40,8 @@ Collectez les informations suivantes afin de pouvoir connecter le déploiement l
 
 Assurez-vous que le déploiement local de Console peut accéder à votre instance Unified Manager et à vos clusters.
 
+Assurez-vous que le nombre de systèmes dans Unified Manager est inférieur à la limite correspondant à la taille de votre déploiement local de Console. link:task-console-local-increase-vm-size.html["Découvrez les tailles de déploiement"].
+
 Le déploiement local de Console prend en charge la migration depuis Unified Manager 9.13 ou version ultérieure, ainsi que la migration des clusters exécutant ONTAP 9.12 ou version ultérieure.
 
 
@@ -72,7 +74,7 @@ Le déploiement local de Console se connecte à Unified Manager et détecte les 
 +
 Si la découverte échoue et que vous quittez l'assistant, sélectionnez *Rediscover* pour l'exécution dans le tableau *Migration* afin de redécouvrir les ressources.
 
-. Sur la page *Vérifier et valider les ressources*, examinez chaque section et mettez à jour les sélections si nécessaire. Par défaut, le déploiement local de Console sélectionne toutes les ressources éligibles.
+. Sur la page *Vérifier et valider les ressources*, examinez chaque section et mettez à jour les sélections si nécessaire. Par défaut, le déploiement local de Console sélectionne toutes les ressources éligibles. Si le nombre de systèmes dans Unified Manager atteint la limite correspondant à la taille de votre déploiement local de Console, l’assistant affiche une erreur.
 +
 .. Dans *Clusters*, saisissez le mot de passe administrateur ONTAP pour chaque cluster que vous souhaitez migrer. Le nom d'utilisateur est défini par défaut sur `admin`. Si le nom d'utilisateur est vide, saisissez-le. Décochez la case à cocher de tout cluster que vous ne souhaitez pas migrer.
 +
