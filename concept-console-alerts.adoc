@@ -29,6 +29,19 @@ Utilisez les alertes dans le déploiement local de NetApp Console pour :
 
 
 
+[[alerts-and-events]]
+== Alertes et événements
+
+Le déploiement local de Console distingue deux types de signaux :
+
+* Les *alertes* sont des conditions avec état dont le cycle de vie va de l’ouverture à la résolution, comme un volume approchant un seuil de capacité. Une alerte reste active jusqu’à ce que la condition sous-jacente disparaisse ou que vous la résolviez. Résoudre une alerte ferme cette instance d’alerte ; cela ne déplace pas l’alerte vers le flux d’événements.
+* Les *événements* sont des occurrences ponctuelles et discrètes, sans état ouvert ni résolu, comme le démarrage, la fin ou l'échec d'une tâche de sauvegarde. Un suivi peut être nécessaire pour un événement, mais il n'y a rien à fermer ni à résoudre sur la page Événements.
+
+
+link:concept-alert-event-rules.html["Découvrez les moniteurs d'alertes et d'événements"] et link:task-console-events-monitor.html["Découvrez la page Événements"].
+
+
+
 [[alert-severity-and-impact-areas]]
 == Niveau de gravité de l'alerte et zones d'impact
 
@@ -45,7 +58,7 @@ Chaque alerte comprend un niveau de gravité et une zone d'impact :
 
 * *Les alertes ONTAP* proviennent du système de gestion des événements ONTAP (EMS) sur les clusters sur site découverts par le déploiement local de Console, ainsi que des métriques de surveillance collectées à partir d’ONTAP. link:https://docs.netapp.com/us-en/ontap-ems/acp-auto-events.html["En savoir plus sur le ONTAP EMS et les alertes disponibles."^]
 * *NetApp Backup and Recovery* les alertes proviennent des actions de sauvegarde et de restauration. link:https://docs.netapp.com/us-en/data-services-backup-recovery/reference-audit-actions.html["En savoir plus sur les alertes NetApp Backup and Recovery."^]
-* Vos autorisations déterminent les flottes que vous pouvez consulter. Limitez la vue à l'ensemble de l'organisation, à une flotte spécifique ou à un système individuel. L'onglet *Systems health* affiche l'état de chaque système et l'onglet *Alerts* affiche la liste actuelle des alertes pour la zone sélectionnée.
+* Vos autorisations déterminent les flottes que vous pouvez consulter. Dans le sélecteur de portée, choisissez *Toutes* ou une flotte spécifique. La portée s'applique aux onglets *Alertes*, *Événements* et *État du système*.
 * L'exportation CSV reflète la portée actuelle, le texte de recherche et les filtres.
 
 
@@ -54,7 +67,9 @@ Chaque alerte comprend un niveau de gravité et une zone d'impact :
 [[notification-rules]]
 == Règles de notification
 
-Créez des règles de notification pour déterminer quelles alertes génèrent des notifications et qui les reçoit. Une règle de notification possède les caractéristiques suivantes :
+Créez des règles de notification d'alerte pour déterminer quelles alertes génèrent des notifications et qui les reçoit. Une règle de notification possède les caractéristiques suivantes :
+
+Les administrateurs de stockage peuvent consulter, créer, modifier et supprimer les règles de notification d'alerte. Les utilisateurs consultant le stockage peuvent visualiser les notifications, mais ne peuvent pas gérer les règles de notification d'alerte. link:reference-iam-storage-roles.html["Découvrez les autorisations liées aux rôles de stockage"].
 
 * Il fait correspondre les alertes au service (comme la gestion ONTAP ou NetApp Backup and Recovery), à la gravité, à la zone d'impact et au système cible.
 * Pour l'envoi d'e-mails, il envoie des notifications aux utilisateurs disposant des rôles d'accès spécifiés. Pour l'envoi par webhook, il envoie les données d'alerte au point de terminaison configuré ; l'accès à ces données est contrôlé par l'application destinataire, et non par le déploiement local de Console.
@@ -62,12 +77,17 @@ Créez des règles de notification pour déterminer quelles alertes génèrent d
 * Il est possible de la désactiver pendant une fenêtre de maintenance planifiée afin de supprimer les alertes attendues.
 
 
-Le déploiement local de la Console inclut une règle de notification par défaut qui est active immédiatement après l'installation. La règle par défaut surveille tous les services et systèmes pour les alertes de gravité critique et délivre les notifications uniquement au Centre de notifications de la Console—aucun envoi par e-mail ou webhook n'est configuré tant que vous ne l'avez pas mis en place. Vous pouvez consulter et ajuster cette règle, et créer des règles personnalisées adaptées à votre environnement.
+Le déploiement local de Console inclut une règle de notification par défaut active immédiatement après l'installation. La règle par défaut surveille tous les services pour les alertes de gravité critique et envoie les notifications uniquement au Console Notification Center ; aucun envoi par e-mail ou webhook n'est configuré tant que vous ne l'avez pas configuré. Vous pouvez consulter et ajuster cette règle, et créer des règles personnalisées adaptées à votre environnement.
 
 Les alertes de niveau Info sont visibles sur la page Alertes, mais ne sont pas envoyées par notification à moins que vous ne créiez explicitement une règle incluant le niveau de gravité Info.
 
 .Informations connexes
 * link:task-alerts-monitor.html["Surveiller et analyser les alertes"]
+* link:task-console-events-monitor.html["Voir les événements"]
+* link:concept-alert-event-rules.html["Découvrez les moniteurs d'alertes et d'événements"]
 * link:task-alert-rules-manage.html["Créer et gérer des règles de notification"]
 * link:reference-ontap-alerts.html["Découvrez les alertes ONTAP dans le déploiement local de NetApp Console"]
+* link:reference-e-series-alerts.html["Découvrez les alertes E-Series dans le déploiement local de NetApp Console"]
+* link:reference-storagegrid-alerts.html["Découvrez les alertes StorageGRID dans le déploiement local de NetApp Console"]
+* link:reference-vm-alerts.html["Découvrez les alertes des machines virtuelles du déploiement local de Console"]
 

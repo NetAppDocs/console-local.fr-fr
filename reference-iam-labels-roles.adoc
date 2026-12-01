@@ -1,0 +1,70 @@
+---
+sidebar: sidebar 
+permalink: reference-iam-labels-roles.html 
+keywords: label governance, consistent metadata, storage organization, policy compliance, controlled label use, delegated labeling, Label admin, Label user, label catalog, labeling rules, label application, role assignment scope, application roles 
+summary: Les rôles d’administrateur Label et d’utilisateur Label permettent de dissocier la gouvernance des étiquettes de l’application des étiquettes approuvées aux ressources de stockage dans le déploiement local de NetApp Console. 
+---
+= Rôles d'étiquetage pour le déploiement local de NetApp Console
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Les rôles d’étiquetage dans le contrôle de déploiement local de NetApp Console définissent qui gère la gouvernance des étiquettes et qui applique les étiquettes approuvées aux ressources de stockage.
+
+link:concept-iam-choose-roles.html#application-role-examples["Découvrez comment choisir les rôles pour la gestion et la surveillance du stockage"].
+
+
+
+[[label-role-responsibilities]]
+== Responsabilités du rôle d'étiquetage
+
+* [[label-admin]]*Administrateur d'étiquettes* : Gère le catalogue d'étiquettes et les règles d'étiquetage. Peut créer et gérer des étiquettes et des règles d'étiquetage, et appliquer des étiquettes aux ressources de stockage. Attribué uniquement au niveau de l'organisation.
+* [[label-user]]*Utilisateur d'étiquettes* : Conçu pour une utilisation quotidienne. Peut appliquer des étiquettes existantes aux ressources de stockage, mais ne peut pas créer d'étiquettes ni de règles d'étiquetage. Peut être attribué au niveau de l'organisation, du dossier ou de la flotte pour définir les ressources de stockage qu'il peut étiqueter.
+
+
+
+
+[[label-role-permissions]]
+== Autorisations du rôle d’étiquette
+
+Comparez les autorisations Label admin et Label user pour déterminer qui gère le catalogue et les règles des étiquettes et qui applique les étiquettes approuvées aux ressources de stockage.
+
+[cols="40,20a,20a"]
+|===
+| Fonctionnalité et action | Administrateur d'étiquettes | Étiqueter l’utilisateur 
+
+
+3+| *Catalogue des étiquettes* 
+
+
+| Créer, modifier ou supprimer une étiquette  a| 
+Oui
+ a| 
+Non
+
+
+
+3+| *Règles d'étiquetage* 
+
+
+| Créer, modifier, supprimer, activer ou désactiver une règle d'étiquetage  a| 
+Oui
+ a| 
+Non
+
+
+
+3+| *Appliquer les étiquettes* 
+
+
+| Appliquer une étiquette existante lors de la découverte du système, lors du provisionnement ou à partir de l'inventaire  a| 
+Oui
+ a| 
+Oui
+
+|===

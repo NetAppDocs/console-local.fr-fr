@@ -1,8 +1,8 @@
 ---
 sidebar: sidebar 
 permalink: concept-storage-fleets.html 
-keywords: storage fleets, fleet management, storage organization, folders, ONTAP, clusters, storage systems, resource grouping, delegated administration, fleet design, netapp console local 
-summary: Un parc de stockage regroupe les systèmes de stockage que vous gérez ensemble dans le déploiement local de NetApp Console. Utilisez des dossiers pour regrouper les parcs de stockage associés. Vous pouvez appliquer des stratégies, accorder des accès et surveiller l’état du système selon le périmètre souhaité. 
+keywords: storage fleets, fleet management, storage organization, folders, ONTAP, StorageGRID, E-Series, clusters, storage systems, resource grouping, delegated administration, fleet design, netapp console local 
+summary: Un parc regroupe les clusters ONTAP, les grilles StorageGRID et les baies E-Series que vous gérez ensemble dans le déploiement local de NetApp Console. Regroupez les parcs dans des dossiers. 
 ---
 = Découvrez les flottes de stockage dans le déploiement local de la NetApp Console
 :hardbreaks:
@@ -14,14 +14,14 @@ summary: Un parc de stockage regroupe les systèmes de stockage que vous gérez 
 
 
 [role="lead"]
-Un parc de stockage regroupe les systèmes de stockage que vous gérez ensemble dans le déploiement local de NetApp Console. Utilisez des dossiers pour regrouper les parcs de stockage associés. Vous pouvez appliquer des stratégies, accorder des accès et surveiller l’état du système selon le périmètre souhaité.
+Un parc de stockage regroupe les systèmes de stockage que vous gérez ensemble dans le déploiement local de NetApp Console. Un parc peut inclure des clusters ONTAP, des grilles StorageGRID et des baies E-Series. Utilisez des dossiers pour regrouper les parcs associés. Vous pouvez appliquer des stratégies, accorder des accès et surveiller l’état à la portée nécessaire.
 
 
 
 [[why-fleets-matter]]
 == Pourquoi les flottes sont importantes
 
-À mesure que les environnements de stockage s'étendent, la gestion isolée des clusters devient impraticable. Les flottes offrent une méthode structurée pour regrouper les systèmes de stockage apparentés afin que vous puissiez agir sur eux comme une seule unité. Au lieu de configurer les politiques ou les contrôles d'accès cluster par cluster, vous les appliquez une seule fois au niveau de la flotte. Cela réduit les tâches administratives répétitives et garantit que chaque cluster d'une flotte fonctionne selon les mêmes normes.
+À mesure que les environnements de stockage s'étendent, la gestion isolée de chaque système devient impraticable. Les flottes offrent une méthode structurée pour regrouper les systèmes de stockage apparentés afin de pouvoir agir sur eux comme sur une seule unité. Vous accordez l'accès une seule fois au niveau de la flotte, et non système par système.
 
 
 
@@ -46,9 +46,9 @@ NOTE: Les dossiers sont un outil d'organisation et ne sont pas visibles par les 
 La façon dont vous organisez les flottes dépend de votre modèle opérationnel. Les approches courantes incluent :
 
 * *Par environnement* Créez des parcs distincts pour les charges de travail de production, de développement et de test. Cela permet de maintenir le stockage de production soumis à des politiques de performance et de capacité plus strictes, tout en offrant plus de flexibilité dans les environnements inférieurs.
-* *Par unité opérationnelle* Regroupez les clusters desservant un département spécifique—finance, ingénierie ou RH—au sein d'une flotte dédiée. Vous pouvez ensuite attribuer des responsabilités de gestion du stockage aux membres de l'équipe de cette unité opérationnelle sans exposer les autres flottes.
-* *Par emplacement ou centre de données* Lorsque les clusters sont répartis sur plusieurs sites, l'organisation par emplacement vous permet de surveiller l'état de santé au niveau du site, d'appliquer des politiques de tiering spécifiques à la région et de suivre la consommation de capacité par site.
-* *Par tier applicatif* Regroupez les clusters hébergeant une classe spécifique de charge de travail (bases de données, partages de fichiers ou machines virtuelles) afin d'appliquer une classe de stockage adaptée au profil de performance de cette charge de travail sur l'ensemble du parc.
+* *Par unité opérationnelle* Regroupez les systèmes de stockage desservant un service spécifique (finance, ingénierie ou RH) au sein d'un parc dédié. Vous pouvez ensuite attribuer les responsabilités de gestion du stockage aux membres de l'équipe de cette unité opérationnelle sans leur exposer les autres parcs.
+* *Par emplacement ou centre de données* Lorsque les systèmes de stockage sont répartis sur plusieurs sites, l'organisation par emplacement vous permet de surveiller l'état de santé au niveau du site, d'appliquer des politiques de hiérarchisation spécifiques à la région et de suivre la consommation de capacité par site.
+* *Par tier applicatif* Regroupez les systèmes de stockage qui hébergent une classe spécifique de workload — bases de données, partages de fichiers ou machines virtuelles — afin de pouvoir provisionner ces workloads avec une classe de stockage adaptée à ce profil de performance.
 
 
 
@@ -59,7 +59,7 @@ TIP: Utilisez des dossiers pour ajouter un niveau d'organisation supplémentaire
 [[how-fleets-connect-to-storage-classes]]
 == Comment les flottes se connectent aux classes de stockage
 
-Lorsque vous associez une classe de stockage à une flotte, le déploiement local de la Console applique les stratégies de cette classe à tout le stockage provisionné au sein de la flotte. Les charges de travail provisionnées dans la flotte héritent automatiquement des règles de performance, de capacité et de tiering définies dans la classe de stockage, sans que les administrateurs aient à sélectionner ou vérifier les paramètres de stratégie lors du provisionnement. Cela fait des flottes le principal moyen d'assurer un comportement de stockage cohérent entre les clusters ayant une finalité commune.
+Vous sélectionnez une flotte lorsque vous provisionnez un volume ou un LUN. Si vous sélectionnez une classe de stockage, le déploiement local de Console classe les systèmes de cette flotte selon leur adéquation avec la classe et applique les stratégies de la classe au nouveau workload.
 
 
 
@@ -72,4 +72,4 @@ Les dossiers et les flottes servent de limites à l'accès des utilisateurs :
 * Lorsque vous attribuez un rôle au niveau de la *flotte*, le membre a uniquement accès aux systèmes de stockage de cette flotte.
 
 
-Cela vous permet de déléguer la gestion du stockage aux membres de votre équipe ou aux responsables d'applications sans leur donner accès aux parties non pertinentes de votre infrastructure. Le déploiement local de NetApp Console assure une surveillance de l'état et des performances au niveau de la flotte, vous permettant ainsi de visualiser l'état de tous les clusters d'une flotte depuis une vue unique, d'identifier rapidement les problèmes et d'intervenir avant qu'ils n'affectent les charges de travail.
+Cela vous permet de déléguer la gestion du stockage aux membres de votre équipe ou aux responsables d’applications sans leur donner de visibilité sur les parties non liées de votre infrastructure. Le déploiement local de Console fournit une surveillance de l’état et des performances à l’échelle de la flotte, afin que vous puissiez voir l’état de tous les systèmes de stockage d’une flotte dans une vue unique, identifier les problèmes à un stade précoce et agir avant qu’ils n’affectent les workloads.

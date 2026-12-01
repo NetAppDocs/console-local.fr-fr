@@ -1,0 +1,67 @@
+---
+sidebar: sidebar 
+permalink: reference-ontap-upgrade-status.html 
+keywords: ontap upgrade status, upgrade progress, upgrade history, precheck, postcheck, netapp console local 
+summary: 'Référence des valeurs d"état affichées pour les mises à niveau ONTAP en cours et dans l"historique des mises à niveau dans le déploiement local de NetApp Console.' 
+---
+= Valeurs d'état de mise à niveau ONTAP dans le déploiement local de NetApp Console
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Vérifiez les valeurs d'état affichées pour les mises à niveau ONTAP dans les onglets Mise à niveau en cours et Historique des mises à niveau.
+
+
+
+[[upgrade-in-progress-status-values]]
+== Valeurs d'état de mise à niveau en cours
+
+[cols="25,75"]
+|===
+| Statut | Description 
+
+
+| Téléchargement de l'image | L'image de mise à niveau ONTAP est en cours de téléchargement ou de préparation sur le système. 
+
+
+| Installation d'ONTAP | La mise à niveau ONTAP est en cours d'application sur le système. 
+
+
+| Pré-vérifications suspendues | La mise à niveau est suspendue le temps des vérifications préalables. Veuillez examiner le problème avant de reprendre la mise à niveau. 
+
+
+| Vérifications postérieures suspendues | La mise à niveau est suspendue le temps des vérifications post-mise à niveau. Veuillez examiner le problème avant de reprendre. 
+|===
+
+
+[[upgrade-history-status-values]]
+== valeurs d'état de l'historique des mises à niveau
+
+[cols="25,75"]
+|===
+| Statut | Description 
+
+
+| Terminé | La mise à niveau s'est terminée avec succès. 
+
+
+| Échec du chargement de l'image | L'image de mise à niveau n'a pas pu être téléchargée ni préparée sur le système. 
+
+
+| Échec de la vérification préalable | Une vérification préalable à la mise à niveau a échoué avant que la mise à niveau puisse se poursuivre. 
+
+
+| La mise à niveau d'ONTAP a échoué | La mise à niveau d'ONTAP elle-même n'a pas pu être menée à terme. 
+
+
+| Échec de la post-vérification | Une vérification post-mise à niveau a échoué après la fin de la mise à niveau d'ONTAP. 
+|===
+.Informations connexes
+* link:concept-ontap-upgrades.html["Découvrez les mises à niveau d'ONTAP"]
+* link:task-ontap-upgrades-monitor.html["Surveiller l'état de préparation et l'état de la mise à niveau d'ONTAP"]
+

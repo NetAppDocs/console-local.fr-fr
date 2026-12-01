@@ -1,8 +1,8 @@
 ---
 sidebar: sidebar 
 permalink: task-iam-active-directory-integrate.html 
-keywords: AD, Active Directory, LDAP, directory services, directory users, authentication, user management, netapp console 
-summary: Intégrez le déploiement local de la NetApp Console avec Active Directory pour la connexion et la recherche d’utilisateurs basées sur l’annuaire. 
+keywords: AD, Active Directory, LDAP, LDAPS, directory services, directory users, federated groups, domain controller, high availability, search base, UPN, bind DN, authentication, user management, netapp console 
+summary: Connectez Active Directory afin que les utilisateurs de l’annuaire se connectent au déploiement local de NetApp Console, avec des contrôleurs de domaine de sauvegarde et des bases de recherche limitées à vos unités organisationnelles. 
 ---
 = Intégrer le déploiement local de la NetApp Console avec Active Directory
 :hardbreaks:
@@ -14,19 +14,14 @@ summary: Intégrez le déploiement local de la NetApp Console avec Active Direct
 
 
 [role="lead"]
-Intégrez le déploiement local de NetApp Console à Active Directory pour la connexion et la recherche d'utilisateurs via l'annuaire. Utilisez votre service d'annuaire pour authentifier les utilisateurs, puis attribuez des accès à ces utilisateurs dans le déploiement local de NetApp Console.
+Connectez Active Directory afin que les utilisateurs de l’annuaire puissent se connecter au déploiement local de NetApp Console avec leurs identifiants existants.
 
 .Rôles d'accès requis
-Super administrateur ou administrateur de l'organisation. link:reference-iam-predefined-roles.html["Découvrez les rôles d'accès"].
-
-Lorsque vous intégrez Active Directory, le déploiement local de la Console authentifie les utilisateurs via votre annuaire existant. Après avoir ajouté un utilisateur à l'annuaire, attribuez des rôles d'accès à la Console pour contrôler ce à quoi cet utilisateur peut accéder.
-
-L'intégration d'Active Directory vous aide également à répondre aux exigences de conformité en appliquant vos contrôles, journaux d'audit et politiques existants à l'accès au déploiement local de NetApp Console.
+Super administrateur, administrateur d'organisation ou administrateur de fédération. link:reference-iam-predefined-roles.html["Découvrez les rôles d'accès"].
 
 [NOTE]
 ====
-* L'intégration d'Active Directory ne crée pas de groupes fédérés, ne synchronise pas les affectations de groupes d'annuaire et n'accorde pas automatiquement l'accès. Les administrateurs ajoutent toujours les utilisateurs de l'annuaire à l'organisation et attribuent des rôles dans le déploiement local de la Console.
-* Une seule intégration Active Directory est prise en charge à la fois. Une fois une intégration configurée, le bouton *Ajouter une intégration* est désactivé. Pour passer à un autre annuaire, désactivez ou supprimez d'abord l'intégration existante.
+* Le déploiement local de Console prend en charge une seule intégration Active Directory à la fois. Une fois l’intégration configurée, le déploiement local de Console désactive le bouton *Connect Active Directory*.
 * Les utilisateurs de l'annuaire ne configurent ni n'utilisent l'authentification multifacteur (MFA). Le déploiement local de la console prend en charge la MFA uniquement pour les utilisateurs locaux. link:task-manage-member-security.html["Apprenez à gérer les paramètres de sécurité des membres"].
 
 
@@ -36,51 +31,84 @@ L'intégration d'Active Directory vous aide également à répondre aux exigence
 [[before-you-begin]]
 == Avant de commencer
 
-Avant d'intégrer Active Directory, assurez-vous de disposer des éléments suivants :
+Rassemblez les informations de votre répertoire et confirmez l'accès au réseau afin que le test de connexion puisse atteindre vos contrôleurs de domaine.
 
-* Un domaine Active Directory et des identifiants permettant d'interroger l'annuaire
-* L'adresse du serveur LDAP et le nom unique (DN) de base de l'arborescence d'annuaire
-* Accès réseau depuis le déploiement local de NetApp Console vers votre serveur LDAP sur le port 389 (LDAP) ou 636 (LDAPS)
-* Certificats SSL/TLS, si vous prévoyez d'utiliser LDAPS
+* Le nom d'hôte, le nom de domaine complet (FQDN) ou l'adresse IP de votre contrôleur de domaine principal, ainsi que de tout contrôleur de domaine de sauvegarde
+* Le nom principal d’utilisateur (UPN) ou le Bind DN, ainsi que le mot de passe d’un compte autorisé à interroger l’annuaire
+* Les noms distinctifs (DN) des unités organisationnelles (UO) qui contiennent vos utilisateurs et groupes, si vous souhaitez limiter les recherches à des UO spécifiques
+* Accès réseau depuis le déploiement local de Console vers vos contrôleurs de domaine sur le port 636 (LDAPS) ou 389 (LDAP)
+* Les certificats SSL/TLS utilisés par votre serveur LDAP, car l'option *Utiliser SSL/TLS* est sélectionnée par défaut
 
+
+
+
+[[connect-active-directory]]
+== Se connecter à Active Directory
+
+Connectez le déploiement local de Console à vos contrôleurs de domaine et à vos bases de recherche afin qu’il trouve les utilisateurs et les groupes que vous prévoyez d’ajouter.
 
 .Étapes
 . Sélectionnez *Administration > Identité et accès*.
-. Sélectionnez *Directory services* pour ouvrir la page Federations.
-. Sélectionnez *Ajouter une intégration*.
-. Saisissez les informations de connexion à votre serveur Active Directory :
+. Sélectionnez *Services d'annuaire*.
+. Sélectionnez *Connect Active Directory*.
+. Dans la section *Contrôleurs de domaine*, saisissez les détails de connexion :
 +
-** Un nom descriptif pour l'intégration.
-** *Hôte LDAP* : nom d’hôte ou adresse IP de votre serveur LDAP. Pour plusieurs serveurs, saisissez le principal.
-** Le port : 389 pour LDAP ou 636 pour LDAPS.
+** Un nom pour la connexion.
+** Le contrôleur de domaine principal : le nom d’hôte, le FQDN ou l’adresse IP de votre contrôleur de domaine principal.
+** Facultatif : un contrôleur de domaine de secours. Sélectionnez *Ajouter un contrôleur de domaine* et saisissez son nom d’hôte, son FQDN ou son adresse IP. Le déploiement local de Console essaie le contrôleur de domaine suivant lorsque le contrôleur de domaine principal ne répond pas.
+** *Utiliser SSL/TLS* : cette option est sélectionnée par défaut et utilise LDAPS sur le port 636. Vérifiez que votre serveur LDAP prend en charge LDAPS et que le déploiement local de Console peut accéder aux certificats requis. Pour utiliser LDAP sur le port 389 à la place, décochez la case.
 ** Délai d'expiration de la connexion en millisecondes. La valeur par défaut est de 1000 ms.
 
 
-. Sélectionnez *Utiliser SSL/TLS* pour utiliser LDAPS. Vérifiez que votre serveur LDAP prend en charge LDAPS et que la NetApp Console peut accéder aux certificats requis.
-. Testez la connexion. En cas d'échec, vérifiez l'hôte LDAP, le port, la connectivité réseau et les certificats SSL/TLS.
-. Une fois le test réussi, saisissez le répertoire et les informations de l'utilisateur :
+. Sélectionnez *Tester la connexion*. Si le test échoue, vérifiez l'hôte LDAP, le port, la connectivité réseau et les certificats SSL/TLS.
+. Dans la section *Authentification d’annuaire*, saisissez le nom d’utilisateur principal (UPN) ou le Bind DN d’un compte pouvant interroger votre annuaire, ainsi que le mot de passe de ce compte.
+. Sélectionnez *Authenticate*.
+. Dans la section *Base de recherche*, indiquez où le déploiement local de Console recherche les utilisateurs et les groupes dans Active Directory :
 +
-** *Liaison DN de base* : Saisissez le nom unique de liaison (Bind DN) du compte LDAP/AD que cette application utilisera pour se connecter à l’annuaire, ainsi que l’identifiant (mot de passe) de ce compte. NetApp Console utilise ces informations pour se lier à LDAP et valider la connexion.
-** *DN utilisateur* : un compte utilisateur autorisé à interroger l’annuaire. Par exemple, `CN=ldap-reader,OU=Service Accounts,DC=example,DC=com`.
+** *Base de recherche utilisateur* : le déploiement local de Console renseigne la racine de votre domaine. Pour limiter les recherches à des UO spécifiques, remplacez-la par le DN de l’UO ou du conteneur où se trouvent vos comptes d’utilisateurs. Par exemple `OU=Users,DC=example,DC=com`. Pour ajouter une autre UO, sélectionnez *Add user search base*.
+** *Base de recherche des groupes* : facultatif. Saisissez le DN de l’OU ou du conteneur où se trouvent vos groupes. Pour ajouter une autre OU, sélectionnez *Ajouter une base de recherche des groupes*.
 
 
-. Sélectionnez *Ajouter* pour enregistrer l'intégration.
+. Sélectionnez *Rechercher* pour confirmer que la base de recherche trouve les utilisateurs ou groupes attendus.
+. Sélectionnez *Connect* pour enregistrer l’intégration.
 
 
 .Après avoir terminé
-Après avoir enregistré l'intégration, ajoutez les utilisateurs de l'annuaire à votre organisation et attribuez-leur des rôles. Vous devez configurer et activer au moins une intégration Active Directory avant de pouvoir ajouter des utilisateurs de l'annuaire. link:task-iam-manage-members-permissions.html["Découvrez comment ajouter des utilisateurs à l'annuaire et attribuer des rôles"].
+* Ajoutez des utilisateurs d'annuaire et des groupes fédérés à votre organisation et attribuez-leur des rôles. Vous pouvez attribuer des rôles à un groupe fédéré lorsque celui-ci figure dans les bases de recherche que vous avez configurées. Les utilisateurs d'annuaire apparaissent sur la page *Members* avec le type d'utilisateur *Remote*. link:task-iam-manage-members-permissions.html["Découvrez comment ajouter des utilisateurs d'annuaire et des groupes fédérés et leur attribuer des rôles"].
+* Activez le compte administrateur local afin de conserver un accès d'urgence si Active Directory devient indisponible. link:task-iam-activate-local-admin-account.html["Découvrez comment activer l'utilisateur administrateur local"].
+
+
+
+
+[[update-an-active-directory-integration]]
+== Mettre à jour une intégration Active Directory
+
+Mettez à jour votre intégration Active Directory lorsque votre annuaire change afin que les utilisateurs de l'annuaire puissent continuer à se connecter.
+
+.Étapes
+. Sélectionnez *Administration > Identité et accès*.
+. Sélectionnez *Services d'annuaire*.
+. Dans la liste des intégrations, repérez l’intégration et sélectionnez le menu d’actions image:icon-action.png["Une icône composée de trois points côte à côte"] correspondant à cette ligne.
+. Sélectionnez *Modifier*.
+. Modifiez les paramètres dont vous avez besoin, tels que les contrôleurs de domaine de secours, les informations d'identification, le paramètre SSL/TLS, le délai d'expiration ou les bases de recherche. Vous ne pouvez pas modifier le contrôleur de domaine principal.
+. Sélectionnez *Tester la connexion*, puis *Authentifier*. Vous devez tester et authentifier de nouveau après chaque modification.
+. Enregistrez vos modifications.
+
+
+
+NOTE: Pour utiliser un autre contrôleur de domaine principal, supprimez l’intégration, puis ajoutez-en une nouvelle. link:task-iam-active-directory-integrate.html#delete-an-active-directory-integration["Découvrez comment supprimer une intégration Active Directory"].
 
 
 
 [[disable-or-enable-an-active-directory-integration]]
 == Désactiver ou activer une intégration Active Directory
 
-Désactivez une intégration pour suspendre temporairement l'authentification par annuaire sans supprimer la configuration. Lorsque vous désactivez un service d'annuaire, les utilisateurs de l'annuaire ne peuvent pas se connecter via l'annuaire.
+Désactiver une intégration pour suspendre temporairement la connexion basée sur un annuaire sans supprimer la configuration.
 
 .Étapes
 . Sélectionnez *Administration > Identité et accès*.
-. Sélectionnez *Directory services* pour ouvrir la page Federations.
-. Dans la liste des intégrations, repérez l'intégration et sélectionnez le menu d'actions correspondant à cette ligne.
+. Sélectionnez *Services d'annuaire*.
+. Dans la liste des intégrations, repérez l’intégration et sélectionnez le menu d’actions image:icon-action.png["Une icône composée de trois points côte à côte"] correspondant à cette ligne.
 . Sélectionnez *Désactiver* pour suspendre l'intégration, ou *Activer* pour la rétablir.
 
 
@@ -89,11 +117,14 @@ Désactivez une intégration pour suspendre temporairement l'authentification pa
 [[delete-an-active-directory-integration]]
 == Supprimer une intégration Active Directory
 
-Supprimez une intégration pour supprimer définitivement la configuration du service d'annuaire. Avant de supprimer, vérifiez les avertissements concernant les utilisateurs d'annuaire liés à l'intégration, car leur accès sera affecté.
+Supprimez une intégration pour supprimer définitivement la configuration du service d'annuaire.
+
+
+NOTE: Supprimez les utilisateurs d’annuaire du déploiement local de Console avant de supprimer l’intégration. Sinon, ces utilisateurs deviennent orphelins et ne peuvent pas se connecter. link:task-iam-manage-roles.html#remove-a-member-from-your-organization["Découvrez comment supprimer un membre"].
 
 .Étapes
 . Sélectionnez *Administration > Identité et accès*.
-. Sélectionnez *Directory services* pour ouvrir la page Federations.
-. Dans la liste des intégrations, repérez l'intégration et sélectionnez le menu d'actions correspondant à cette ligne.
+. Sélectionnez *Services d'annuaire*.
+. Dans la liste des intégrations, repérez l’intégration et sélectionnez le menu d’actions image:icon-action.png["Une icône composée de trois points côte à côte"] correspondant à cette ligne.
 . Sélectionnez *Supprimer* et confirmez la suppression.
 

@@ -1,0 +1,73 @@
+---
+sidebar: sidebar 
+permalink: task-iam-activate-local-admin-account.html 
+keywords: break-glass account, break glass, emergency access, directory outage, organization continuity, local admin user, local admin account, localadmin, enable local admin, activate local admin, change local admin password, NetApp Console local deployment 
+summary: Activez l’utilisateur administrateur local pour un accès d’urgence au déploiement local de NetApp Console lorsque Active Directory n’est pas disponible ou qu’aucun administrateur d’organisation n’est disponible. 
+---
+= Activez l'utilisateur administrateur local pour le déploiement local de NetApp Console
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Autoriser l’utilisateur administrateur local à conserver un accès d’urgence au déploiement local de NetApp Console lorsque Active Directory est indisponible ou qu’il ne reste plus d’administrateur de l’organisation.
+
+Le compte administrateur local est un compte intégré désactivé par défaut. Toute personne connaissant son mot de passe peut gérer votre organisation en cas d’indisponibilité d’Active Directory, il est donc impératif de conserver ce mot de passe en lieu sûr et d’utiliser les comptes d’annuaire pour les accès courants.
+
+
+NOTE: Vous ne pouvez pas utiliser l'authentification multifacteur avec l'utilisateur administrateur local ni lui attribuer de rôles supplémentaires.
+
+
+
+[[permissions-of-the-local-admin-user]]
+== Autorisations de l'utilisateur administrateur local
+
+L'administrateur local dispose d'autorisations limitées. Il peut ajouter et gérer des utilisateurs, notamment en leur attribuant ou en leur supprimant des rôles.
+
+
+
+[[enable-the-local-admin-user]]
+== Activer l'utilisateur administrateur local
+
+Définissez un mot de passe pour l’utilisateur administrateur local afin de rendre le compte intégré disponible pour un accès d’urgence.
+
+.Rôles d'accès requis
+Super administrateur ou administrateur de l'organisation.
+
+.Étapes
+. Sélectionnez *Administration > Identité et accès*.
+. Sélectionnez *Members*.
+. Dans la bannière indiquant *L'utilisateur administrateur local n'est pas activé*, sélectionnez *Activer*.
+. Dans la boîte de dialogue *Activer l'utilisateur administrateur local*, saisissez un mot de passe pour l'utilisateur `localadmin` et confirmez-le.
+. Sélectionnez *Enable*.
++
+L'utilisateur administrateur local apparaît dans la liste des utilisateurs avec le type d'utilisateur *Local*.
+
+
+
+.Après avoir terminé
+* link:task-iam-manage-members-permissions.html["Apprenez comment ajouter des membres et attribuer des rôles"].
+* link:task-iam-active-directory-integrate.html["Découvrez comment intégrer Active Directory"].
+
+
+
+
+[[update-the-local-admin-user-password]]
+== Mettre à jour le mot de passe de l'utilisateur administrateur local
+
+Modifiez le mot de passe de l'utilisateur administrateur local afin que seules les personnes ayant actuellement besoin d'un accès d'urgence puissent utiliser le compte.
+
+.Rôles d'accès requis
+Super administrateur ou administrateur de l'organisation. De plus, vous pouvez modifier le mot de passe de l'utilisateur administrateur local si vous êtes connecté avec ce compte.
+
+.Étapes
+. Sélectionnez *Administration > Identité et accès*.
+. Sélectionnez *Members*.
+. Dans la liste des utilisateurs, repérez l'utilisateur administrateur local, sélectionnez le menu d’actions image:icon-action.png["Une icône composée de trois points côte à côte"], puis sélectionnez *Modifier le mot de passe*.
+. Saisissez un nouveau mot de passe pour l'utilisateur administrateur local et confirmez-le.
+. Sélectionnez *Enregistrer*.
+

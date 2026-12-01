@@ -1,8 +1,8 @@
 ---
 sidebar: sidebar 
 permalink: task-provisioning-agentic.html 
-keywords: agentic provisioning, AI-assisted provisioning, natural language, conversational provisioning, plan-and-approve, storage class, Console assistant, LLM, RBAC, netapp console local 
-summary: Utilisez le provisionnement assisté par IA pour demander du stockage, examiner un plan proposé et approuver la modification dans le déploiement local de NetApp Console. 
+keywords: agentic provisioning, AI-assisted provisioning, natural language, conversational provisioning, plan-and-approve, storage class, Console assistant, LLM, RBAC, netapp console local, ask, allow 
+summary: Utilisez le provisionnement assisté par l’IA pour demander du stockage et choisissez de consulter le plan ou de le laisser s’exécuter dans le déploiement local de NetApp Console. 
 ---
 = Provisionnez le stockage avec des workflows assistés par l'IA (agentiques) dans le déploiement local de NetApp Console
 :hardbreaks:
@@ -33,14 +33,22 @@ Préparez les flottes, les systèmes, les classes de stockage et l'accès LLM af
 
 * Assurez-vous que l'intégration LLM est configurée et activée pour votre déploiement local NetApp Console.
 * Assurez-vous que la flotte cible contient des systèmes de stockage découverts.
-* Assurez-vous que les classes de stockage sont configurées et associées à la flotte afin que l'assistant puisse proposer des plans alignés sur les classes.
+* Assurez-vous que les classes de stockage sont configurées de manière à ce que l'assistant puisse proposer des plans alignés sur les classes.
 
+
+Choisissez si vous souhaitez examiner le plan avant que l'assistant ne crée le volume, le LUN ou le partage. Si l'option *Gérer le stockage* est définie sur *Demander*, approuvez le plan. Si l'option *Gérer le stockage* est définie sur *Autoriser*, l'assistant provisionne le workload sans demander d'autorisation. link:task-console-asst-use.html#console-assistant-capabilities["Découvrez comment choisir quand l’assistant Console vous demande avant d’agir"].
 
 .Étapes
 . Ouvrez l’assistant NetApp Console.
 . Décrivez ce dont vous avez besoin en langage clair (par exemple, protocole, taille, environnement, objectif de performance et flotte cible, le cas échéant).
-. Examinez le plan proposé, notamment : la flotte sélectionnée et l’emplacement du système cible, le cas échéant. La classe de stockage sélectionnée ou recommandée. Les principaux paramètres qui seront appliqués, tels que le comportement de la capacité, le calendrier de protection, les exigences de sécurité et l’intention relative à la QoS, si elle est indiquée.
-. Confirmez ou modifiez le plan. Si le plan sélectionne une classe ou un emplacement inattendu, spécifiez la classe, la flotte ou les contraintes souhaitées et régénérez le plan.
-. Approuvez l'exécution pour provisionner la charge de travail.
+. Lorsque l'assistant présente un plan, examinez-le, notamment :
++
+** La flotte sélectionnée et le déploiement du système cible, le cas échéant.
+** La classe de stockage sélectionnée ou recommandée.
+** Les principaux paramètres qui seront appliqués, tels que le comportement de la capacité, le calendrier de protection, les exigences de sécurité et l’intention relative à la QoS, si elle est indiquée.
+
+
+. Si le plan sélectionne une classe ou un emplacement inattendu, spécifiez la classe, la flotte ou les contraintes souhaitées et régénérez le plan.
+. Si l'assistant demande votre approbation, approuvez le plan.
 . Vérifiez la ressource créée dans l'inventaire de stockage et confirmez qu'elle est associée à la classe de stockage prévue pour la surveillance continue des dérives.
 

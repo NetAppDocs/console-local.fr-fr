@@ -1,0 +1,6 @@
+= 
+:allow-uri-read: 
+
+
+
+NOTE: Cette documentation concernant les mises à niveau d’ONTAP dans le déploiement local de NetApp Console est fournie à titre d’aperçu technologique. Dans le cadre de cette offre d’aperçu, NetApp se réserve le droit de modifier les détails, le contenu et le calendrier de l’offre avant sa disponibilité générale.

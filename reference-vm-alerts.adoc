@@ -1,0 +1,92 @@
+---
+sidebar: sidebar 
+permalink: reference-vm-alerts.html 
+keywords: VM alerts, CPU usage alert, memory usage alert, disk space alert, low disk space, certificate expiry, certificate expired, proxy configuration failed, resource profile configuration failed, NFS persistent volume configuration failed, health alerts, alert severity, alert thresholds, warning, critical, troubleshoot, Alerts page, deployment size, resource profile, impact area, netapp console local 
+summary: 'Examinez les alertes relatives au processeur, à la mémoire, à l"espace disque, au certificat et à la configuration que le déploiement local de NetApp Console génère pour sa machine virtuelle, en précisant la gravité et les seuils.' 
+---
+= NetApp Console : référence des alertes de VM de déploiement local
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Le déploiement local de NetApp Console génère des alertes sur la page Alerts lorsque sa machine virtuelle manque de ressources CPU, de mémoire ou d’espace disque, lorsque le certificat TLS approche de son expiration et lorsqu’une modification de configuration échoue.
+
+
+
+[[resource-usage-alerts]]
+== Alertes d'utilisation des ressources
+
+Découvrez quand la machine virtuelle a besoin de davantage de processeur, de mémoire ou d’espace disque avant que les services de déploiement local de Console ne ralentissent, n’expirent ou n’échouent. Le texte d’alerte désigne la taille du déploiement comme le profil de ressources.
+
+link:task-console-local-increase-vm-size.html["Découvrez comment augmenter la taille de la machine virtuelle"].
+
+[cols="20,10,12,25,33"]
+|===
+| Nom de l'alerte | Gravité | Zone d'impact | Se produit lorsque | Actions recommandées 
+
+
+| L'utilisation du processeur de Console est élevée | Avertissement | Performances | L'utilisation moyenne du processeur sur 5 minutes est supérieure à 80 % et atteint au maximum 90 % pendant 10 minutes. | Prévoyez d'ajouter du CPU à la machine virtuelle, puis d'augmenter la taille du déploiement. 
+
+
+| L'utilisation du processeur de la Console est critique | Primordial | Performances | L'utilisation moyenne du processeur sur 5 minutes dépasse 90% pendant 10 minutes. | Ajoutez du CPU à la VM, puis augmentez la taille du déploiement, par exemple de Small à Medium. Si le problème persiste, contactez NetApp Support. 
+
+
+| Console manque d'espace disque | Avertissement | Capacité | Un système de fichiers est rempli à plus de 80 % et à 90 % maximum pendant 24 heures. | Prévoyez d’ajouter de l’espace disque à la machine virtuelle, puis d’augmenter la taille du déploiement. 
+
+
+| Console manque cruellement d'espace disque | Primordial | Capacité | Un système de fichiers est rempli à plus de 90 % depuis 24 heures. | Ajoutez de l’espace disque à la machine virtuelle, puis augmentez la taille du déploiement, par exemple de Small à Medium, afin que le déploiement local de Console utilise la capacité ajoutée. Si le problème persiste, contactez NetApp Support. 
+
+
+| L'utilisation de la mémoire de Console est élevée | Avertissement | Disponibilité | L'utilisation de la mémoire dépasse 80 % et est d'au plus 90 % pendant 5 minutes. | Prévoyez d'ajouter de la mémoire à la machine virtuelle, puis d'augmenter la taille du déploiement. 
+
+
+| L'utilisation de la mémoire de la console est critique | Primordial | Disponibilité | L'utilisation de la mémoire dépasse 90 % pendant 5 minutes. | Ajoutez de la mémoire à la machine virtuelle, puis augmentez la taille du déploiement, par exemple de Small à Medium. Si le problème persiste, contactez le support NetApp. 
+|===
+
+
+[[how-resource-usage-alerts-open-and-close]]
+== Ouverture et fermeture des alertes d'utilisation des ressources
+
+Déterminez si votre correctif a fonctionné en sachant quand une alerte d'utilisation des ressources se clôture.
+
+* Chaque système de fichiers génère sa propre alerte de disque, et les détails de l’alerte indiquent le point de montage.
+* Vous ne voyez qu'un seul niveau de gravité à la fois pour chaque ressource. Lorsque l'utilisation dépasse 90%, l'alerte critique remplace l'avertissement.
+* Une alerte se ferme automatiquement lorsque l'utilisation repasse sous le seuil. Un avertissement se ferme lorsque l'utilisation reste inférieure à 80 % pendant la même durée qui l'a déclenché : 5 minutes pour la mémoire, 10 minutes pour le processeur et 24 heures pour le disque.
+
+
+
+
+[[configuration-and-certificate-alerts]]
+== Alertes de configuration et de certificat
+
+Recherchez une modification de configuration de machine virtuelle qui a échoué, ou un certificat TLS qui est sur le point d'expirer ou qui a expiré, afin de pouvoir y remédier.
+
+[cols="30,12,15,43"]
+|===
+| Nom de l'alerte | Gravité | Zone d'impact | Description 
+
+
+| Certificat expiré | Primordial | Sécurité | Le certificat TLS de la machine virtuelle a expiré. 
+
+
+| Certificat arrivant bientôt à expiration | Avertissement | Sécurité | Le certificat TLS de la VM expire dans 10 jours. 
+
+
+| Échec de la configuration du volume persistant NFS | Primordial | Configuration | La configuration des volumes persistants NFS a échoué, les volumes persistants NFS n'ont donc pas pu être configurés. 
+
+
+| Échec de la configuration du proxy | Primordial | Configuration | L’application de la configuration du proxy a échoué, ce qui peut affecter la communication sortante des fonctionnalités qui dépendent du proxy. 
+
+
+| Échec de la configuration du profil de ressource | Primordial | Configuration | La modification de la taille du déploiement n'a pas pu être appliquée. 
+|===
+.Informations connexes
+* link:concept-console-alerts.html["Découvrez les alertes dans le déploiement local de la NetApp Console"]
+* link:task-alerts-monitor.html["Surveillez et analysez les alertes dans le déploiement local de la NetApp Console"]
+* link:task-install-ca-cert.html["Installez un certificat HTTPS signé par une autorité de certification pour le déploiement local de NetApp Console"]
+

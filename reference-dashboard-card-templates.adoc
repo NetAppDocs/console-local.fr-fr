@@ -152,6 +152,9 @@ Le type de graphique influe sur la rapidité avec laquelle vous pouvez interpré
 
 Les modèles de performance se concentrent sur la latence, le débit et les signaux d'utilisation qui indiquent la pression exercée sur la charge de travail.
 
+
+NOTE: Si vous avez effectué une migration depuis Active IQ Unified Manager, certains graphiques affichent votre historique importé. link:reference-aiqum-metrics-mapping.html["Découvrez quels graphiques affichent l'historique importé et quel historique n'est pas conservé."]
+
 [cols="25,20,55"]
 |===
 | Modèle | Type de graphique | Description 

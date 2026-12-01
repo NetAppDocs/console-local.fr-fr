@@ -14,16 +14,25 @@ summary: Configurez les règles de notification dans le déploiement local de Ne
 
 
 [role="lead"]
-Configurez les règles de notification dans le déploiement local de NetApp Console pour contrôler quelles alertes déclenchent des notifications, qui les reçoit et comment elles sont distribuées.
+Configurez les règles de notification dans le déploiement local de NetApp Console afin de contrôler quelles alertes et quels événements déclenchent des notifications, qui les reçoit et comment elles sont distribuées.
 
 .Rôles d'accès requis
 Super administrateur, administrateur d'organisation, administrateur de stockage, analyste de support opérationnel ou tout autre rôle d'administrateur pour NetApp Backup and Recovery. link:reference-iam-predefined-roles.html["Découvrez les rôles d'accès"].
 
-Utilisez les règles de notification pour acheminer les alertes pertinentes aux bonnes personnes via les canaux adaptés à votre environnement, tout en réduisant le bruit des alertes qui ne vous concernent pas. Les règles de notification complètent la page Alerts : vous examinez ou résolvez l'alerte dans le workflow Alerts, puis vous utilisez les règles pour contrôler la façon dont les alertes similaires seront transmises à l'avenir.
+Les utilisateurs disposant du rôle d’observateur du stockage peuvent consulter les notifications, mais ils ne peuvent pas créer, modifier ou supprimer les règles de notification d’alerte.
 
-Une règle de notification associe les alertes à des conditions que vous définissez, telles que le service, le niveau de gravité et la zone d'impact, puis transmet une notification par les canaux que vous sélectionnez. Le déploiement local de la Console inclut une règle de notification par défaut que vous pouvez consulter et ajuster, et vous pouvez créer vos propres règles personnalisées. Vous pouvez également désactiver des règles pour suspendre temporairement les notifications lors d'événements planifiés, comme les fenêtres de maintenance.
+Utilisez les règles de notification pour acheminer les alertes et événements appropriés vers les bonnes personnes via les canaux adaptés à votre environnement, tout en réduisant le bruit des signaux qui ne vous concernent pas. Les règles de notification complètent les pages Alertes et Événements : après avoir examiné ou résolu une alerte, ou analysé un événement, vous pouvez utiliser les règles pour contrôler la diffusion des signaux similaires à l’avenir.
+
+Une règle de notification s’applique aux *Alertes uniquement*, aux *Événements uniquement* ou aux *Alertes et événements*, ainsi qu’à des conditions que vous définissez, telles que le service et le niveau de gravité, puis envoie une notification via les canaux que vous sélectionnez. Les conditions propres aux alertes, comme la zone d’impact, s’appliquent uniquement lorsque la règle correspond à des alertes. Les conditions propres aux événements, comme la catégorie d’événement, s’appliquent uniquement lorsque la règle correspond à des événements. Le déploiement local de Console inclut une règle de notification par défaut pour les alertes critiques. Vous pouvez l’afficher et la modifier, ainsi que créer des règles personnalisées. Vous pouvez également désactiver des règles pour supprimer temporairement les notifications lors d’événements planifiés, comme des fenêtres de maintenance.
+
+Les règles de notification ne modifient pas les moniteurs sur la page Monitors. Elles contrôlent uniquement la remise. link:concept-alert-event-rules.html["Découvrez les moniteurs d'alertes et d'événements"].
+
+Plusieurs règles de correspondance peuvent déclencher des notifications indépendamment pour une même alerte ou un même événement. Les règles n'ont pas de priorité les unes sur les autres ; ainsi, si plusieurs règles correspondent, chaque canal de diffusion configuré reçoit une notification.
 
 * link:reference-ontap-alerts.html["Découvrez les alertes ONTAP dans le déploiement local de NetApp Console"]
+* link:reference-e-series-alerts.html["Découvrez les alertes E-Series dans le déploiement local de NetApp Console"]
+* link:reference-storagegrid-alerts.html["Découvrez les alertes StorageGRID dans le déploiement local de NetApp Console"]
+* link:reference-vm-alerts.html["Découvrez les alertes des machines virtuelles du déploiement local de Console"]
 
 
 
@@ -48,8 +57,8 @@ La page des règles de notification centralise la consultation et la gestion de 
 .Étapes
 . Dans le menu de navigation de gauche, sélectionnez *Santé > Alertes*.
 . Sélectionnez *Règles de notification*.
-. Consultez les règles de la liste. Chaque règle indique son statut actif, son nom, les services et niveaux de gravité qu'elle surveille, les rôles autorisés à recevoir des notifications, les canaux de diffusion activés, la date de sa dernière modification et toute période de mise en sourdine programmée.
-. Pour trouver une règle spécifique, utilisez les commandes de filtre et de recherche pour filtrer par statut actif, service, gravité, rôle, canal ou statut de mise en sourdine.
+. Consultez les règles de la liste. Chaque règle indique son statut actif, son nom, les services et les niveaux de gravité qu'elle surveille, les rôles autorisés à recevoir des notifications, ses domaines d'impact, les canaux de diffusion activés, la date de sa dernière modification et son statut de mise en sourdine.
+. Pour trouver une règle spécifique, utilisez les commandes de filtre et de recherche pour filtrer par statut actif, service, gravité, rôle, zone d'impact, canal ou statut de mise en sourdine.
 
 
 
@@ -59,8 +68,7 @@ La page des règles de notification centralise la consultation et la gestion de 
 
 Créez une règle de notification pour définir les conditions qui déclenchent une notification et la manière dont cette notification est diffusée.
 
-
-NOTE: Les règles de notification s'appliquent à tous les systèmes de l'organisation.
+Vous pouvez définir la portée d'une règle de notification pour l'ensemble de l'organisation, pour une ou plusieurs flottes, ou pour des systèmes spécifiques, au lieu de l'appliquer à tous les systèmes de l'organisation.
 
 .Exemple de règle de notification pour les alertes critiques dans tous les systèmes
 Supposons que vous souhaitiez éviter qu'une alerte critique ne passe inaperçue, quel que soit le système d'origine. Vous pouvez créer une règle générale qui achemine toutes les alertes critiques vers les notifications de l'interface utilisateur de la Console destinées aux administrateurs de stockage.
@@ -92,26 +100,34 @@ Grâce à cette règle, le déploiement local de Console envoie un e-mail à tou
 .Étapes
 . Dans le menu de navigation de gauche, sélectionnez *Santé > Alertes*.
 . Sélectionnez *Règles de notification*, puis sélectionnez *Ajouter une règle*.
-. Définissez les conditions auxquelles la règle correspond :
+. Sous *Général*, saisissez un *Nom de la règle* (obligatoire) et, éventuellement, une *Description de la règle*.
+. Sous *Type de signal*, sélectionnez le *Type de règle* : *Alertes uniquement*, *Événements uniquement* ou *Alertes et événements*.
+. Sous *Conditions de la règle*, définissez les conditions auxquelles la règle correspond :
 +
-** *Nom de la règle* : saisissez un nom concis et descriptif. Ce champ est obligatoire.
-** *Description de la règle* : saisissez éventuellement un contexte supplémentaire concernant l'objectif de la règle.
 ** *Services* : sélectionnez un ou plusieurs services ONTAP ou de plateforme auxquels la règle s’applique.
-** *Rôles* : sélectionnez les rôles d’accès que les utilisateurs doivent posséder pour recevoir des notifications lorsque la règle est déclenchée.
-** *Niveaux de gravité* : sélectionnez les niveaux de gravité que la règle surveille, tels que Critique, Avertissement, Erreur ou Information.
-** *Domaines d'impact* : sélectionnez les domaines opérationnels à faire correspondre, tels que Capacité ou Performance.
-** *Alertes* : indique que toutes les alertes seront notifiées conformément à la politique.
-** *Systèmes* : indique que les alertes signalées sur tous les systèmes de l’organisation seront notifiées conformément à la politique.
+** *Niveaux de gravité* : sélectionnez les niveaux de gravité que la règle surveille, tels que Critique, Avertissement ou Informatif.
+** *Flottes* : si vous le souhaitez, sélectionnez une ou plusieurs flottes. La valeur par défaut est *Toutes les flottes*.
+** *Systèmes* : si vous le souhaitez, sélectionnez un ou plusieurs systèmes. Par défaut, *Tous les systèmes*.
+** *Classe de stockage* : si vous le souhaitez, sélectionnez une classe de stockage pour affiner davantage la portée. Ce champ est indisponible lorsque le type de règle est *Événements uniquement*.
 
 
-. Sélectionnez les canaux de diffusion de la notification :
+. Dans *Conditions d'alerte* (affichées lorsque le type de règle inclut des alertes) ou *Conditions d'événement* (affichées lorsque le type de règle inclut des événements), affinez davantage la règle:
++
+** *Domaines d'impact* (conditions d'alerte) : sélectionnez les domaines opérationnels correspondants, tels que la capacité ou la performance.
+** *Noms des alertes* : vous pouvez sélectionner des alertes spécifiques. Par défaut : *Toutes les alertes*.
+** *Catégories d'événements* (conditions des événements) : sélectionnez les catégories d'événements correspondantes.
+** *Noms des événements* : si vous le souhaitez, sélectionnez des événements spécifiques. Par défaut : *Tous les événements*.
+
+
+. Sous *Qui est notifié*, sélectionnez les *Rôles* que les utilisateurs doivent posséder pour recevoir des notifications lorsque la règle est déclenchée.
+. Sous *Canaux de diffusion*, sélectionnez le mode de diffusion de la notification :
 +
 ** *Notifications par e-mail* : envoie des e-mails d’alerte aux utilisateurs qui ont les rôles sélectionnés. Nécessite un serveur de messagerie configuré.
 ** *Intégrations Webhook* : envoie des données d’alerte à un système externe. Nécessite la sélection d’une intégration Webhook configurée.
 ** *Notifications de l’interface utilisateur de la console* : affiche des notifications en temps réel pour les utilisateurs qui ont les rôles sélectionnés.
 
 
-. Pour désactiver les notifications de cette règle pendant une période planifiée, comme une fenêtre de maintenance, définissez une planification *Désactiver les notifications* et choisissez une récurrence si vous souhaitez que la période de désactivation se répète. Vous pouvez ajouter plusieurs périodes de désactivation par règle, ce qui est utile pour les cycles de maintenance récurrents, comme les mises à jour hebdomadaires.
+. Si vous le souhaitez, pour supprimer les notifications de cette règle pendant une période planifiée, comme une fenêtre de maintenance, définissez une planification *Mute notifications* et choisissez un *Recurrence type* si vous souhaitez que la période de désactivation se répète. Vous pouvez ajouter plusieurs périodes de désactivation par règle, ce qui est utile pour les cycles de maintenance récurrents, comme l’application hebdomadaire de correctifs.
 . Sélectionnez *Créer*.
 
 
@@ -147,10 +163,10 @@ Vous pouvez ajouter plusieurs fenêtres de mise en sourdine à une seule règle 
 . Dans le menu de navigation de gauche, sélectionnez *Santé > Alertes*.
 . Sélectionnez *Règles de notification*.
 . Dans la liste des règles, repérez la règle que vous souhaitez désactiver et sélectionnez le menu d'actions correspondant.
-. Sélectionnez *Modifier*.
+. Sélectionnez *Modifier la règle*.
 . Dans la section *Désactiver les notifications*, définissez la date et l'heure de début et de fin de la période de désactivation.
-. Vous pouvez également sélectionner une récurrence pour répéter la fenêtre selon un calendrier.
-. Pour ajouter des fenêtres muettes supplémentaires, sélectionnez *Ajouter une fenêtre muette* et répétez les étapes précédentes.
+. Vous pouvez éventuellement sélectionner un *type de récurrence* pour répéter la fenêtre selon un calendrier.
+. Pour ajouter des fenêtres de désactivation supplémentaires, sélectionnez *Add new mute notification* et répétez les étapes précédentes.
 . Sélectionnez *Enregistrer*.
 
 
@@ -165,7 +181,7 @@ Supprimez une règle de notification si vous n'en avez plus besoin. La suppressi
 . Dans le menu de navigation de gauche, sélectionnez *Santé > Alertes*.
 . Sélectionnez *Règles de notification*.
 . Dans la liste des règles, repérez la règle que vous souhaitez supprimer et sélectionnez le menu d’actions correspondant.
-. Sélectionnez *Supprimer* dans le menu d’actions.
+. Sélectionnez *Supprimer la règle* dans le menu d’actions.
 
 
 
@@ -174,6 +190,8 @@ Supprimez une règle de notification si vous n'en avez plus besoin. La suppressi
 == Informations connexes
 
 * link:task-console-configure-notifications-delivery.html["Configurer la diffusion des notifications"]
-* link:concept-console-alerts.html["Découvrez les alertes de la Console"]
+* link:concept-console-alerts.html["Découvrez les alertes et les événements"]
+* link:concept-alert-event-rules.html["Découvrez les moniteurs d'alertes et d'événements"]
 * link:task-alerts-monitor.html["Afficher les alertes"]
+* link:task-console-events-monitor.html["Voir les événements"]
 

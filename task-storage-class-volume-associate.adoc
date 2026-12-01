@@ -1,0 +1,82 @@
+---
+sidebar: sidebar 
+permalink: task-storage-class-volume-associate.html 
+keywords: associate storage class, update storage class, disassociate storage class, volume, storage class, netapp console local 
+summary: Associez une classe de stockage à un volume existant dans le déploiement local de NetApp Console, ou modifiez ou supprimez cette association. 
+---
+= Associez une classe de stockage à un volume dans le déploiement local de NetApp Console
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Associez une classe de stockage à un volume existant afin que ce volume soit surveillé par rapport à cette classe.
+
+
+
+[[associate-a-storage-class]]
+== Associer une classe de stockage
+
+Ajoutez une classe de stockage à un volume qui n'en possède aucune afin que cette classe régisse ce volume.
+
+.Étapes
+. Sélectionnez *Stockage > Flottes*.
+. Sélectionnez *Inventaire*.
+. Sélectionnez l'onglet *Volumes*.
+. Sélectionnez le menu Actions image:icon-action.png["Une icône avec trois points"] du volume, puis sélectionnez *Associer une classe de stockage*.
+. Développez une classe de stockage pour consulter les paramètres qu'elle applique.
++
+Une classe de stockage personnalisée affiche la note *Les moniteurs de stratégie personnalisés ne sont pas encore pris en charge.*
+
+. Sélectionnez une classe de stockage.
+. Sélectionnez *Associate*.
+. Dans la boîte de dialogue *Associer une classe de stockage*, vérifiez les valeurs *Actuelles* et *Nouvelles* pour chaque paramètre.
+. Sélectionnez *Appliquer*.
+
+
+
+
+[[change-the-storage-class-for-a-volume]]
+== Modifier la classe de stockage d'un volume
+
+Déplacez un volume vers une classe de stockage différente lorsque ses besoins changent, afin que le volume suive la nouvelle classe.
+
+.Étapes
+. Sélectionnez *Stockage > Flottes*.
+. Sélectionnez *Inventaire*.
+. Sélectionnez l'onglet *Volumes*.
+. Sélectionnez le menu Actions image:icon-action.png["Une icône avec trois points"] du volume, puis sélectionnez *Mettre à jour la classe de stockage*.
+. Développez une classe de stockage pour consulter les paramètres qu'elle applique.
++
+Une classe de stockage personnalisée affiche la note *Les moniteurs de stratégie personnalisés ne sont pas encore pris en charge.*
+
+. Sélectionnez une autre classe de stockage.
++
+La classe actuelle du volume est déjà sélectionnée et *Associate* reste indisponible jusqu'à ce que vous sélectionniez une autre classe.
+
+. Sélectionnez *Associate*.
+. Dans la boîte de dialogue *Associer une classe de stockage*, vérifiez les valeurs *Actuelles* et *Nouvelles* pour chaque paramètre.
+. Sélectionnez *Appliquer*.
+
+
+
+
+[[remove-a-storage-class-from-a-volume]]
+== Supprimer une classe de stockage d'un volume
+
+Supprimez une classe de stockage d'un volume lorsque vous ne souhaitez plus que cette classe le régisse.
+
+.Étapes
+. Sélectionnez *Stockage > Flottes*.
+. Sélectionnez *Inventaire*.
+. Sélectionnez l'onglet *Volumes*.
+. Sélectionnez le menu Actions image:icon-action.png["Une icône avec trois points"] pour le volume, puis sélectionnez *Dissocier la classe de stockage*.
+. Dans la boîte de dialogue *Dissocier la classe de stockage ?*, sélectionnez *Dissocier la classe de stockage*.
++
+Le volume conserve ses paramètres actuels, mais il n’hérite plus des politiques de performance, de capacité, de protection des données ou de sécurité de sa classe de stockage.
+
+

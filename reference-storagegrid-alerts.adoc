@@ -1,0 +1,185 @@
+---
+sidebar: sidebar 
+permalink: reference-storagegrid-alerts.html 
+keywords: StorageGRID alerts, alert categories, capacity, certificate expiration, netapp console local 
+summary: 'Référence des alertes StorageGRID surveillées dans le déploiement local de NetApp Console, organisées par catégorie d"impact.' 
+---
+= Référence des alertes StorageGRID dans le déploiement local de NetApp Console
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Cette référence répertorie les alertes StorageGRID que le déploiement local de NetApp Console surveille pour les principales conditions d’état de santé, organisées par domaine d’impact.
+
+Les sections ci-dessous regroupent les alertes par zone d'impact et trient chaque tableau par ordre alphabétique du nom de l'alerte.
+
+
+
+[[capacity-alerts]]
+== Alertes de capacité
+
+Ces alertes indiquent que StorageGRID manque d'espace de stockage, de mémoire de nœud ou de quota.
+
+[cols="35,15,50"]
+|===
+| Nom de l'alerte | Gravité | Description 
+
+
+| Capacité insuffisante du périphérique de sauvegarde du cache de l'appliance | Avertissement | La capacité du périphérique de sauvegarde du cache est insuffisante. 
+
+
+| Capacité disque du journal des audits faible | Primordial | L'espace disponible pour les journaux des audits est insuffisant. Si ce problème n'est pas résolu, les opérations S3 risquent d'échouer. 
+
+
+| Mémoire disponible du nœud faible | Primordial | La quantité de RAM disponible sur un nœud est faible. 
+
+
+| Espace libre faible pour le pool de stockage | Avertissement | L'espace disponible pour le stockage des données d'objets dans le nœud de stockage est faible. 
+
+
+| Mémoire de nœud installée faible | Primordial | La quantité de mémoire installée sur un nœud est faible. 
+
+
+| Faible stockage des métadonnées | Primordial | L'espace disponible pour le stockage des métadonnées des objets est faible. 
+
+
+| Capacité disque des métriques faible | Primordial | L'espace disponible pour la base de données de métriques est faible. 
+
+
+| Stockage des données d’objets faible | Avertissement | L'espace disponible pour le stockage des données d'objets est faible. 
+
+
+| Capacité du disque racine faible | Primordial | L'espace disponible sur le disque racine est faible. 
+
+
+| Capacité de données système faible | Primordial | L'espace disponible pour /var/local est insuffisant. Si ce problème n'est pas résolu, les opérations S3 risquent d'échouer. 
+
+
+| La capacité des services de plateforme en attente de requêtes est faible | Primordial | Le nombre de requêtes en attente pour les services de la plateforme approche de sa capacité maximale. 
+
+
+| Utilisation du quota du locataire élevée | Primordial | Un pourcentage élevé de l'espace de quota est utilisé. Cette règle est désactivée par défaut car elle pourrait générer un trop grand nombre de notifications. 
+|===
+
+
+[[performance-alerts]]
+== Alertes de performance
+
+Ces alertes indiquent qu’un service ou un disque StorageGRID est surchargé, ou que le taux d’analyse ILM ou le nombre de connexions TCP est en dehors de la plage attendue.
+
+[cols="35,15,50"]
+|===
+| Nom de l'alerte | Gravité | Description 
+
+
+| Les compactages Cassandra sont surchargés | Avertissement | Le processus de compactage de Cassandra est surchargé. 
+
+
+| Nombre élevé de goroutines du service de chunk | Avertissement | Le service de chunk présente un nombre anormalement élevé de goroutines, ce qui pourrait indiquer un deadlock ou une fuite de ressources. 
+
+
+| Les E/S disque sont très lentes | Primordial | Des E/S disque très lentes peuvent impacter les performances du grid. 
+
+
+| Taux de balayage ILM faible | Primordial | Le taux d'analyse ILM est défini à moins de 100 objets/seconde. 
+
+
+| Utilisation de la connexion TCP | Primordial | Le nombre de connexions TCP sur ce nœud approche le nombre maximal pouvant être suivi. 
+|===
+
+
+[[security-alerts]]
+== Alertes de sécurité
+
+Ces alertes indiquent qu'un certificat, une clé ou un paramètre d'accès sur StorageGRID nécessite une attention particulière.
+
+[cols="35,15,50"]
+|===
+| Nom de l'alerte | Gravité | Description 
+
+
+| Expiration du certificat d'autorité de certification du proxy d'administration | Primordial | Un ou plusieurs certificats dans le bundle d'autorité de certification (CA) du serveur proxy d'administration sont sur le point d'expirer. 
+
+
+| Erreur de démarrage sécurisé UEFI de l'appliance | Primordial | L'appareil n'a pas été démarré de manière sécurisée. 
+
+
+| Expiration du certificat client | Primordial | Un ou plusieurs certificats clients sont sur le point d'expirer. 
+
+
+| Expiration du certificat serveur global pour S3 | Primordial | Le certificat serveur global pour S3 est sur le point d'expirer. 
+
+
+| Expiration du certificat de fédération de grille | Primordial | Un ou plusieurs certificats de fédération de grille sont sur le point d'expirer. 
+
+
+| Expiration du certificat du point de terminaison de l'équilibreur de charge | Primordial | Un ou plusieurs certificats de point de terminaison d'équilibrage de charge sont sur le point d'expirer. 
+
+
+| Expiration du certificat serveur pour l'interface de gestion | Primordial | Le certificat serveur utilisé pour l'interface de gestion est sur le point d'expirer. 
+
+
+| Expiration du certificat d'autorité de certification syslog externe | Primordial | Le certificat de l'autorité de certification (CA) utilisé pour signer le certificat du serveur syslog externe est sur le point d'expirer. 
+
+
+| Expiration du certificat du client syslog externe | Primordial | Le certificat client d'un serveur syslog externe est sur le point d'expirer. 
+
+
+| Expiration du certificat du serveur syslog externe | Primordial | Le certificat du serveur présenté par le serveur syslog externe est sur le point d'expirer. 
+
+
+| Échec de la configuration du pare-feu | Primordial | Échec de l'application de la configuration du pare-feu. 
+
+
+| Expiration de la certification de l’entité finale IAM Roles Anywhere | Primordial | Le certificat d’entité finale IAM Roles Anywhere est sur le point d’expirer. 
+
+
+| Échec de la synchronisation de la fédération d'identités | Avertissement | Impossible de synchroniser les groupes fédérés et les utilisateurs à partir de la source d'identité. 
+
+
+| Échec de la synchronisation de la fédération d'identité pour un locataire | Avertissement | Impossible de synchroniser les groupes fédérés et les utilisateurs à partir de la source d'identité configurée par un tenant. 
+
+
+| Expiration du certificat KMS CA | Primordial | Le certificat de l'autorité de certification (CA) utilisé pour signer le certificat du serveur de gestion de clés (KMS) est sur le point d'expirer. 
+
+
+| Expiration du certificat client KMS | Primordial | Le certificat client d'un serveur de gestion de clés est sur le point d'expirer. 
+
+
+| Échec du chargement de la configuration KMS | Primordial | La configuration du serveur de gestion des clés existe, mais n'a pas pu être chargée. 
+
+
+| Erreur de connectivité KMS | Primordial | Un nœud d'appliance n'a pas pu se connecter au serveur de gestion des clés de son site. 
+
+
+| Nom de clé de chiffrement KMS introuvable | Primordial | Le serveur de gestion des clés configuré ne possède pas de clé de chiffrement correspondant au nom fourni. 
+
+
+| La rotation de la clé de chiffrement KMS a échoué | Primordial | Tous les volumes de l'appliance ont été déchiffrés avec succès, mais un ou plusieurs volumes n'ont pas pu être basculés vers la dernière clé. 
+
+
+| KMS n'est pas configuré | Primordial | Il n'existe pas de serveur de gestion de clés pour ce site. 
+
+
+| La clé KMS n'a pas pu déchiffrer le volume de l'appliance. | Primordial | Un ou plusieurs volumes sur un appareil avec chiffrement de nœud activé n'ont pas pu être déchiffrés avec la clé KMS actuelle. 
+
+
+| Expiration du certificat du serveur KMS | Primordial | Le certificat serveur utilisé par le serveur de gestion de clés (KMS) est sur le point d'expirer. 
+
+
+| Redémarrage nécessaire pour désactiver FIPS | Avertissement | La politique de sécurité n'exige pas le mode FIPS, mais des modules FIPS sont utilisés. 
+
+
+| Redémarrage requis pour activer FIPS | Avertissement | La politique de sécurité exige le mode FIPS, mais les modules FIPS ne sont pas utilisés. 
+
+
+| Accès externe SSH activé | Avertissement | L'accès externe SSH a été activé depuis plus de 24 heures. 
+
+
+| Connexion SSH ou console détectée | Avertissement | Au cours des dernières 24 heures, un utilisateur s'est connecté avec la console Web ou SSH. 
+|===

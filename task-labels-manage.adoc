@@ -1,0 +1,196 @@
+---
+sidebar: sidebar 
+permalink: task-labels-manage.html 
+keywords: labels, label catalog, labeling rules, netapp console local 
+summary: 'Créez et gérez le catalogue d"étiquettes et les règles d"étiquetage dans le déploiement local de NetApp Console.' 
+---
+= Gérer les étiquettes dans le déploiement local de NetApp Console
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Gérez les étiquettes dans le déploiement local de NetApp Console pour associer un contexte métier, tel que le site, l'environnement et l'application, aux systèmes, aux SVM, aux volumes et aux LUN. Vous pouvez définir les clés et les valeurs disponibles dans votre organisation, et automatiser l'application des étiquettes à l'aide de règles d'étiquetage.
+
+
+
+[[before-you-begin]]
+== Avant de commencer
+
+* En plus de votre rôle d'accès actuel, assurez-vous de disposer du rôle d'administrateur d'étiquettes ou d'utilisateur d'étiquettes pour appliquer les étiquettes. Le rôle d'administrateur d'étiquettes est également requis pour créer ou gérer le catalogue d'étiquettes et les règles d'étiquetage. link:reference-iam-labels-roles.html["Découvrez les rôles d'accès aux étiquettes"].
+* Identifiez au moins un système ONTAP afin de disposer de ressources à étiqueter.
+
+
+
+
+[[manage-the-label-catalog]]
+== Gérer le catalogue d'étiquettes
+
+Le catalogue d'étiquettes définit les clés utilisables au sein de votre organisation. Chaque clé possède son propre ensemble de valeurs.
+
+
+
+[[create-a-label]]
+=== Créer une étiquette
+
+Définissez une clé d'étiquette et ses valeurs afin que votre équipe puisse décrire les ressources de stockage en termes métier cohérents.
+
+.Étapes
+. Sélectionnez *Administration > Labels*.
+. Sélectionnez *Catalogue d'étiquettes*.
+. Sélectionnez *Créer une étiquette*.
+. Dans la boîte de dialogue *Créer une étiquette*, saisissez les informations suivantes :
++
+** *Nom de la clé* : Saisissez un nom unique pour la clé d’étiquette, par exemple `Environment`.
+** *Description*: (Facultatif) Saisissez une description de la clé de libellé.
+** *Valeurs* : Sélectionnez ou saisissez une ou plusieurs valeurs pour cette clé, par exemple `Dev`, `Test` et `Production`.
+
+
+. Sélectionnez *Créer*.
+
+
+
+
+[[edit-or-delete-a-label]]
+=== Modifier ou supprimer une étiquette
+
+Maintenez votre catalogue d'étiquettes à jour en modifiant les valeurs ou en supprimant les étiquettes que votre organisation n'utilise plus.
+
+Vous pouvez modifier ou supprimer une étiquette tant qu'elle n'est pas utilisée par une règle d'étiquetage ou associée à une ressource de stockage. La modification d'une étiquette vous permet également d'ajouter ou de supprimer des valeurs individuelles pour cette étiquette.
+
+.Étapes
+. Sélectionnez *Administration > Labels*.
+. Sélectionnez *Catalogue d'étiquettes*.
+. Pour l'étiquette que vous souhaitez mettre à jour, sélectionnez le menu d'actions image:icon-action.png["Une icône composée de trois points côte à côte"], puis sélectionnez *Modifier* ou *Supprimer*.
++
+** La sélection de *Edit* ouvre la boîte de dialogue *Edit label*, dans laquelle vous pouvez mettre à jour la description ou la liste de valeurs (ajouter de nouvelles valeurs ou supprimer celles qui ne sont plus nécessaires). Le nom de la clé ne peut pas être modifié après la création de l’étiquette.
+** Sélectionner *Supprimer* supprime l'étiquette entière, y compris toutes ses valeurs.
+
+
+. Confirmez vos modifications.
++
+
+NOTE: Vous ne pouvez pas supprimer une étiquette référencée par une règle d'étiquetage ou actuellement associée à une ressource de stockage. Supprimez d'abord la référence de la règle ou de la ressource, puis supprimez l'étiquette. Vous ne pouvez pas non plus supprimer une valeur individuelle tant qu'une règle d'étiquetage l'utilise, ni supprimer la dernière valeur restante d'une étiquette ; supprimez plutôt l'étiquette. Les noms de clés ne sont pas sensibles à la casse, vous ne pouvez donc pas créer une nouvelle étiquette qui diffère d'une étiquette existante uniquement par la casse.
+
+
+
+
+
+[[download-the-label-catalog]]
+=== Téléchargez le catalogue des étiquettes
+
+Enregistrez une copie de vos clés et valeurs d'étiquettes afin de pouvoir les consulter en dehors du déploiement local de Console.
+
+.Étapes
+. Sélectionnez *Administration > Labels*.
+. Sélectionnez *Catalogue d'étiquettes*.
+. (Facultatif) Recherchez les lignes à inclure.
+. (Facultatif) Ouvrez la liste des colonnes à droite de l'en-tête du tableau, sélectionnez les colonnes à inclure, puis sélectionnez *Appliquer*.
+. Sélectionnez l'icône de téléchargement.
++
+Le fichier CSV contient les lignes et les colonnes affichées dans le tableau.
+
+
+
+
+
+[[manage-labeling-rules]]
+== Gérer les règles d'étiquetage
+
+Une règle d'étiquetage applique automatiquement une étiquette aux ressources d'un type donné (système, SVM, volume ou LUN) qui correspondent aux conditions que vous définissez. Chaque type de ressource possède son propre ensemble de conditions de correspondance, par exemple :
+
+* *Systèmes* : type de système, système, adresse IP et version du système.
+* *SVMs* : nom, système et protocoles autorisés.
+* *Volumes* : nom, capacité totale de données, VM de stockage, système et niveau local.
+* *LUNs* : type de système parent, nom, capacité totale et système.
+
+
+Vous pouvez ajouter plusieurs conditions à une règle pour en restreindre la portée, par exemple une règle qui correspond aux systèmes dont le *Type de système* est *On-premises ONTAP* afin d’étiqueter tous vos systèmes ONTAP sur site. Vous pouvez également exclure des ressources spécifiques de la règle à l’aide d’exceptions, même si ces ressources correspondent aux conditions de la règle.
+
+
+
+[[create-a-labeling-rule]]
+=== Créer une règle d'étiquetage
+
+Attribuez automatiquement une étiquette à chaque ressource correspondant à vos conditions afin de ne pas avoir à étiqueter les ressources une par une.
+
+.Étapes
+. Sélectionnez *Administration > Labels*.
+. Sélectionnez *Règles*.
+. Sélectionnez *Créer une règle*.
+. Veuillez saisir les informations suivantes :
++
+** *Nom de la règle* : Saisissez un nom unique pour la règle.
+** *Ressources de stockage* : Sélectionnez le type de ressource que cette règle cible (système, SVM, volume ou LUN).
+** *Appliquer aux objets enfants* : (Facultatif) Appliquez également l'étiquette de cette règle aux ressources situées sous la ressource correspondante. Pour un système, cela s'étend à ses SVM, à leurs volumes et aux LUN de ces volumes (pour ONTAP), ou directement à ses LUN (pour E-Series). Un système StorageGRID n'a pas d'éléments enfants étiquetables, ce paramètre est donc sans effet pour StorageGRID. Ce paramètre n'est pas disponible pour une règle sur un LUN, car un LUN constitue toujours la fin de la hiérarchie.
+** *Fréquence de la règle* : Sélectionnez *Exécuter automatiquement* pour appliquer l’étiquette à toutes les ressources correspondantes maintenant ainsi qu’à toutes les ressources qui correspondront à l’avenir, ou *Exécuter une seule fois* pour appliquer l’étiquette uniquement aux ressources correspondantes à ce moment précis. Une règle *Exécuter une seule fois* cesse d’appliquer des étiquettes après son exécution, jusqu’à ce que vous la réexécutiez.
+** *Conditions*: Ajoutez une ou plusieurs conditions, spécifiques au type de ressource, auxquelles une ressource doit correspondre pour que la règle s’applique.
+** *Étiquette à appliquer* : Sélectionnez la clé et la valeur de l’étiquette auxquelles cette règle s’applique pour les ressources correspondantes, par exemple `Site=RTP`.
+** *Exceptions*: (Facultatif) Exclure des ressources spécifiques de la règle, même si elles correspondent aux conditions, en utilisant le même type de conditions.
+
+
+. Sélectionnez *Tester la règle* pour voir un aperçu des ressources que la règle affectera, ainsi que de la nouvelle étiquette et de toutes les étiquettes déjà associées à ces ressources.
+. Sélectionnez *Créer*.
+
+
+
+
+[[manage-an-existing-labeling-rule]]
+=== Gérer une règle d'étiquetage existante
+
+Veillez à ce que les étiquettes qu’une règle applique restent exactes à mesure que votre environnement évolue, en ajustant, en suspendant ou en supprimant la règle.
+
+.Étapes
+. Sélectionnez *Administration > Labels*.
+. Sélectionnez *Règles*.
+. Pour la règle que vous souhaitez mettre à jour, sélectionnez le menu Actions image:icon-action.png["Une icône composée de trois points côte à côte"], puis choisissez l'une des options suivantes :
++
+** *Modifier* ou *Supprimer*.
+** *Activer* ou *Désactiver* : La désactivation d’une règle *Exécuter automatiquement* l’empêche d’appliquer de nouvelles étiquettes, mais les étiquettes qu’elle a déjà attribuées restent inchangées.
+** *Réexécuter* : disponible pour les règles *Exécuter une seule fois*. Réapplique la règle aux ressources qui correspondent actuellement à ses conditions.
+
+
+. Confirmez vos modifications.
++
+
+NOTE: Vous ne pouvez pas modifier le type de ressource d'une règle ni le paramètre *Apply to child objects* après sa création. Pour modifier l'un ou l'autre, supprimez la règle et créez-en une nouvelle avec les paramètres souhaités. La suppression d'une règle retire les étiquettes qu'elle a appliquées, y compris celles qu'elle a appliquées aux objets enfants. Si vous modifiez le nom, les conditions, les exceptions ou l'étiquette d'une règle, celle-ci est réexécutée : les ressources qui ne correspondent plus perdent l'étiquette de cette règle, et les nouvelles correspondances l'obtiennent. Les étiquettes appliquées par d'autres règles ou manuellement ne sont pas affectées.
+
+
+
+
+
+[[download-labeling-rules]]
+=== Télécharger les règles d'étiquetage
+
+Enregistrez une copie de vos règles d'étiquetage afin de pouvoir vérifier quelles étiquettes sont appliquées automatiquement.
+
+.Étapes
+. Sélectionnez *Administration > Labels*.
+. Sélectionnez *Règles*.
+. (Facultatif) Recherchez les lignes à inclure.
+. (Facultatif) Ouvrez la liste des colonnes à droite de l'en-tête du tableau, sélectionnez les colonnes à inclure, puis sélectionnez *Appliquer*.
+. Sélectionnez l'icône de téléchargement.
++
+Le fichier CSV contient les lignes et les colonnes affichées dans le tableau.
+
+
+
+
+
+[[manage-labels-from-inventory]]
+== Gérer les étiquettes à partir de l'inventaire
+
+Veillez à l'exactitude des étiquettes de vos ressources en les ajoutant, en les mettant à jour ou en les supprimant directement depuis votre vue d'inventaire.
+
+Vous pouvez ajouter, mettre à jour ou supprimer des étiquettes directement depuis *Inventory*, sans quitter la page. Cela fonctionne qu’une ressource ait déjà des étiquettes, qu’elle ait été intégrée avant l’existence des étiquettes ou qu’elle n’ait pas encore d’étiquettes. Vous pouvez uniquement ajouter, mettre à jour ou supprimer des étiquettes appliquées manuellement. Une étiquette appliquée par une règle d’étiquetage est visible, mais verrouillée, et ne peut être supprimée qu’en modifiant ou en supprimant cette règle. Si vous n’avez pas le rôle Label admin ou Label user, mais que vous pouvez ouvrir la ressource, vous pouvez quand même voir sa colonne d’étiquettes, utiliser le filtre d’étiquettes et lire ses chips d’étiquette, mais vous ne pouvez pas les ajouter, les mettre à jour ni les supprimer.
+
+.Étapes
+. Sélectionnez *Stockage > Flottes*.
+. Sélectionnez *Inventaire*.
+. Recherchez le système, le SVM, le volume ou le LUN que vous souhaitez étiqueter.
+. Sélectionnez les étiquettes de cette ressource, puis ajoutez, mettez à jour ou supprimez les clés et les valeurs des étiquettes selon vos besoins.
+

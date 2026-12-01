@@ -1,0 +1,94 @@
+---
+sidebar: sidebar 
+permalink: reference-permissions-azure.html 
+keywords: azure, permissions, service principal, blob storage, backup and recovery, search and restore 
+summary: Vérifiez les autorisations Azure dont le principal de service Microsoft Entra a besoin pour NetApp Backup and Recovery dans le déploiement local de NetApp Console. 
+---
+= Autorisations Azure pour NetApp Backup and Recovery dans le déploiement local de NetApp Console
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Accordez les autorisations Azure dont NetApp Backup and Recovery a besoin afin que le déploiement local de NetApp Console puisse gérer vos ressources Backup and Recovery dans le stockage Blob.
+
+Attribuez les autorisations au principal de service Microsoft Entra dont vous ajoutez les informations d'identification à Console local deployment. La VM Console local deployment utilise ces informations d'identification pour effectuer des requêtes d'API Azure.
+
+
+
+[[required-azure-permissions-for-backup-and-recovery]]
+== Autorisations Azure requises pour Backup and Recovery
+
+Accordez ces autorisations pour les opérations standard de Backup and Recovery :
+
+* Microsoft.Storage/storageAccounts/listkeys/action
+* Microsoft.Storage/storageAccounts/read
+* Microsoft.Storage/storageAccounts/write
+* Microsoft.Storage/storageAccounts/blobServices/containers/read
+* Microsoft.Storage/storageAccounts/listAccountSas/action
+* Microsoft.Resources/subscriptions/locations/read
+* Microsoft.Resources/subscriptions/resourceGroups/read
+* Microsoft.Resources/subscriptions/resourcegroups/resources/read
+* Microsoft.Resources/subscriptions/resourceGroups/write
+* Microsoft.Storage/storageAccounts/managementPolicies/read
+* Microsoft.Storage/storageAccounts/managementPolicies/écriture
+* Microsoft.Authorization/locks/write
+* Microsoft.Authorization/locks/read
+
+
+Vous pouvez créer un rôle personnalisé doté de ces autorisations. Remplacez les espaces réservés et attribuez le rôle à la portée la plus restreinte qui inclut les ressources de stockage de sauvegarde.
+
+[source, json]
+----
+{
+  "Name": "NetApp Backup and Recovery",
+  "Description": "Permissions required for NetApp Backup and Recovery.",
+  "Actions": [
+    "Microsoft.Storage/storageAccounts/listkeys/action",
+    "Microsoft.Storage/storageAccounts/read",
+    "Microsoft.Storage/storageAccounts/write",
+    "Microsoft.Storage/storageAccounts/blobServices/containers/read",
+    "Microsoft.Storage/storageAccounts/listAccountSas/action",
+    "Microsoft.Resources/subscriptions/locations/read",
+    "Microsoft.Resources/subscriptions/resourceGroups/read",
+    "Microsoft.Resources/subscriptions/resourcegroups/resources/read",
+    "Microsoft.Resources/subscriptions/resourceGroups/write",
+    "Microsoft.Storage/storageAccounts/managementPolicies/read",
+    "Microsoft.Storage/storageAccounts/managementPolicies/write",
+    "Microsoft.Authorization/locks/write",
+    "Microsoft.Authorization/locks/read"
+  ],
+  "NotActions": [],
+  "AssignableScopes": [
+    "/subscriptions/{subscriptionId}"
+  ]
+}
+----
+
+
+[[additional-azure-permissions-for-advanced-backup-and-recovery-operations]]
+== Autorisations Azure supplémentaires pour les opérations avancées de Backup and Recovery
+
+Accordez ces autorisations supplémentaires pour les opérations avancées de Backup and Recovery ainsi que pour Search and Restore :
+
+* Microsoft.KeyVault/vaults/accessPolicies/write
+* Microsoft.KeyVault/vaults/read
+* Microsoft.ManagedIdentity/userAssignedIdentities/assign/action
+* Microsoft.Network/networkInterfaces/supprimer
+* Microsoft.Network/networkInterfaces/read
+* Microsoft.Network/networkSecurityGroups/supprimer
+* Microsoft.Network/privateDnsZones/read
+* Microsoft.Network/privateDnsZones/write
+* Microsoft.Network/privateEndpoints/read
+* Microsoft.Network/privateEndpoints/write
+* Microsoft.Network/virtualNetworks/join/action
+* Microsoft.Resources/deployments/delete
+
+
+Pour connaître les exigences de destination actuelles, consultez https://docs.netapp.com/us-en/data-services-backup-recovery/br-start-setup.html["Configurez les destinations de sauvegarde pour NetApp Backup and Recovery"^].
+
+Après avoir configuré les autorisations, link:task-adding-azure-accounts.html["ajouter les informations d'identification Azure au déploiement local de Console"].

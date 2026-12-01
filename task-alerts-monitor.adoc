@@ -16,7 +16,7 @@ summary: 'Consultez les alertes actives pour l"ensemble de votre organisation ou
 [role="lead"]
 Surveillez et analysez les alertes dans le déploiement local de NetApp Console afin de garantir le bon fonctionnement de votre stockage et de minimiser les interruptions.
 
-Consultez les alertes actives pour l'ensemble de votre organisation ou une flotte spécifique, hiérarchisez-les par niveau de gravité et zone d'impact, et identifiez leurs causes profondes afin de résoudre les problèmes avant qu'ils ne s'aggravent. Lorsqu'une alerte propose une action recommandée ou une option Fix It, vous pouvez passer directement de l'investigation à la correction.
+Consultez les alertes actives dans l’ensemble de votre organisation ou pour une flotte spécifique, hiérarchisez-les par niveau de gravité et zone d’impact, et identifiez les causes profondes afin de résoudre les problèmes avant qu’ils ne s’aggravent. Lorsqu’une alerte inclut *Review and fix*, vous pouvez passer directement de l’investigation à la remédiation.
 
 .Rôle d'accès requis
 Tous les rôles. Les alertes ne s'affichent que pour les ressources que vous êtes autorisé à consulter. Si une ressource n'apparaît pas dans la liste des ressources disponibles, vous n'êtes pas autorisé à consulter ses alertes. link:reference-iam-predefined-roles.html["Découvrez les rôles d'accès"].
@@ -36,9 +36,12 @@ NOTE: Vous pouvez également configurer des règles de notification pour recevoi
 [[available-alerts]]
 == Alertes disponibles
 
-NetApp Console local prend en charge les alertes pour ONTAP et NetApp Backup and Recovery.
+NetApp Console local prend en charge les alertes pour ONTAP, E-Series, StorageGRID et NetApp Backup and Recovery.
 
 * link:reference-ontap-alerts.html["Découvrez les alertes ONTAP dans le déploiement local de NetApp Console"]
+* link:reference-e-series-alerts.html["Découvrez les alertes E-Series dans le déploiement local de NetApp Console"]
+* link:reference-storagegrid-alerts.html["Découvrez les alertes StorageGRID dans le déploiement local de NetApp Console"]
+* link:reference-vm-alerts.html["Découvrez les alertes des machines virtuelles du déploiement local de Console"]
 * link:https://docs.netapp.com/us-en/data-services-backup-recovery/reference-audit-actions.html["En savoir plus sur les alertes NetApp Backup and Recovery."^]
 
 
@@ -47,7 +50,7 @@ NetApp Console local prend en charge les alertes pour ONTAP et NetApp Backup and
 [[view-the-alerts-dashboard]]
 == Consultez le tableau de bord des alertes
 
-Utilisez le tableau de bord des alertes pour obtenir un aperçu rapide de l'activité d'alertes en cours pour le périmètre que vous avez sélectionné. Le tableau de bord récapitule les alertes actives par gravité et zone d'impact, et inclut un graphique montrant la répartition des alertes au cours des 24 dernières heures afin que vous puissiez repérer rapidement les tendances.
+Utilisez le tableau de bord des alertes pour obtenir un aperçu rapide de l'activité d'alertes en cours pour le périmètre que vous avez sélectionné. Ce tableau de bord récapitule les alertes actives par niveau de gravité et zone d'impact, et le graphique *Évolution des alertes critiques au cours des dernières 24 heures* illustre leur évolution, vous permettant ainsi d'identifier rapidement les tendances.
 
 Vous pouvez filtrer le tableau de bord pour vous concentrer sur les alertes critiques ou les alertes concernant une zone d'impact spécifique.
 
@@ -127,7 +130,7 @@ Lors de l'investigation d'une alerte ONTAP, vous pouvez également accéder dire
 ** Une flotte spécifique pour voir les alertes uniquement pour cette flotte
 
 
-. Dans l’un ou l’autre onglet, sélectionnez le nom de l’alerte que vous souhaitez examiner pour afficher ses détails.
+. Dans l'onglet *Alertes*, sélectionnez le nom de l'alerte. Dans l'onglet *État du système*, sélectionnez *Afficher les alertes* pour le système, puis sélectionnez le nom de l'alerte.
 +
 image:screenshot-alerts-investigate.png["Afficher les détails de l'alerte"]
 
@@ -142,7 +145,7 @@ image:screenshot-alerts-details.png["Consultez les détails de l'alerte et accé
 [[remediate-an-alert]]
 == Corriger une alerte
 
-Lorsqu'une alerte comprend une action recommandée ou une option Fix It, utilisez-la pour passer de l'investigation à la remédiation sans quitter les détails de l'alerte.
+Lorsqu’une alerte inclut *Review and fix*, utilisez-la pour passer de l’investigation à la correction sans quitter les détails de l’alerte.
 
 .Étapes
 . Sélectionnez *Santé > Alertes > Vue d'ensemble*.
@@ -153,11 +156,26 @@ Lorsqu'une alerte comprend une action recommandée ou une option Fix It, utilise
 
 
 . Sélectionnez l'alerte que vous souhaitez corriger.
-. Consultez les détails de l'alerte, puis sélectionnez l'action recommandée ou l'option *Corriger* si elle est disponible.
-. Suivez les étapes guidées pour appliquer la correction, puis retournez aux détails de l'alerte pour confirmer l'état de l'alerte.
+. Consultez les détails de l'alerte, puis sélectionnez *Vérifier et corriger* si cette option est disponible.
+. Examinez l'action proposée, puis sélectionnez *Corriger*. Retournez aux détails de l'alerte pour confirmer son état.
 
 
 Si l'action résout le problème, l'alerte n'apparaît plus comme active pour ce périmètre. Si l'alerte reste active, consultez à nouveau les détails de l'alerte et poursuivez l'investigation.
+
+
+
+[[apply-bulk-remediation-to-grouped-alerts]]
+== Appliquer une remédiation en masse aux alertes groupées
+
+Corrigez simultanément la même alerte sur plusieurs objets afin de n'appliquer l'action qu'une seule fois.
+
+.Étapes
+. Sélectionnez *Santé > Alertes > Alertes corrigibles*.
+. Développez un groupe d'alertes, puis sélectionnez *Vérifier et corriger*.
+. Sélectionnez les objets à inclure, puis sélectionnez *Continuer*.
+. Remplissez tous les champs affichés par l'action proposée. Par exemple, pour *Redimensionner le volume*, saisissez une *Nouvelle taille* supérieure à la taille actuelle, qui s'applique à tous les objets sélectionnés.
+. Sélectionnez *Remediate*.
+
 
 
 
@@ -178,8 +196,8 @@ Lors de l'investigation d'une alerte ONTAP, vous pouvez également accéder dire
 ** Une flotte spécifique pour voir les alertes uniquement pour cette flotte
 
 
-. Sélectionnez l'onglet *Systems health* pour afficher la liste complète des alertes actives pour le périmètre sélectionné.
-. Dans l’un ou l’autre onglet, sélectionnez le nom de l’alerte que vous souhaitez examiner pour afficher ses détails.
+. Sélectionnez l'onglet *Alertes*.
+. Sélectionnez le nom de l’alerte que vous souhaitez examiner.
 +
 image:screenshot-alerts-investigate.png["Afficher les détails de l'alerte"]
 

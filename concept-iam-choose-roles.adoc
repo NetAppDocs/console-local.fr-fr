@@ -1,0 +1,245 @@
+---
+sidebar: sidebar 
+permalink: concept-iam-choose-roles.html 
+keywords: choose roles, user access, access strategy, access planning, roles, permissions, least privilege, separation of duties, delegated administration, regional administration, role combinations, role assignment, scope, inheritance, organization admin, folder or fleet admin, federation admin, console operations admin, super admin, storage admin, system health specialist, storage viewer, operations support analyst, label admin, label user, backup and recovery roles, disaster recovery admin, disaster recovery failover admin, disaster recovery application admin, disaster recovery viewer, NetApp Console local deployment 
+summary: Faites correspondre les rôles de déploiement local de NetApp Console de chaque utilisateur à ses responsabilités en matière d’administration, de gestion du stockage et de service de données. 
+---
+= Choisissez les rôles d’accès pour les utilisateurs du déploiement local de NetApp Console
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Dans le cadre d’un déploiement local de NetApp Console, l’attribution à chaque personne de rôles correspondant à ses tâches d’administration, de stockage et de service de données lui confère uniquement l’accès dont elle a besoin.
+
+Déterminez qui administre le déploiement local de Console, qui gère le stockage et qui protège ou analyse les données. Attribuez ensuite à chaque utilisateur le rôle le plus précis possible correspondant à sa tâche, au niveau du dossier ou de la flotte qui contient les ressources dont il a besoin.
+
+* link:concept-iam-rbac.html["Découvrez comment les rôles et la portée contrôlent l'accès"].
+* link:reference-iam-predefined-roles.html["Comparer tous les rôles d'accès documentés"].
+* link:concept-folders-fleets-overview.html#organization-design-examples["Découvrez comment les dossiers et les flottes définissent les limites d'une affectation"].
+
+
+
+
+[[prepare-before-you-assign-roles]]
+[[prepare-before-assigning-roles]]
+== Préparez-vous avant d’attribuer des rôles
+
+Commencez par créer vos dossiers et vos flottes, car c'est à ce niveau que vous attribuerez les rôles. Les petites organisations peuvent utiliser la flotte par défaut. Avant d'ajouter des membres, vous devez également configurer un serveur de messagerie et, pour les utilisateurs de l'annuaire, votre service d'annuaire. link:task-iam-fleet-mgmt-get-started.html["Découvrez comment configurer l'identité et l'accès"].
+
+
+
+[[start-with-what-each-user-does]]
+[[match-jobs-to-roles]]
+== Commencez par ce que fait chaque utilisateur
+
+Trouvez la description correspondant au poste de l'utilisateur et attribuez-lui le rôle approprié. Si un poste s'étend sur plusieurs lignes, attribuez un rôle à chaque poste. Les permissions de chaque rôle sont cumulatives.
+
+[cols="3,2"]
+|===
+| L'utilisateur | Attribuer 
+
+
+2+| *Administre le déploiement local de Console* 
+
+
+| Organise les ressources en dossiers et en flottes et gère les accès à l'échelle de l'organisation | link:reference-iam-platform-roles.html#organization-admin["*Administrateur de l'organisation*"], ainsi que link:reference-iam-console-operations-roles.html#console-operations-admin["*Administrateur des opérations Console*"] si l'utilisateur configure également les paramètres de proxy ou de migration sur la page Console > Configurations système 
+
+
+| Dirige une région ou une équipe et gère ses flottes, ses ressources et ses membres | link:reference-iam-platform-roles.html#folder-or-fleet-admin["*Administrateur de dossier ou de flotte*"] dans ce dossier ou cette flotte 
+
+
+| Gère l'intégration du service d'annuaire d'entreprise | link:reference-iam-platform-roles.html#federation-admin["*Administrateur de fédération*"], ou link:reference-iam-platform-roles.html#federation-viewer["*Visionneuse de la fédération*"] pour l’examiner sans modifications 
+
+
+| Permet de configurer les paramètres de la page Console > Configurations système, tels que la distribution des notifications, le proxy et la migration | link:reference-iam-console-operations-roles.html#console-operations-admin["*Administrateur des opérations Console*"], ou link:reference-iam-console-operations-roles.html#console-operations-viewer["*Visionneuse des opérations de Console*"] pour les vérifier sans modifications 
+
+
+| Gère l'ensemble des services d'administration, de stockage et de données pour une petite équipe | link:reference-iam-platform-roles.html#super-admin["*Super administrateur*"] 
+
+
+| A besoin d’une large visibilité sans apporter de modifications, comme un auditeur | link:reference-iam-platform-roles.html#super-viewer["*Super visualiseur*"] 
+
+
+2+| *Gère et surveille le stockage* 
+
+
+| Découvre et modifie les systèmes de stockage | link:reference-iam-storage-roles.html#storage-admin["*Administrateur du stockage*"], plus link:reference-iam-platform-roles.html#organization-admin["*Administrateur de l'organisation*"] ou link:reference-iam-platform-roles.html#super-admin["*Super administrateur*"] si l'utilisateur doit retirer des systèmes d'une flotte 
+
+
+| Découvre les systèmes et gère leur état de santé, mais ne doit ni les modifier ni les supprimer | link:reference-iam-storage-roles.html#system-health-specialist["*Spécialiste de la santé du système*"] 
+
+
+| Surveillez les systèmes de stockage et les notifications sans les gérer | link:reference-iam-storage-roles.html#storage-viewer["*Visualiseur de stockage*"] 
+
+
+| Surveille les alertes, les notifications et l'activité d'audit | link:reference-iam-analyst-roles.html#operations-support-analyst["*Analyste du support des opérations*"] 
+
+
+| Gère le catalogue d'étiquettes et les règles d'étiquetage, ou n'applique que les étiquettes approuvées | link:reference-iam-labels-roles.html#label-admin["*Administrateur d'étiquettes*"] au niveau de l'organisation, ou link:reference-iam-labels-roles.html#label-user["*Étiqueter l’utilisateur*"] pour appliquer uniquement des étiquettes 
+
+
+2+| *Fonctionne avec les services de données* 
+
+
+| Protège les workloads avec Backup and Recovery | link:reference-iam-backup-rec-roles.html#backup-and-recovery-super-admin["*Super administrateur de sauvegarde et de restauration*"] pour mettre en place le service et effectuer chaque action. Pour des tâches distinctes, link:reference-iam-backup-rec-roles.html#backup-and-recovery-backup-admin["*Administrateur de sauvegarde et de restauration*"], link:reference-iam-backup-rec-roles.html#backup-and-recovery-restore-admin["*Administrateur de restauration de sauvegarde et de récupération*"], link:reference-iam-backup-rec-roles.html#backup-and-recovery-clone-admin["*Administration des clones de sauvegarde et de restauration*"] ou link:reference-iam-backup-rec-roles.html#backup-and-recovery-backup-viewer["*Visionneuse de sauvegarde et de restauration*"] 
+
+
+| Réplique et récupère les workloads avec Disaster Recovery | link:reference-iam-disaster-rec-roles.html#disaster-recovery-admin["*Administrateur de la reprise après sinistre*"] pour mettre en place le service et effectuer chaque action. Pour des tâches distinctes, link:reference-iam-disaster-rec-roles.html#disaster-recovery-failover-admin["*Administration du basculement de reprise après sinistre*"], link:reference-iam-disaster-rec-roles.html#disaster-recovery-application-admin["*Administrateur d'application de reprise après sinistre*"], ou link:reference-iam-disaster-rec-roles.html#disaster-recovery-viewer["*Visionneuse de reprise après sinistre*"] 
+|===
+
+
+[[choose-where-to-assign-each-role]]
+[[choose-scope]]
+== Choisissez où attribuer chaque rôle
+
+Attribuez à chaque rôle le périmètre le plus restreint possible qui couvre le travail de l'utilisateur :
+
+* Attribuez au niveau de l’organisation pour donner à un utilisateur ce rôle dans chaque dossier et chaque flotte.
+* Attribuez au niveau d’un dossier pour donner à un utilisateur le même accès à toutes les flottes d’une même région ou d’un même département.
+* Affecter à une flotte permet de limiter un utilisateur aux ressources de cette flotte.
+
+
+L'attribution d'un dossier s'applique à toutes les flottes qui se trouvent en dessous. Une attribution à un niveau inférieur ajoute des autorisations et ne peut pas supprimer l'accès dont l'utilisateur hérite d'un niveau supérieur.
+
+Attribuez chaque rôle dans le périmètre qui contient les ressources nécessaires à cette fonction. Par exemple, un utilisateur qui gère les systèmes de stockage et la protection d'une flotte a besoin de *Storage admin* et de *Backup and recovery backup admin* pour cette flotte.
+
+* link:concept-iam-rbac.html#role-inheritance["Découvrez comment fonctionne l'héritage des rôles"].
+
+
+
+
+[[choose-roles-for-administering-console-local-deployment]]
+[[platform-role-examples]]
+== Choisissez les rôles pour administrer le déploiement local de Console
+
+Déterminez comment répartir l'administration entre les responsables centraux, les responsables régionaux et les spécialistes.
+
+
+
+[[decide-what-the-first-user-keeps]]
+[[plan-first-user-roles]]
+=== Décidez de ce que le premier utilisateur conserve
+
+Le premier utilisateur à se connecter ne possède que les rôles *Organization admin* et *Console operations admin* :
+
+* *Administrateur de l'organisation* permet à l'utilisateur de gérer les accès et les flottes.
+* *Console operations admin* permet à cet utilisateur de tout configurer sur la page Console > Configurations système, y compris une migration depuis Active IQ Unified Manager.
+
+
+Après avoir ajouté d'autres administrateurs, laissez ces rôles à cet utilisateur ou transférez-les à un ou plusieurs autres utilisateurs :
+
+* Si vous déplacez *Console operations admin*, attribuez-le à un utilisateur qui possède également *Organization admin*. Cet utilisateur peut alors configurer les paramètres, effectuer la migration et accorder l'accès à d'autres utilisateurs.
+* Le déploiement local de Console nécessite toujours au moins un administrateur de l'organisation. Attribuez le rôle à un autre utilisateur avant de le retirer au premier.
+
+
+
+
+[[delegate-administration-to-regional-leads]]
+[[delegate-platform-administration]]
+=== Déléguer l'administration aux responsables régionaux
+
+Dans une organisation qui regroupe les systèmes de stockage par région, répartissez l'administration par responsabilité :
+
+* Les responsables de la gouvernance centrale détiennent le rôle *Organization admin*. Ce rôle permet également de configurer l’intégration LLM et de retirer un système d’une flotte ou de le supprimer définitivement.
+* Les responsables régionaux détiennent le rôle *Folder or fleet admin* sur leur dossier régional. Ils gèrent les flottes, les ressources et les membres de ce dossier et peuvent découvrir ou modifier des systèmes. Ils gèrent uniquement les autorisations des dossiers et des flottes qu'ils administrent. Ils ne peuvent ni retirer un système d'une flotte, ni supprimer définitivement un système, ni configurer une intégration LLM, ni configurer la distribution des notifications.
+
+
+
+
+[[keep-administration-with-a-small-team]]
+[[centralize-platform-administration]]
+=== Assurez l’administration avec une petite équipe
+
+Utilisez *Super admin* avec parcimonie. Attribuez des rôles plus spécifiques aux utilisateurs qui n'ont pas besoin d'un accès administratif complet.
+
+* link:reference-iam-platform-roles.html["Vérifier les autorisations des rôles d’administrateur d’organisation, d’administrateur de dossier ou de flotte, de fédération et Super"].
+* link:reference-iam-console-operations-roles.html["Vérifier les autorisations du rôle des opérations de Console"].
+
+
+
+
+[[choose-roles-for-storage-management-and-monitoring]]
+[[application-role-examples]]
+== Choisissez les rôles pour la gestion et la surveillance du stockage
+
+Déterminez qui modifie les systèmes de stockage, qui se contente de les surveiller et qui gère les étiquettes.
+
+
+
+[[divide-storage-monitoring-and-label-work]]
+[[divide-storage-monitoring-label-work]]
+=== Séparer le stockage, la surveillance et le travail d'étiquetage
+
+Tenez compte de ces limites lorsqu'une équipe de stockage ajoute des systèmes de stockage pris en charge aux parcs et surveille leur état de santé :
+
+* L'administrateur du stockage peut découvrir, modifier et supprimer des systèmes dans le déploiement local de Console.
+* Le *spécialiste de l'état du système* peut saisir les identifiants de System Manager, mais ne peut pas consulter les notifications.
+* *Storage viewer* peut consulter les notifications dans le périmètre attribué, mais ne peut pas détecter les systèmes.
+* *Operations support analyst* peut configurer les alertes, et pas seulement les consulter.
+* link:reference-iam-storage-roles.html["Vérifier les autorisations du rôle de stockage"].
+* link:reference-iam-analyst-roles.html["Vérifiez les autorisations de l’analyste du support des opérations"].
+* link:reference-iam-labels-roles.html["Examiner les autorisations des rôles d’étiquette"].
+
+
+
+
+[[choose-roles-for-data-services]]
+[[data-service-role-examples]]
+== Choisissez les rôles pour les services de données
+
+Déterminez qui protège, restaure ou clone les données, et qui planifie et gère la reprise après sinistre.
+
+
+
+[[divide-backup-restore-and-clone-work]]
+[[separate-protection-responsibilities]]
+=== Diviser les tâches de sauvegarde, de restauration et de clonage
+
+Une équipe de protection peut confier les tâches de sauvegarde, de restauration et de clonage à différents utilisateurs dans les flottes qu'elle protège. Parmi les rôles de sauvegarde et de restauration, seul *Backup and recovery super admin* ajoute des hôtes, installe des plug-ins, ajoute les identifiants de l'hôte, de l'instance et de vCenter, et active la licence. Lorsque vous séparez les autres tâches, prévoyez un utilisateur capable d'effectuer cette configuration.
+
+* link:reference-iam-backup-rec-roles.html["Vérifier les autorisations du rôle de sauvegarde et de restauration"].
+
+
+
+
+[[divide-replication-planning-from-failover]]
+[[separate-recovery-responsibilities]]
+=== Dissocier la planification de la réplication du basculement
+
+Tenez compte de ces limites lorsqu'une équipe de récupération réplique des workloads et effectue des basculements :
+
+* *L'administrateur d'applications de reprise après sinistre* crée et modifie des plans de réplication et exécute des tests de basculement, mais ne peut pas effectuer de basculements, de retours arrière ou de migrations.
+* *L'administrateur du basculement de reprise après sinistre* effectue des basculements, des restaurations après basculement et des migrations, et peut également créer et modifier des plans de réplication, mais ne peut pas ajouter de sites ou de clusters.
+* Seul *Disaster recovery admin* peut ajouter des sites ou des clusters, découvrir des workloads et créer des rapports. Prévoyez un utilisateur capable d'effectuer cette configuration.
+* link:reference-iam-disaster-rec-roles.html["Examiner les autorisations du rôle de reprise après sinistre"].
+
+
+
+
+[[assign-roles-to-service-accounts-and-federated-groups]]
+[[plan-member-types]]
+== Attribuer des rôles aux comptes de service et aux groupes fédérés
+
+Chaque membre, y compris les comptes de service, les utilisateurs d'annuaire et les groupes fédérés, a besoin d'au moins un rôle pour accéder au déploiement local de Console.
+
+* Attribuez un rôle à un groupe fédéré afin de donner à tous ses membres le même accès.
+* Attribuez à chaque compte de service le rôle le plus précis possible en fonction de ses besoins d'intégration.
+
+
+
+
+[[review-console-local-deployment-access-as-responsibilities-change]]
+[[review-access]]
+== Examinez l’accès au déploiement local de Console à mesure que les responsabilités évoluent
+
+Vérifiez les droits d'accès lorsqu'un membre change de poste, rejoint une nouvelle équipe ou quitte l'entreprise. Ajoutez ou modifiez les rôles en fonction des nouvelles responsabilités. Pour révoquer tous les accès d'un membre, supprimez le membre, car il est impossible de supprimer son dernier rôle.
+
+* link:task-iam-manage-roles.html["Examinez les rôles qu'occupe un membre au sein de votre organisation"].
+* link:task-iam-users-fleets-assign.html["Vérifier qui a accès à un dossier ou à une flotte"].
+* link:task-iam-manage-members-permissions.html["Ajouter des membres et attribuer des rôles initiaux"].
+

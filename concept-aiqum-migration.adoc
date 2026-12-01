@@ -1,0 +1,173 @@
+---
+sidebar: sidebar 
+permalink: concept-aiqum-migration.html 
+keywords: Active IQ Unified Manager, AIQUM, migration, NCL, clusters, users, roles, directory server, email server, performance service levels, performance policies, storage classes, fleet, validation, historical data 
+summary: Déterminez quelles ressources Active IQ Unified Manager intégrer au déploiement local de NetApp Console, et prévoyez ce que la migration n’importera pas. 
+---
+= Planifiez votre migration d’Active IQ Unified Manager vers le déploiement local de NetApp Console
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Décidez quelles ressources transférer depuis Active IQ Unified Manager (Unified Manager) vers le déploiement local de NetApp Console, et prévoyez les éléments que la migration n'importe pas.
+
+
+
+[[requirements-and-limits-for-a-unified-manager-migration]]
+== Exigences et limites pour une migration de Unified Manager
+
+* Un utilisateur qui possède le rôle Super admin ou le rôle d’administrateur des opérations Console peut exécuter une migration. link:task-aiqum-migrate-console.html#before-you-begin["Découvrez comment obtenir le rôle dont vous avez besoin"].
+* Le déploiement local de Console prend en charge la migration depuis Unified Manager 9.13 ou version ultérieure, ainsi que la migration des clusters exécutant ONTAP 9.12 ou version ultérieure.
+
+
+
+
+[[resources-you-can-migrate-from-active-iq-unified-manager]]
+== Ressources que vous pouvez migrer depuis Active IQ Unified Manager
+
+L'assistant de migration détecte les ressources Unified Manager suivantes et vous permet de choisir celles à importer :
+
+[cols="1,3"]
+|===
+| Ressource | Comment le déploiement local de Console l’importe 
+
+
+| Groupes | Le déploiement local de Console ajoute les clusters que vous sélectionnez à une flotte nommée *Unified Manager Fleet*. Vous fournissez les identifiants d'administrateur ONTAP pour chaque cluster. 
+
+
+| Utilisateurs locaux | Le déploiement local de Console importe les utilisateurs que vous sélectionnez et attribue à chaque utilisateur un rôle. 
+
+
+| Utilisateurs distants | Le déploiement local de Console importe les utilisateurs que vous sélectionnez et attribue un rôle à chaque utilisateur. Les utilisateurs distants se connectent au serveur d'annuaire. 
+
+
+| Serveur d'annuaire | Vous pouvez choisir de migrer le serveur d'annuaire Unified Manager ou de ne pas en migrer. Le déploiement local de Console utilise le serveur d'annuaire pour la connexion des utilisateurs distants. Le déploiement local de Console migre uniquement un serveur Active Directory activé. 
+
+
+| Serveur de messagerie | Vous pouvez choisir d’utiliser le serveur de messagerie déjà configuré dans le déploiement local de Console ou de migrer le serveur de messagerie de Unified Manager. Le déploiement local de Console utilise le serveur de messagerie pour inviter les utilisateurs locaux et envoyer des notifications. 
+
+
+| Niveaux de service de performance | Le déploiement local de Console importe chaque niveau de service de performance personnalisé que vous sélectionnez en tant que stratégie de performance et crée une classe de stockage pour chaque stratégie importée. 
+|===
+Une fois la migration réussie, vous pouvez également importer 90 jours de données historiques.
+
+
+
+[[resource-dependencies-in-a-unified-manager-migration]]
+[[resource-dependencies]]
+== Dépendances des ressources dans une migration de Unified Manager
+
+Certaines ressources dépendent d'autres ressources :
+
+* *Utilisateurs locaux* : le déploiement local de Console les importe uniquement si Unified Manager ou le déploiement local de Console dispose d’un serveur de messagerie.
+* *Utilisateurs distants* : le déploiement local de Console les importe uniquement dans les cas suivants :
++
+** Le déploiement local de Console ne dispose pas de serveur d'annuaire, et vous migrez le serveur d'annuaire de Unified Manager.
+** Le déploiement local de Console dispose déjà d'un serveur Active Directory avec les mêmes paramètres que le serveur d'annuaire Unified Manager. Le déploiement local de Console compare le DN de base et l'adresse IP pour confirmer la correspondance.
+
+
+* *Serveur d'annuaire* : si le déploiement local de Console dispose déjà d'un serveur d'annuaire, l'assistant désactive l'option de migration du serveur d'annuaire Unified Manager.
+
+
+
+
+[[resources-that-console-local-deployment-does-not-import-from-unified-manager]]
+[[resources-not-imported]]
+== Ressources que le déploiement local de Console n’importe pas depuis Unified Manager
+
+Le déploiement local de Console n'importe pas toutes les ressources détectées. L'assistant indique si chaque ressource est prête à être importée et explique pourquoi elle ne l'est pas.
+
+* *Niveaux de service de performance définis par le système* : le déploiement local de Console inclut déjà des stratégies de performance définies par le système. Pour chaque niveau, il crée une classe de stockage si elle n’existe pas et y associe vos charges de travail.
+* *Niveaux de service de performance personnalisés correspondant à une stratégie de performance de déploiement local Console existante* : le déploiement local Console n’importe pas les doublons.
+* *Niveaux de service de performance définissant les IOPS maximales en fonction de l'espace alloué* : le déploiement local de Console n'importe pas ces niveaux.
+* *Utilisateurs que le déploiement local de Console ne peut pas importer :*
++
+** Utilisateurs de la base de données, utilisateurs verrouillés, l’utilisateur de maintenance et groupes distants.
+** Un utilisateur qui existe déjà dans le déploiement local de Console avec la même adresse e-mail.
+** Un utilisateur distant lorsqu'aucun serveur d'annuaire n'est disponible dans Unified Manager ou après la migration.
+** Un utilisateur local lorsqu'aucun serveur de messagerie n'est disponible après la migration.
+
+
+* *Serveurs d'annuaire OpenLDAP* : le déploiement local de Console migre uniquement Active Directory.
+* *Autres paramètres de Unified Manager* : le déploiement local de Console migre uniquement les clusters, les utilisateurs, le serveur d’annuaire, le serveur de messagerie et les niveaux de service de performance. Il ne migre pas les autres paramètres, tels que les paramètres d’alerte, les seuils et les étiquettes.
+
+
+
+
+[[console-local-deployment-roles-for-imported-unified-manager-users]]
+[[user-roles-in-console]]
+== Rôles de déploiement local de Console pour les utilisateurs Unified Manager importés
+
+Le déploiement local de Console attribue à chaque utilisateur importé un rôle en fonction de son rôle dans Unified Manager :
+
+[cols="1,1,1"]
+|===
+| Rôle dans Unified Manager | Rôle dans le déploiement local de Console | Portée 
+
+
+| Administrateur d’application | Super administrateur | Organisation 
+
+
+| Administrateur de stockage | Administrateur de stockage | Flotte 
+
+
+| Opérateur | Visionneuse de stockage | Flotte 
+|===
+Pour les rôles avec une portée de flotte, le déploiement local de Console attribue le rôle pour *Unified Manager Fleet*. Le déploiement local de Console ne migre pas les groupes d'utilisateurs.
+
+Le déploiement local de Console attribue le rôle de Super admin à chaque administrateur d’application. Si votre organisation applique le principe du moindre privilège, vérifiez les attributions importées et attribuez à chaque utilisateur un rôle plus spécifique si celui-ci n’a pas besoin d’un accès administratif complet. link:reference-iam-platform-roles.html#super-admin-roles["Découvrez les autorisations de Super admin"].
+
+
+
+[[migration-statuses-and-next-actions-in-a-unified-manager-migration]]
+== États de migration et actions suivantes dans une migration Unified Manager
+
+L'assistant de migration comporte trois étapes : *Découverte*, *Vérification et validation des ressources* et *Migration*. La validation et la migration s'exécutent en arrière-plan et peuvent prendre plusieurs minutes. Vous pouvez quitter l'assistant et suivre la progression sur la page *Migrer Active IQ Unified Manager*.
+
+Le tableau *Migration* affiche l'état de chaque exécution et la prochaine action que vous pouvez entreprendre :
+
+[cols="1,3"]
+|===
+| Statut | Prochaine action 
+
+
+| *Échec de la validation* | Sélectionnez *Corriger les erreurs*, corrigez les erreurs et validez à nouveau. 
+
+
+| *Migration* | Veuillez patienter jusqu'à la fin de la migration. Aucune action de votre part n'est requise. 
+
+
+| *Migré* | Vous pouvez également sélectionner *Importer l'historique* pour importer 90 jours de données historiques. 
+
+
+| *Migration partielle*, avec un statut d’historique *Échec* | Sélectionnez *Historique d'importation* pour réessayer l'importation. 
+
+
+| *Échec* | Sélectionnez l'action en attente, *Migrer*, pour réessayer uniquement les ressources ayant échoué. 
+|===
+Si la découverte échoue et que vous quittez l'assistant, sélectionnez *Rediscover* pour l'exécution.
+
+
+
+[[historical-data-you-can-import-from-unified-manager]]
+[[historical-data-you-can-import]]
+== Données historiques que vous pouvez importer depuis Unified Manager
+
+Une fois la migration réussie, vous pouvez importer 90 jours d'historique de capacité et de performances pour les clusters migrés, afin que les graphiques du déploiement local de Console affichent les tendances d'avant la migration.
+
+Vous n'importez pas ces données directement depuis l'assistant. Vous téléchargez un outil d'exportation depuis le déploiement local de Console, vous l'exécutez sur l'hôte Unified Manager, puis vous téléversez le fichier qu'il crée.
+
+Tenez compte des points suivants avant d'importer les données historiques :
+
+* Le déploiement local de Console importe les données des 90 derniers jours uniquement. Pour l'historique de capacité, il importe un point de données par jour pour les 30 derniers jours et un point de données par semaine pour les 60 jours restants. Pour l'historique des performances, il importe des échantillons de 5 minutes pour les 30 derniers jours et des agrégations horaires pour les 60 jours restants.
+* Si Unified Manager ne contient aucun enregistrement pour une période donnée, les graphiques du déploiement local de Console affichent un écart. Le déploiement local de Console ne remplit pas ces écarts avec une valeur de zéro.
+
+
+link:reference-aiqum-metrics-mapping.html["Découvrez quels graphiques affichent l'historique importé et ce qui n'est pas repris."].
+
+link:task-aiqum-migrate-console.html["Découvrez comment migrer d'Unified Manager vers le déploiement local de Console"].

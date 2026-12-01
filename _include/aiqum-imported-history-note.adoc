@@ -1,0 +1,6 @@
+= 
+:allow-uri-read: 
+
+
+
+NOTE: Si vous avez effectué une migration depuis Active IQ Unified Manager, certains graphiques affichent votre historique importé. link:reference-aiqum-metrics-mapping.html["Découvrez quels graphiques affichent l'historique importé et quel historique n'est pas conservé."]

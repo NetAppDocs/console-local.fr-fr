@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: concept-monitor-storage.html 
 keywords: monitor, health, performance, alerts, workload analyzer, remediation, netapp console local, console local 
-summary: NetApp Console local deployment fournit des tableaux de bord de santé à l’échelle de la flotte, une analyse approfondie des volumes, des alertes configurables et une correction guidée ou automatisée afin que vous puissiez identifier et résoudre les problèmes de stockage avant qu’ils n’affectent les charges de travail. 
+summary: 'Surveillez le stockage dans le déploiement local de NetApp Console grâce à des tableaux de bord de l"état de santé à l"échelle de la flotte, à l"analyse des volumes, à des alertes configurables et à une correction guidée ou automatisée.' 
 ---
 = Surveillance du stockage dans le déploiement local de NetApp Console
 :hardbreaks:

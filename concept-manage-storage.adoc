@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: concept-manage-storage.html 
 keywords: fleet management, folders, fleets, storage management, storage classes, provisioning, netapp console local 
-summary: 'Découvrez comment fonctionnent la gestion de flotte et la gestion du stockage dans le déploiement local de NetApp Console, y compris la hiérarchie, le contrôle d"accès, les normes et les méthodes de provisionnement.' 
+summary: 'Découvrez comment la gestion de flotte et la gestion du stockage fonctionnent dans le déploiement local de NetApp Console, notamment la hiérarchie, le contrôle d"accès, les normes et le provisionnement.' 
 ---
 = Découvrez la gestion de flotte dans le déploiement local de NetApp Console
 :hardbreaks:
@@ -14,7 +14,7 @@ summary: 'Découvrez comment fonctionnent la gestion de flotte et la gestion du 
 
 
 [role="lead"]
-La gestion de flotte dans NetApp Console lors d’un déploiement local consiste à organiser les systèmes de stockage en groupes logiques afin d’appliquer des politiques cohérentes, de contrôler l’accès et de surveiller l’état des clusters associés. Au lieu de gérer chaque cluster indépendamment, la gestion de flotte vous permet de considérer votre flotte comme un pool de ressources commun pour soutenir vos objectifs de stockage des données.
+Organisez les systèmes de stockage en flottes dans le déploiement local de NetApp Console afin de pouvoir appliquer des politiques cohérentes, contrôler l'accès et surveiller l'état de santé des clusters associés, au lieu de gérer chaque cluster indépendamment.
 
 À mesure que votre environnement de stockage s'étend, la gestion de clusters individuels devient difficile. La gestion de flotte résout ce problème en vous offrant une méthode structurée pour regrouper les systèmes apparentés, déléguer les responsabilités et garantir que chaque cluster fonctionne selon les mêmes normes.
 
@@ -81,11 +81,11 @@ Le déploiement local sur NetApp Console assure une surveillance de l'état et d
 [[how-storage-management-works]]
 == Comment fonctionne la gestion du stockage
 
-La gestion du stockage consiste à définir des normes de stockage, à les appliquer de manière cohérente et à gérer les charges de travail de façon à ce qu'elles restent alignées dans le temps. Dans un déploiement local NetApp Console, ces normes sont exprimées sous forme de politiques de classes de stockage et de classes de stockage, limitées aux fleets, et appliquées via des workflows de provisionnement régis par le RBAC et la journalisation d'audit.
+La gestion du stockage consiste à définir des normes de stockage, à les appliquer de manière cohérente et à exploiter les workloads afin qu'ils restent alignés au fil du temps. Dans le déploiement local de Console, ces normes sont exprimées sous forme de stratégies de classe de stockage et de classes de stockage, et vous les appliquez lors du provisionnement d'un volume ou d'un LUN, ou lorsque vous associez une classe à un volume déjà existant. Le provisionnement reste limité aux flottes auxquelles vous avez accès et est régi par le RBAC et la journalisation d'audit.
 
 Le déploiement local sur console relie quatre concepts en un seul flux de travail :
 
-* Les *flottes* définissent le périmètre de gestion du stockage. Une flotte regroupe des systèmes afin que vous puissiez contrôler l'accès, appliquer des normes de manière cohérente et gérer les ressources comme une unité.
+* Les *flottes* définissent le périmètre dans lequel vous gérez le stockage. Une flotte regroupe des systèmes afin que vous puissiez contrôler l'accès et gérer ces systèmes comme une unité.
 * Les *politiques de classe de stockage* définissent des normes comme des éléments de base réutilisables (performance, capacité, sécurité, protection des données).
 * Les *classes de stockage* expriment l'intention de charge de travail. Une classe de stockage est un modèle nommé assemblé à partir d'une ou plusieurs stratégies.
 * Les flux de travail de provisionnement créent du stockage dans un cadre sécurisé. Différents flux de travail prennent des décisions de configuration différemment, mais tous peuvent appliquer des classes de stockage et restent soumis au contrôle d'accès basé sur les rôles (RBAC) et à la journalisation d'audit.
@@ -99,8 +99,10 @@ Le déploiement local sur console relie quatre concepts en un seul flux de trava
 Le déploiement local sur console prend en charge trois approches de provisionnement, toutes régies par le RBAC, la journalisation d'audit et les normes de classe de stockage :
 
 * *Provisionnement manuel* - Vous sélectionnez le système cible et spécifiez directement les détails de configuration. Utilisez cette option lorsque vous avez besoin d'un contrôle explicite sur la sélection et la configuration du système.
+
+
 * *Provisionnement automatisé* : vous fournissez les entrées de charge de travail et, si vous le souhaitez, sélectionnez une classe de stockage. Le déploiement local via NetApp Console recommande l’emplacement le plus adapté et applique des paramètres basés sur la classe afin de réduire les interventions manuelles.
-* *Provisionnement assisté par IA (agent)* - Vous décrivez vos besoins en langage naturel. Le déploiement local via NetApp Console propose un plan contraint par le contrôle d'accès basé sur les rôles (RBAC) et les classes de stockage, puis effectue le provisionnement uniquement après votre validation et approbation.
+* *Provisionnement assisté par l’IA (agentique)* - Vous décrivez ce dont vous avez besoin en langage naturel. Le déploiement local de Console propose un plan contraint par le RBAC et les classes de stockage, puis le provisionne. Vous choisissez d’approuver d’abord le plan ou de laisser l’assistant poursuivre sans demander.
 
 
 

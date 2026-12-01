@@ -1,10 +1,10 @@
 ---
 sidebar: sidebar 
 permalink: task-console-asst-use.html 
-keywords: console assistant, ai assistant, ask questions, provision storage, natural language, agentic, netapp console local 
-summary: 'Utilisez l"assistant de la console pour obtenir des conseils sur le stockage, des analyses, le provisionnement et les opérations prises en charge dans le déploiement local de NetApp Console.' 
+keywords: console assistant, ai assistant, Console assistant, provision storage, natural language, netapp console local deployment, read-only, read-write, ask, allow, stop a task, performance, capacity 
+summary: Utilisez l’assistant Console pour obtenir des conseils sur le stockage, des réponses aux questions de capacité et de performances, le provisionnement et les opérations prises en charge dans le déploiement local de NetApp Console. 
 ---
-= Utilisez l’assistant NetApp Console dans le déploiement local de NetApp Console
+= Utilisez l’assistant Console dans le déploiement local de NetApp Console
 :hardbreaks:
 :allow-uri-read: 
 :nofooter: 
@@ -14,28 +14,12 @@ summary: 'Utilisez l"assistant de la console pour obtenir des conseils sur le st
 
 
 [role="lead"]
-Utilisez l’assistant NetApp Console dans le déploiement local de NetApp Console pour gérer le stockage et obtenir des réponses en langage naturel. Décrivez ce dont vous avez besoin en langage simple, et le déploiement local de NetApp Console agit en fonction de vos stratégies de stockage et de la gestion des accès basée sur les rôles.
+Posez des questions à l'assistant Console dans le déploiement local de NetApp Console pour obtenir des réponses ou des modifications de stockage en langage clair, dans le respect de vos règles et de vos rôles d'accès.
 
 
 NOTE: Cette documentation relative à la connexion d'un LLM à l'assistant Console pour activer les fonctionnalités d'IA est fournie à titre d'aperçu technologique. Dans le cadre de cette offre d'aperçu, NetApp se réserve le droit de modifier les détails, le contenu et le calendrier de cette offre avant sa disponibilité générale.
 
 Les actions de l'assistant sont limitées par votre accès basé sur les rôles qui vous a été attribué. link:reference-iam-predefined-roles.html["Découvrez les rôles d'accès"].
-
-
-
-[[see-what-you-can-do-with-the-console-assistant]]
-== Découvrez ce que vous pouvez faire avec l'assistant Console
-
-Identifiez les conditions de stockage et les actions prises en charge grâce à une interface conversationnelle unique, afin que vous puissiez décider quand une assistance ou une intervention est nécessaire. Posez une question ou décrivez une tâche, et il vous renverra une réponse, une analyse ou une action proposée. L’assistant offre les fonctionnalités suivantes :
-
-* *Provisionnement du stockage* Décrivez une charge de travail en langage clair. L’assistant vous recommande une classe de stockage et un emplacement, puis crée le volume ou le LUN après que vous avez confirmé les détails. Par exemple, demandez-lui de créer un volume CIFS d’une capacité spécifique. L’assistant identifie le cluster et la machine virtuelle de stockage (SVM), renseigne les paramètres requis et provisionne le stockage.
-* *Analyse des indicateurs* Demandez les indicateurs de capacité, de performance et de stockage pris en charge pour les ressources dans votre périmètre autorisé. L’assistant renvoie une analyse en lecture seule basée sur l’état du parc disponible.
-* *Recherchez et obtenez des conseils* Posez des questions sur votre environnement de stockage, découvrez les fonctionnalités de déploiement local de la Console, et obtenez des réponses contextuelles à partir de la documentation NetApp et de l'état actuel de votre parc.
-* *Analyser les alertes* Demandez à l'assistant d'examiner une alerte active. Il analyse le problème et propose une solution ou, avec votre confirmation, effectue une action corrective.
-* *Gérez les systèmes ONTAP* Demandez une opération de gestion ONTAP prise en charge en langage naturel. L’assistant identifie le contexte système ou SVM manquant, présente l’opération proposée et requiert une confirmation avant toute opération d’écriture.
-
-
-L'assistant envoie des requêtes uniquement au point de terminaison LLM configuré par votre administrateur dans le déploiement local de Console. Il demande une confirmation avant d'effectuer toute modification du stockage, et toutes les actions respectent les contrôles d'accès basés sur les rôles attribués à votre compte.
 
 
 
@@ -48,31 +32,110 @@ L'assistant envoie des requêtes uniquement au point de terminaison LLM configur
 
 
 
-[[ask-the-console-assistant-a-question-or-request-an-action]]
-== Posez une question à l'assistant de la console ou demandez une action
+[[choose-when-the-console-assistant-asks-before-it-acts]]
+[[console-assistant-capabilities]]
+== Choisissez quand le Console assistant vous demande confirmation avant d’agir
 
-Demandez les travaux de stockage pris en charge de manière conversationnelle afin de pouvoir évaluer les changements proposés avant qu'ils n'affectent votre infrastructure.
+Choisissez si l’assistant Console doit vous demander votre autorisation avant d’analyser le stockage ou d’y apporter des modifications, afin que chaque action fasse l’objet de la vérification nécessaire.
+
+Vos niveaux s'appliquent uniquement à la session en cours. Par défaut, les deux capacités sont configurées sur « Demander ». Si vous souhaitez des niveaux différents, veuillez les redéfinir dans une nouvelle session.
+
+* Pour obtenir des réponses sans modifier le stockage, utilisez *Read-only*. *Manage storage* n'est pas disponible.
+* Pour examiner chaque modification de stockage, utilisez *Lecture-écriture* et définissez *Gérer le stockage* sur *Demander*.
+* Pour permettre une modification de stockage sans invite, utilisez *Lecture-écriture* et définissez *Gérer le stockage* sur *Autoriser*.
+
+
+Définissez l'une ou l'autre de ces fonctionnalités sur *Off* si vous ne souhaitez pas que l'assistant l'utilise.
 
 .Étapes
 . Depuis le tableau de bord de déploiement local de la NetApp Console, sélectionnez le bouton *Console assistant*.
-. Sélectionnez un mode d'accès :
+. Sélectionnez l'icône d'engrenage à côté des options *Lecture seule* et *Lecture-écriture*.
+. Dans la section *Capacités et autonomie*, sélectionnez un niveau pour chaque capacité :
 +
-** Sélectionnez *Lecture seule* pour poser des questions et obtenir des conseils sans apporter de modifications.
-** Sélectionnez *Lecture/écriture* pour permettre à l'assistant d'agir sur votre infrastructure de stockage.
+** *Désactivé* : L’assistant n’utilise pas cette fonctionnalité.
+** *Demander*: L’assistant vous demande votre approbation avant d’utiliser cette fonctionnalité pour une nouvelle requête.
+** *Autoriser* : L’assistant utilise cette fonctionnalité sans demander d’approbation.
++
+*Analyser le stockage* collecte et analyse les données de performance et de capacité. *Gérer le stockage* permet de créer, modifier et supprimer des objets de stockage et de protection des données, et est disponible uniquement en mode *Lecture-écriture*.
 
 
-. Saisissez une invite qui décrit votre question ou votre tâche, puis sélectionnez *Envoyer*.
+
+. Pour afficher dans le chat la fonctionnalité utilisée par l'assistant, activez *Enregistrer la fonctionnalité utilisée dans le chat*. Les demandes d'approbation s'affichent toujours lorsque cette option est désactivée.
+
+
+
+
+[[review-the-actions-the-console-assistant-supports]]
+== Examinez les actions prises en charge par l’assistant Console
+
+Identifiez l'opération qui correspond à votre tâche afin de pouvoir demander des conseils ou une modification du stockage que l'assistant Console prend en charge.
+
+* *Provisionnement du stockage* Déterminez quel système doit héberger un nouveau volume ou LUN. link:reference-console-assistant-operations.html#storage-provisioning["Découvrez comment l'assistant Console provisionne le stockage"].
+* *Métriques et analyses* Analysez la capacité et les performances dans votre périmètre. link:reference-console-assistant-operations.html#metrics-and-analytics["Apprenez à analyser la capacité et les performances"].
+* *Gestion ONTAP* Afficher ou modifier un système ONTAP enregistré. link:reference-console-assistant-operations.html#ontap-management["Découvrez les opérations ONTAP prises en charge"].
+* *Assistance conversationnelle et recherche* Renseignez-vous sur votre environnement de stockage ou sur une fonctionnalité de déploiement local de Console.
+
+
+L'assistant envoie des requêtes uniquement au point de terminaison LLM configuré par votre administrateur dans le déploiement local de Console.
+
+
+
+[[find-which-system-should-host-a-new-volume]]
+== Déterminez quel système doit héberger un nouveau volume
+
+Utilisez un langage simple pour demander à Console assistant de vous aider à déterminer quel système doit héberger un nouveau volume. La recommandation s’appuie sur vos classes de stockage, de sorte que le volume respecte les normes que vous avez définies pour ce workload. Vous décidez si vous voulez vérifier le volume avant sa création ou laisser l’opération s’exécuter. Suivez la progression afin de savoir quand le volume est créé.
+
+.Étapes
+. Depuis le tableau de bord de déploiement local de la NetApp Console, sélectionnez le bouton *Console assistant*.
+. Sélectionnez un mode :
 +
-Par exemple : `Create a 10GiB volume for home directories named home, and share it with Everyone set to FULL_CONTROL.`
+** Sélectionnez *Lecture seule* pour obtenir la recommandation sans créer le volume.
+** Sélectionnez *Lecture-écriture* pour permettre à l'assistant de créer le volume.
+
+
+. Décrivez le volume et indiquez quel système doit l'héberger, puis sélectionnez *Envoyer*.
++
+Par exemple : `Create a 10GiB volume for shared files and recommend which system should host it.`
 
 . Examinez la réponse de l'assistant :
 +
-** Pour une question, l'assistant renvoie une réponse sur laquelle vous pouvez agir.
-** Pour une action, l'assistant affiche l'action suggérée, demande les informations manquantes telles que le niveau d'autorisation, puis demande une confirmation avant de poursuivre.
+** L'assistant recommande le système qui devrait héberger le volume.
+** Lors de la création du volume, l'action suggérée s'affiche et des informations complémentaires sont demandées. Si l'option *Gérer le stockage* est définie sur *Demander*, l'assistant sollicite votre confirmation avant de poursuivre.
 
 
-. Confirmez l'action. Pour les opérations asynchrones, telles que la création d'un volume, l'assistant crée une tâche pour exécuter la requête.
+. Si l'assistant demande une approbation, approuvez l'action.
++
+Lorsque l'option *Gérer le stockage* est définie sur *Autoriser*, l'assistant exécute la modification sans demander d'autorisation. Pour les opérations qui ne se terminent pas immédiatement, comme la création d'un volume, l'assistant crée une tâche.
+
 . Pour vérifier l'état d'une requête, interrogez l'assistant. Par exemple, saisissez  `Let me know when the job completes`, et l'assistant retourne l'état actuel.
+
+
+Si votre rôle vous permet de consulter la page Audit, link:task-audit-console-activity.html#review-console-assistant-workflows["examiner les flux de travail de l'assistant Console"] pour identifier qui a lancé les modifications de stockage et examiner les recommandations du système.
+
+
+
+[[ask-another-question-during-a-console-assistant-task]]
+== Posez une autre question pendant une tâche de l’assistant Console
+
+Demandez autre chose pendant l'exécution d'une tâche afin d'obtenir une réponse sans perdre la requête initiale.
+
+.Étapes
+. Pour poser une autre question pendant qu'une tâche est en cours, saisissez la nouvelle question dans la même conversation. Vous pourrez ensuite poursuivre votre demande initiale.
+. Si l'assistant considère la nouvelle question comme une tâche distincte, il ouvre un nouvel onglet. Poursuivez cette demande dans ce nouvel onglet.
+
+
+
+
+[[stop-a-console-assistant-task]]
+== Arrêter une tâche de l’assistant Console
+
+Interrompez une tâche en cours afin que les étapes suivantes ne démarrent pas et que vous puissiez voir quelles modifications de stockage sont déjà terminées.
+
+.Étapes
+. Pour arrêter la tâche en cours, sélectionnez *Arrêter*.
++
+Les modifications déjà terminées restent en place. Une modification déjà envoyée par l'assistant à ONTAP se poursuit, et les étapes suivantes de cette tâche ne démarrent pas. L'assistant vous informe des travaux seulement partiellement terminés.
+
 
 
 
@@ -86,23 +149,22 @@ Explorez la bibliothèque de prompts pour trouver un point de départ approprié
 . Ouvrez l'assistant Console.
 . Ouvrez la bibliothèque d'invites à partir du bouton dans l'en-tête de l'assistant.
 . Sélectionnez une invite dans la bibliothèque, consultez-la et soumettez la demande.
-. Suivez la réponse de l'assistant. Selon la demande, l'assistant peut fournir des informations, demander des détails supplémentaires ou demander une confirmation avant d'effectuer une action.
+. Suivez la réponse de l'assistant.
++
+Selon la requête, l'assistant peut renvoyer des informations ou demander plus de détails. Vous choisissez si vous souhaitez vérifier une modification de stockage avant son exécution ou la laisser s'exécuter sans demander.
 
 
 
 
-[[use-the-assistant-for-metrics-and-analytics]]
-== Utilisez l'assistant pour les indicateurs et les analyses
 
-Examinez les conditions de capacité et de performance dans la limite de votre périmètre autorisé sans modifier votre environnement de stockage. Posez une question en lecture seule qui identifie la ressource, le périmètre, la métrique et la période que vous souhaitez analyser. L’assistant renvoie une analyse des métriques prises en charge et ne modifie pas votre stockage.
+[[use-the-console-assistant-to-investigate-storage-capacity-and-performance]]
+== Utilisez le Console assistant pour examiner la capacité et les performances du stockage
+
+Analysez la capacité ou les performances dans votre périmètre afin de pouvoir comprendre les indicateurs sans modifier le stockage.
+
+.Étapes
+. Depuis le tableau de bord de déploiement local de la NetApp Console, sélectionnez le bouton *Console assistant*, puis sélectionnez *Read-only*.
+. Saisissez une question qui nomme la ressource, la métrique et la période, puis sélectionnez *Envoyer*.
+
 
 Utilisez l'assistant de la Console pour poser des questions en langage naturel et effectuer une analyse générale des ressources incluses dans votre périmètre autorisé. Utilisez Workload Analyzer lorsque vous avez besoin d'une analyse détaillée et temporelle d'un volume, incluant la latence, le débit, l'utilisation des ressources, la capacité, les événements et les prévisions.
-
-
-
-[[use-the-assistant-for-ontap-management]]
-== Utilisez l'assistant pour la gestion ONTAP
-
-Gérez les opérations ONTAP prises en charge grâce à des propositions d’assistant examinées, afin que les modifications d’infrastructure restent délibérées et contrôlées par des autorisations.
-
-link:reference-console-assistant-operations.html["Découvrez les opérations prises en charge par l'assistant NetApp Console"].

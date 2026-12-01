@@ -1,7 +1,7 @@
 ---
 sidebar: sidebar 
 permalink: concept-monitor-fleets-inventory.html 
-keywords: inventory, fleet inventory, systems, volumes, capacity, security, performance, monitoring, ONTAP, clusters, fleet visibility, capacity planning, storage governance, netapp console local 
+keywords: inventory, fleet inventory, systems, volumes, capacity, security, performance, protection, health, monitoring, ONTAP, clusters, fleet visibility, capacity planning, storage governance, netapp console local 
 summary: 'Utilisez l"inventaire pour surveiller l"état du parc et examiner les ressources de stockage dans le déploiement local de NetApp Console.' 
 ---
 = Surveillez les flottes à l'aide de l'inventaire dans le déploiement local de NetApp Console
@@ -14,9 +14,9 @@ summary: 'Utilisez l"inventaire pour surveiller l"état du parc et examiner les 
 
 
 [role="lead"]
-Dans le déploiement local de NetApp Console, utilisez l'inventaire pour surveiller l'état de santé du parc et examiner les ressources de stockage dans votre environnement. L'inventaire fournit des vues sur la capacité, la sécurité et les performances, ce qui vous aide à identifier les problèmes, à comprendre l'utilisation des ressources et à suivre les systèmes de stockage gérés.
+Dans le déploiement local de NetApp Console, utilisez l'inventaire pour surveiller l'état du parc et examiner les ressources de stockage dans l'ensemble de votre environnement. L'inventaire fournit des vues sur la capacité, la sécurité, les performances, la protection et l'état de santé qui vous aident à identifier les problèmes, à comprendre l'utilisation des ressources et à suivre les systèmes de stockage gérés.
 
-L'inventaire est avant tout un espace de travail d'information et de diagnostic. Depuis l'inventaire, vous pouvez consulter les systèmes, les volumes et d'autres objets de stockage de vos parcs et effectuer des actions courantes telles que le provisionnement de ressources de stockage. Pour les opérations de gestion de stockage avancées, le déploiement local de NetApp Console vous redirige vers System Manager.
+L'inventaire est avant tout un espace de travail d'information et de diagnostic. Depuis l'inventaire, vous pouvez consulter les systèmes, les volumes et d'autres objets de stockage dans l'ensemble de vos parcs et effectuer des actions courantes telles que le provisionnement des ressources de stockage. Pour les opérations avancées de gestion du stockage, le déploiement local de Console vous redirige vers System Manager.
 
 
 
@@ -40,11 +40,13 @@ Selon l'endroit où vous saisissez *Inventaire*, la portée affichée peut être
 *Inventaire* offre plusieurs vues qui vous aident à analyser différents aspects de votre environnement de stockage.
 
 Capacité:: Visualisez l'utilisation de la capacité et identifiez les systèmes, volumes et autres objets de stockage qui consomment des ressources de stockage.
+Protection:: Examinez la couverture de protection et l’état de santé des relations entre les ressources de stockage gérées.
+Santé:: Examinez les pannes matérielles et l'état de fonctionnement des ressources de stockage gérées.
 Sécurité:: Examinez les informations relatives à la sécurité et l'état de conformité des ressources de stockage gérées.
 Performances:: Analysez les indicateurs liés aux performances et identifiez les ressources qui pourraient nécessiter un examen plus approfondi.
 
 
-Les informations affichées varient en fonction de la vue sélectionnée et du type d'objet.
+Les informations affichées varient en fonction de la dimension et de l'onglet d'objet sélectionnés.
 
 
 
@@ -58,6 +60,8 @@ Utilisez *Inventaire* pour :
 * Suivez les systèmes de stockage gérés
 * Identifier les volumes et autres objets qui consomment de la capacité
 * Examiner les problèmes potentiels de sécurité ou de performance
+* Vérifier la couverture de protection et l'état de la relation
+* Identifier les pannes matérielles et autres problèmes de fonctionnement
 * Localiser les ressources qui nécessitent une attention administrative
 
 

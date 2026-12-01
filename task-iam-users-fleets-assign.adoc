@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: task-iam-users-fleets-assign.html 
 keywords: assign members, fleet, folder, access control, roles, storage management, netapp console 
-summary: 'Vérifiez ou modifiez les attributions d"accès des membres pour les dossiers et les parcs de stockage dans le déploiement local de la NetApp Console.' 
+summary: Vérifiez ou modifiez les membres qui ont accès à un dossier ou à une flotte dans le déploiement local de NetApp Console. 
 ---
 = Afficher ou modifier les affectations d'accès à la flotte dans le déploiement local de la NetApp Console
 :hardbreaks:
@@ -14,7 +14,9 @@ summary: 'Vérifiez ou modifiez les attributions d"accès des membres pour les d
 
 
 [role="lead"]
-Auditez ou modifiez les attributions d'accès des membres pour les dossiers et les parcs de stockage dans le déploiement local de la NetApp Console. Les administrateurs de dossiers et de parcs travaillent généralement à partir de cette vue, car elle n'affiche que les étendues qu'ils administrent.
+Vérifiez ou modifiez les membres qui ont accès à un dossier ou à une flotte dans le déploiement local de NetApp Console.
+
+Les administrateurs de dossiers et de parcs travaillent généralement à partir de cette vue, car elle n'affiche que les étendues qu'ils administrent.
 
 .Rôles d'accès requis
 Super administrateur, administrateur d'organisation, ou administrateur de dossier ou de flotte. link:reference-iam-predefined-roles.html["Découvrez les rôles d'accès"].
@@ -62,7 +64,7 @@ Pour ajouter un nouveau membre et lui attribuer son premier rôle, utilisez plut
 ** *Modifier le rôle d'un membre* : Pour tout membre dont le rôle est autre qu'Organization admin, sélectionnez son rôle actuel et choisissez un nouveau rôle. La modification s'applique uniquement à ce niveau ; les rôles hérités d'un niveau supérieur n'apparaissent pas ici.
 ** *Supprimer l'accès d'un membre à ce niveau* : Pour un membre ayant un rôle défini directement dans ce dossier ou cette flotte, supprimez le rôle afin de révoquer son accès à ce niveau. Cela ne supprime pas le membre de votre organisation et n'affecte pas les rôles qu'il détient à d'autres niveaux.
 +
-link:task-iam-manage-roles.html#remove-a-member-from-your-organization["Retirer un membre de votre organisation"].
+link:task-iam-manage-roles.html#remove-a-member-from-your-organization["Supprimer un membre de votre organisation"].
 
 
 

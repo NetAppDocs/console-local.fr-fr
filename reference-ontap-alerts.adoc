@@ -29,7 +29,7 @@ La même alerte EMS peut apparaître comme Critique, Avertissement ou Info, selo
 * *Autre* : Transmis tel quel
 
 
-Le mappage dynamique permet à une seule règle d'alerte d'émettre différents niveaux de gravité en fonction du contexte d'exécution de l'événement EMS.
+Le mappage dynamique permet à un seul moniteur d'alertes d'émettre différents niveaux de gravité en fonction du contexte d'exécution de l'événement EMS.
 
 Les sections ci-dessous regroupent les alertes par catégorie d'impact et trient chaque tableau par ordre alphabétique du nom de l'alerte.
 

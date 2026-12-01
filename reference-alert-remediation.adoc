@@ -14,7 +14,30 @@ summary: 'Référence pour les actions correctives disponibles dans le déploiem
 
 
 [role="lead"]
-Utilisez cette référence pour comprendre les actions correctives disponibles via *Corriger* dans le déploiement local de NetApp Console. Pour chaque action, le tableau décrit ce que fait l'action et l'alerte associée. Examinez les détails de l'action dans la boîte de dialogue de confirmation avant de l'exécuter. Cette référence décrit les actions dans le workflow des alertes ; elle n'indique pas quelles actions l'assistant de la Console peut suggérer.
+Vérifiez ce que fait chaque action corrective dans *Vérifier et corriger* et l’alerte à laquelle elle correspond afin d’exécuter la correction appropriée dans le déploiement local de NetApp Console. Consultez les détails de l’action dans la boîte de dialogue de confirmation avant de l’exécuter.
+
+
+
+[[grouping-and-bulk-remediation]]
+== Regroupement et remédiation en masse
+
+Lorsque la même action corrective s’applique à plusieurs objets, le déploiement local de NetApp Console regroupe ces alertes afin que vous puissiez les examiner et appliquer l’action à certains ou à tous depuis *Vérifier et corriger*, au lieu de les traiter une par une. Ce workflow groupé, compatible avec le traitement en bloc, modifie la façon dont vous appliquez une action à plusieurs objets — il ne modifie pas ce que fait l’action elle-même. link:task-alerts-monitor.html#apply-bulk-remediation-to-grouped-alerts["Découvrez comment appliquer une correction en masse aux alertes groupées"].
+
+Vous pouvez également écarter une suggestion de correction au lieu de l'exécuter.
+
+
+
+[[what-to-expect-when-you-run-an-action]]
+== À quoi vous attendre lorsque vous exécutez une action
+
+* *Vérifier et corriger* apparaît uniquement lorsqu'une action s'applique à l'objet concerné. Deux alertes du même type peuvent différer. Par exemple, une action peut ne pas être proposée pour un volume de protection des données, un volume de partage de charge, un volume FlexCache ou un système ASA r2.
+* La boîte de dialogue de confirmation affiche les valeurs actuelles du système au moment où vous l'ouvrez.
+* Lorsque l'action réussit, l'alerte se ferme.
+* En cas d'échec, l'alerte reste ouverte et le message d'erreur d'ONTAP s'affiche. Une action en plusieurs étapes s'arrête à la première étape ayant échoué, et les étapes déjà exécutées ne sont pas annulées.
+* Vous ne pouvez pas annuler une action après son exécution.
+
+
+Le tableau suivant décrit chaque mesure corrective individuelle.
 
 
 
@@ -26,10 +49,22 @@ Utilisez cette référence pour comprendre les actions correctives disponibles v
 | Action de remédiation | Nom de l'alerte | Description de l'alerte | Zone d'impact | Résumé des mesures correctives 
 
 
-| *Activer la croissance automatique du volume* | Volume plein | Le volume dispose de peu d'espace et approche de sa capacité maximale. | Capacité | Augmente automatiquement la taille d'un volume (jusqu'à une limite configurée) afin de réduire le risque de manque d'espace. 
+| *Activer l'augmentation automatique* | Dépassement du pourcentage de volume utilisé | L’utilisation de la capacité du volume dépasse le seuil de 90 %; risque d’échecs d’écriture. | Capacité | Active la croissance automatique, jusqu'à 120% de la taille actuelle. 
 
 
-| *Redimensionner le volume* | Volume plein | Le volume dispose de peu d'espace et approche de sa capacité maximale. | Capacité | Augmente la taille d'un volume pour fournir immédiatement plus d'espace. 
+| *Redimensionner le volume* | Dépassement du pourcentage de volume utilisé | L’utilisation de la capacité du volume dépasse le seuil de 90 %; risque d’échecs d’écriture. | Capacité | Augmente le volume à une nouvelle taille que vous indiquez. 
+
+
+| *Redimensionner le volume en pourcentage* | Dépassement du pourcentage de volume utilisé | L’utilisation de la capacité du volume dépasse le seuil de 90 %; risque d’échecs d’écriture. | Capacité | Augmente chaque volume sélectionné d'un pourcentage que vous saisissez. 
+
+
+| *Augmenter la taille maximale du redimensionnement automatique* | Volume proche de la capacité maximale d'autosize | Le volume approche de sa taille automatique maximale. | Capacité | Augmente la taille maximale utilisée pour la croissance automatique. Vous devez saisir la nouvelle valeur maximale. 
+
+
+| *Augmenter le nombre d'inodes* | Nombre d'inodes du volume presque épuisé | Le volume approche de son nombre maximal de fichiers. | Capacité | Augmente le nombre maximal de fichiers d'environ 2% du nombre actuel. 
+
+
+| *Augmenter le nombre d'inodes* | Nombre d'inodes du volume critique | Le volume a presque atteint son nombre maximal de fichiers. | Capacité | Augmente le nombre maximal de fichiers d'environ 2% du nombre actuel. 
 
 
 | *Mettre le volume en ligne* | Volume hors ligne | Le volume est hors ligne et ne sert pas de données. | Disponibilité | Remet en ligne un volume hors ligne afin qu'il puisse reprendre la diffusion de données. 
@@ -47,17 +82,50 @@ Utilisez cette référence pour comprendre les actions correctives disponibles v
 | *Mettre en ligne l'espace de noms NVMe* | L'espace de noms NVMe est hors ligne | L'espace de noms NVMe est hors ligne et l'accès à l'hôte est indisponible. | Disponibilité | Permet de remettre en ligne un espace de noms NVMe hors ligne afin de rétablir l'accès à l'hôte. 
 
 
-| *Activer le LIF intercluster* | Intercluster LIF en panne | Une interface LIF intercluster est hors service et la communication entre clusters peut être affectée. | Connectivité | Active une interface LIF intercluster pour rétablir la connectivité cluster-à-cluster utilisée pour la réplication. 
+| *Activer le basculement du stockage* | Basculement du stockage désactivé | Le basculement du stockage est désactivé sur le nœud. | Disponibilité | Permet le basculement du stockage sur le nœud. 
+
+
+| *Activer le LIF intercluster* | LIF intercluster du magasin d'objets en panne | Le client de stockage d'objets ne trouve pas de LIF opérationnelle pour communiquer avec le serveur de stockage d'objets. | Connectivité | Met en ligne une LIF intercluster afin que le client du stockage objet puisse atteindre le serveur de stockage objet. 
 
 
 | *Réactiver MetroCluster AUSO* | MetroCluster basculement automatique non planifié désactivé | La commutation automatique non planifiée est désactivée sur ce cluster. | Disponibilité | Réactive la commutation automatique non planifiée (AUSO) afin que la protection MetroCluster fonctionne comme prévu. 
 
 
-| *Configurer le réseau du Service Processor* | Le processeur de service n'est pas configuré | Le réseau du Service Processor (SP) n'est pas configuré. | Gestion | Configure les paramètres réseau du Service Processor (SP) pour activer l'accès à la gestion hors bande. 
+| *Configurer le réseau du Service Processor* | Processeur de service non configuré | Le réseau du Service Processor (SP) n'est pas configuré. | Gestion | Configure le réseau du Service Processor (SP) afin que vous puissiez gérer le nœud hors bande. Vous devez saisir l'adresse IP, le masque de sous-réseau et la passerelle. 
+
+
+| *Activer la journalisation d'audit SVM* | Journalisation d'audit SVM désactivée | La journalisation d'audit est désactivée sur la SVM. | Gestion | Active la journalisation d'audit sur la SVM. 
 
 
 | *Attribuer les disques non attribués* | Disques non attribués détectés | Des disques non attribués sont présents et leur capacité disponible peut être inutilisée. Attribuez ces disques à un nœud afin qu'ils puissent être utilisés pour le stockage. | Disponibilité | Attribue à un nœud les disques actuellement non attribués afin qu'ils puissent être utilisés pour le stockage. 
 
 
-| *Récupération de l'espace du volume racine* | Espace faible sur le volume racine du nœud | L'espace disponible sur le volume racine du nœud est faible et peut affecter le fonctionnement normal du système. | Santé du système | Libère de l'espace sur le volume racine du nœud en supprimant le plus grand instantané ou le plus grand fichier de vidage mémoire. Les suppressions sont définitives. 
+| *Supprimer l'instantané le plus ancien* | Espace faible sur le volume racine du nœud | L'espace disponible sur le volume racine du nœud est faible et peut affecter le fonctionnement normal du système. | Santé du système | Supprime le snapshot le plus ancien sur le volume racine du nœud. La suppression est définitive. 
+
+
+| *Supprimer le fichier de vidage mémoire* | Espace faible sur le volume racine du nœud | L'espace disponible sur le volume racine du nœud est faible et peut affecter le fonctionnement normal du système. | Santé du système | Supprime le fichier de vidage mémoire le plus volumineux sur le nœud. La suppression est définitive. 
+
+
+| *Activer AutoSupport sécurisé* | Transport AutoSupport non sécurisé | AutoSupport n'utilise pas HTTPS. | Sécurité | Configure le transport AutoSupport sur HTTPS. 
+
+
+| *Désactiver Telnet* | Telnet activé | Telnet est activé. | Sécurité | Désactive Telnet. 
+
+
+| *Désactiver les chiffrements SSH non sécurisés* | Paramètres SSH non sécurisés | Le SVM autorise des algorithmes de chiffrement SSH non sécurisés. | Sécurité | Supprime les chiffrements CBC `aes256-cbc`, `aes192-cbc`, `aes128-cbc`, et `3des-cbc` de la configuration SSH de la SVM. 
+
+
+| *Désactiver RSH* | RSH activé | RSH est activé. | Sécurité | Désactive RSH. 
+
+
+| *Définir la bannière de connexion* | Bannière de connexion non définie | Le cluster ou la SVM ne possède pas de bannière de connexion. | Sécurité | Personnalise la bannière de connexion avec un message de votre choix. Ce message peut contenir jusqu'à 512 caractères. 
+
+
+| *Activer l'augmentation automatique* | '<class>' dérive de la classe de stockage : autogrow désactivé | Cette alerte est déclenchée lorsqu'un volume créé à partir de la classe de stockage '<class>' présente une configuration de croissance différente de la recommandation de la stratégie. | Capacité | Rétablit le mode d’agrandissement autosize afin que le volume corresponde à sa classe de stockage. 
+
+
+| *Activer l'augmentation automatique* | <class> Dérive de la taille automatique du LUN détectée | Le volume sous-jacent hébergeant ce LUN a son autosize_mode modifié par rapport à la valeur attendue 'grow'. | Capacité | Rétablit le mode d'extension automatique sur le volume hébergeant le LUN, afin que le volume corresponde à sa classe de stockage. 
+
+
+| *Politique de récupération Snapshot* | Dérive de la stratégie Snapshot | La politique de snapshot du volume ne correspond plus à la liaison requise par sa classe de stockage prédéfinie. | Protection des données | Rétablit la stratégie de snapshot en vigueur avant la modification, si celle-ci est connue. S'applique à une classe de stockage définie par le système. 
 |===

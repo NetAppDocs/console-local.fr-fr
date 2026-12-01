@@ -1,10 +1,10 @@
 ---
 sidebar: sidebar 
 permalink: task-audit-console-activity.html 
-keywords: administer, monitor, timeline, notifications, alerts, events, notification center, email, audit page, audit action 
-summary: 'Vous pouvez auditer l"activité des utilisateurs (initiée depuis l"interface utilisateur et l"API) depuis la page Audit, et vous pouvez surveiller l"état des opérations que la Console effectue afin de vérifier s"il existe des problèmes que vous devez résoudre. Vous pouvez consulter l"état depuis la page Audit ou configurer l"envoi du journal des audits vers votre propre serveur syslog.' 
+keywords: administer, monitor, audit log, audit logs, activity log, audit trail, who changed, compliance, request ID, CSV export, view audit logs, audit activity, auditable actions, services, search, filter, API request, Console assistant workflows, correlation ID, ONTAP audit, SIEM, Splunk, CSV, download audit logs, export audit logs, webhook, webhook destination, select destinations, deactivate destination 
+summary: Recherchez dans les journaux des audits, examinez les requêtes API et les workflows de l’assistant Console, retracez les actions jusqu’à ONTAP et exportez les journaux dans le déploiement local de NetApp Console. 
 ---
-= Audit de l'activité de déploiement local de la NetApp Console
+= Recherchez, suivez et exportez les journaux d'audit dans le déploiement local de NetApp Console
 :hardbreaks:
 :allow-uri-read: 
 :nofooter: 
@@ -14,61 +14,193 @@ summary: 'Vous pouvez auditer l"activité des utilisateurs (initiée depuis l"in
 
 
 [role="lead"]
-Documentez l'activité administrative lors des contrôles de conformité afin de vérifier les modifications d'accès et de conserver un historique des actions sur le déploiement local de NetApp Console.
+Identifiez les personnes qui ont modifié des ressources dans le déploiement local de NetApp Console en recherchant, en retraçant, en téléchargeant et en exportant les journaux des audits afin de prendre en charge les enquêtes sur les incidents et les examens de conformité.
 
 .Rôles requis
-Super administrateur, administrateur d'organisation, administrateur de dossiers et de flottes, analyste de support opérationnel, super visionneur, visionneur d'organisation ou visionneur de dossiers et de flottes. link:reference-iam-predefined-roles.html["Découvrez les rôles d'accès"].
-
-Vous pouvez consulter l'activité d'audit dans le déploiement local de la NetApp Console et télécharger un fichier CSV du journal des audits.
+Super administrateur, administrateur d'organisation, administrateur de dossier ou de flotte, analyste du support des opérations, super visionneur ou visionneur d'organisation. link:reference-iam-predefined-roles.html["Découvrez les rôles d'accès"].
 
 
 
+[[what-the-audit-logs-record]]
+== Ce que les journaux des audits enregistrent
+
+Les journaux des audits enregistrent l’activité au sein de votre organisation, y compris les actions effectuées par les utilisateurs, les API, les comptes de service et l’assistant de la Console.
+
+Les événements de déploiement local de Console couvrent les types d'activité suivants :
+
+* Gestion des identités et des accès (IAM) : gestion de votre organisation, notamment l’ajout d’utilisateurs, la création de flottes et l’association de ressources.
+* Gestion du stockage : gestion des ressources de stockage, y compris le provisionnement manuel, automatisé et assisté par l’IA (agentique).
+* Administration de la Console : gestion des paramètres système, configuration des intégrations et autres tâches administratives.
+
+
+link:reference-audit-actions-services.html["Découvrez les services, les actions et les colonnes de la page Audit"].
+
+
+
+[[search-and-filter-audit-activity]]
 [[audit-user-activity-from-the-audit-page]]
-== Audit de l'activité des utilisateurs depuis la page d'audit
+== Recherche et filtrage des activités d'audit
 
-Surveillez l'activité administrative pour suivre les modifications apportées à votre déploiement local NetApp Console lors de la résolution d'incidents ou de la vérification des responsabilités opérationnelles.
+Limitez la page d'audit aux événements dont vous avez besoin, tels que les modifications de la gestion des identités et des accès, pour confirmer qui a modifié les ressources et appuyer les enquêtes de sécurité.
 
-La page Audit affiche les actions effectuées par les utilisateurs au sein de votre organisation. Par exemple, vous pouvez vérifier qui a ajouté un membre à une organisation, confirmer qu’un utilisateur a supprimé une flotte, ou consulter d’autres actions de gestion du stockage effectuées par les utilisateurs dans votre organisation.
-
-Les journaux des audits indiquent une activité pour les services suivants :
-
-* Tenancy : actions liées à la gestion de votre organisation, telles que l’ajout d’utilisateurs, la création de flottes et l’association de ressources.
-* Gestion du stockage : actions liées à la gestion de vos ressources de stockage.
-* Fédération : actions liées à la gestion des fédérations, telles que la création de fédérations et l'ajout ou la suppression d'organisations fédérées.
-
+Par exemple, définissez le filtre *Service* sur *Tenancy* pour afficher les actions de gestion des identités et des accès, le filtre *Resource* pour afficher les actions sur une ressource spécifique, ou le filtre *User* pour afficher les actions effectuées par un compte utilisateur spécifique.
 
 .Étapes
 . Sélectionnez *Administration > Audit*.
-. Utilisez les filtres situés au-dessus du tableau pour affiner l'activité d'audit par plage horaire, service, action, ressource, utilisateur ou statut.
-
-
-Les entrées d'audit indiquent l'utilisateur ayant effectué l'action lorsque son identité peut être établie. Si l'identité de l'utilisateur ne peut être établie, l'entrée affiche l'identifiant de l'utilisateur `auth0Id` au lieu de son nom.
-
-Par exemple, vous pouvez utiliser le filtre *Service* pour afficher les actions liées à un service spécifique, ou vous pouvez utiliser le filtre *Utilisateur* pour afficher les actions liées à un compte utilisateur spécifique.
-
-
-
-[[filter-audit-logs-for-identity-and-access-management-actions]]
-=== Filtrer les journaux des audits pour les actions de gestion des identités et de gestion des accès
-
-Examinez les modifications apportées à la gestion des accès afin de confirmer qui a modifié les ressources de l'organisation et de soutenir des enquêtes de sécurité précises.
-
-.Étapes
-. Sélectionnez *Administration > Audit*.
-. Utilisez les filtres pour affiner les résultats. Sélectionnez *Service* puis *Tenancy*.
-. Utilisez les autres filtres pour affiner davantage les résultats.
+. Utilisez les filtres situés au-dessus du tableau pour affiner l’activité par *Temps*, *Service*, *Action*, *Ressource*, *Utilisateur* ou *Statut*.
 +
-Par exemple, utilisez le filtre *Utilisateur* pour afficher les actions IAM effectuées par un compte utilisateur spécifique.
+Le tableau se met à jour lorsque vous modifiez les filtres.
+
++
+Certaines colonnes sont masquées par défaut. Utilisez le sélecteur de colonnes situé à la fin de l'en-tête du tableau pour afficher ou masquer les colonnes.
 
 
 
 
 
-[[download-audit-logs-from-the-audit-page]]
-=== Téléchargez les journaux des audits depuis la page Audit
+[[review-the-api-request-for-an-action]]
+== Examinez la requête de l’API pour une action
 
-Conservez un enregistrement indépendant des actions de l'organisation afin de faciliter les audits de conformité et les futures enquêtes sur les incidents. Le fichier CSV téléchargé contient toutes les colonnes du journal des audits, même si vous appliquez des filtres ou modifiez les colonnes affichées.
+Examinez la requête API sous-jacente à une action pour confirmer ce qu’un utilisateur ou un service a demandé au déploiement local de Console de faire.
 
 .Étapes
-. Sur la page *Audit*, sélectionnez l'icône de téléchargement dans le coin supérieur droit du tableau.
+. Sélectionnez *Administration > Audit*.
+. Dans le tableau, recherchez l’action, comme *AddWorkingEnvironment* ou *Mettre à jour l’utilisateur*.
+. Pointez le curseur sur la ligne, puis sélectionnez l'icône de détails située à l'extrême droite de la ligne.
++
+La ligne se développe pour afficher la requête API, y compris la méthode, l'URL et le corps de la requête.
+
+
+
+
+
+[[review-console-assistant-workflows]]
+== Passer en revue les flux de travail de l’assistant Console
+
+Recherchez un flux de travail d’assistant Console dans le tableau d’audit et examinez les actions effectuées par l’assistant, y compris les recommandations du système, afin de voir ce que l’assistant a proposé.
+
+La page Audit ne répertorie pas les questions en lecture seule que vous posez à Console assistant.
+
+.Étapes
+. Sélectionnez *Administration > Audit*.
+. Dans le tableau, recherchez la ligne *Console assistant workflow*.
++
+Pour affiner le tableau, définissez *Service* sur *Console Assistant* ou *Action* sur *Console assistant workflow*.
+
+. Sélectionnez la flèche à côté de la ligne.
++
+Le flux de travail s'étend pour afficher les actions effectuées par l'assistant, telles que *Exécution de l'outil de gestion du stockage*.
+
+. Pour consulter les détails d'une action, pointez sur sa ligne et sélectionnez l'icône de détails située à l'extrême droite de la ligne.
+
+
+
+
+[[trace-an-action-in-netapp-console-local-deployment-to-ontap-with-a-correlation-id]]
+[[trace-console-action-to-ontap]]
+== Suivre une action dans le déploiement local de NetApp Console vers ONTAP avec un ID de corrélation
+
+Trouvez l'utilisateur et l'événement d'audit à l'origine d'une modification sur un système ONTAP, et faites la correspondance entre le journal des audits et les journaux d'audit ONTAP.
+
+Chaque opération a un identifiant de corrélation. Le même identifiant apparaît dans l'événement d'audit et dans les journaux d'audit ONTAP, et le déploiement local de Console l'ajoute au commentaire de l'objet ONTAP que l'opération crée ou met à jour. Les deux journaux d'audit indiquent le nom de l'utilisateur qui a exécuté l'opération, et non un utilisateur générique. Utilisez l'identifiant dans votre outil de gestion des informations et des événements de sécurité (SIEM), tel que Splunk, pour établir une chronologie unique de l'opération.
+
+Par exemple, lorsque vous créez un volume nommé `vol_01`, l’événement d’audit et le `vol_01` commentaire affichent le même ID, tel que `correlationId:8bcf2f56-a56f-4e24-bd62-55aeed13b74f`.
+
+.Étapes
+. Sélectionnez *Administration > Audit*.
+. Dans le tableau, trouvez l'événement à retracer.
+. Utilisez le sélecteur de colonnes situé à la fin de l'en-tête du tableau pour afficher la colonne *ID de corrélation*, puis copiez l'ID de l'événement.
++
+La colonne *ID de corrélation* est masquée par défaut. Il n'est pas possible de filtrer le tableau par ID de corrélation, mais le fichier CSV et l'API l'incluent.
+
+. Dans votre outil SIEM ou dans les journaux des audits ONTAP, recherchez `correlationId:<ID>`, en remplaçant `<ID>` par l’ID copié. link:https://docs.netapp.com/us-en/ontap/system-admin/ontap-implements-audit-logging-concept.html["Découvrez la journalisation des audits ONTAP"^].
+
+
+
+NOTE: Le déploiement local sur Console conserve le texte du commentaire existant et y ajoute l'identifiant de corrélation lors de la création ou de la mise à jour d'un objet. Il ne modifie pas le commentaire lors de la lecture ou de la suppression d'un objet.
+
+
+
+[[download-audit-logs-as-a-csv-file]]
+== Téléchargez les journaux des audits sous forme de fichier CSV
+
+Conservez un registre indépendant des actions de l’organisation à des fins d’examens de conformité et d’enquêtes sur les incidents.
+
+.Étapes
+. Sélectionnez *Administration > Audit*.
+. Appliquez des filtres aux événements à télécharger.
+. Sélectionnez l'icône de téléchargement située au-dessus du tableau.
++
+Le fichier CSV contient les événements correspondant à vos filtres et inclut toutes les colonnes.
+
+
+
+
+
+[[export-audit-logs-to-external-applications]]
+== Exporter les journaux d'audit vers des applications externes
+
+Exportez les journaux des audits vers des applications qui notifient votre équipe ou lancent des workflows de révision lorsque des modifications de configuration ou d'autres actions enregistrées nécessitent votre attention.
+
+
+
+[[create-a-webhook-destination]]
+=== Créer une destination webhook
+
+Créez la première destination webhook afin qu'une application externe puisse répondre à l'activité enregistrée.
+
+.Étapes
+. Sélectionnez *Administration > Audit > Webhooks*.
+. Sélectionnez *Configurer le webhook*.
++
+Ce bouton n'apparaît que si aucun webhook n'est défini. Si des webhooks sont définis, sélectionnez-les plutôt comme destinations.
+
+. Saisissez les informations relatives à l'application destinataire, testez le webhook et enregistrez-le. link:task-console-configure-notifications-delivery.html#configure-a-webhook["Découvrez comment configurer un webhook"].
+
+
+.Résultat
+Vous revenez à la page *Webhooks*, et le nouveau webhook apparaît dans le tableau comme activé.
+
+
+
+[[select-existing-webhook-destinations]]
+=== Sélectionnez les destinations webhook existantes
+
+Exportez les journaux des audits vers les applications qui disposent déjà de webhooks afin que leurs flux de travail puissent agir sur l'activité enregistrée.
+
+.Étapes
+. Sélectionnez *Administration > Audit > Webhooks*.
+. Sélectionnez *Sélectionner des destinations*.
+. Cochez la case à cocher en regard de chaque destination de webhook que vous souhaitez utiliser.
+. Confirmez votre sélection.
+
+
+.Résultat
+Les webhooks sélectionnés apparaissent dans le tableau des destinations des webhooks.
+
+
+
+[[deactivate-a-webhook-destination]]
+=== Désactiver une destination webhook
+
+Cessez d'exporter les journaux des audits vers une application lorsque son flux de travail n'en a plus besoin.
+
+.Étapes
+. Sélectionnez *Administration > Audit > Webhooks*.
+. Dans la ligne correspondant à la destination, désactivez le commutateur *Enabled*.
+
+
+.Résultat
+Le déploiement local de Console cesse d’exporter les journaux des audits vers la destination.
+
+
+
+[[edit-refresh-or-remove-a-webhook-destination]]
+=== Modifier, actualiser ou supprimer une destination de webhook
+
+Modifiez une destination de webhook, vérifiez son statut de livraison ou arrêtez de lui envoyer des journaux des audits.
+
+* link:task-console-configure-notifications-delivery.html#edit-a-webhook["Modifier une destination de webhook"]
+* link:task-console-configure-notifications-delivery.html#refresh-a-webhook-destination["Actualiser une destination de webhook"]
+* link:task-console-configure-notifications-delivery.html#remove-a-webhook-destination-from-audit-log-export["Supprimer une destination de webhook de l’exportation du journal des audits"]
 

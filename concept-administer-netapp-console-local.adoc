@@ -1,7 +1,7 @@
 ---
 sidebar: sidebar 
 permalink: concept-administer-netapp-console-local.html 
-keywords: administer Console local deployment, audit, audit log, compliance, SIEM, webhook, VM maintenance, access management, demonstrate compliance, operational visibility, netapp console local 
+keywords: administer Console local deployment, audit, audit log, compliance, webhook, VM maintenance, access management, demonstrate compliance, operational visibility, netapp console local 
 summary: 'Découvrez comment administrer et surveiller le déploiement local de NetApp Console, notamment l"activité d"audit, les licences, la maintenance, le dépannage et l"accès des membres.' 
 ---
 = Découvrez l'administration et la surveillance dans le déploiement local de NetApp Console
@@ -21,10 +21,13 @@ Après avoir déployé le déploiement local de NetApp Console, utilisez les out
 [[audit-activity]]
 == Activité d'audit
 
-Examinez l'activité des utilisateurs et des API, suivez l'état des opérations de la Console, téléchargez les journaux d'audit et exportez-les vers des outils externes lorsque vous avez besoin d'une conservation plus longue ou d'une analyse supplémentaire.
+Analysez l'activité des utilisateurs et des API, téléchargez les journaux d'audit et utilisez des webhooks pour transmettre les enregistrements d'audit à des applications externes à des fins de notifications ou de flux de travail automatisés.
 
-* link:task-audit-console-activity.html["Audit de l'activité de déploiement local de la NetApp Console"]
-* link:task-console-configure-notifications-delivery.html["Configurez les canaux de diffusion des notifications dans le déploiement local de la NetApp Console"]
+* link:task-audit-console-activity.html["Recherchez, suivez et exportez les journaux d'audit dans le déploiement local de NetApp Console"]
+* link:task-audit-console-activity.html#export-audit-logs-to-external-applications["Exporter les journaux d'audit vers des applications externes"]
+* link:task-audit-console-activity.html#review-console-assistant-workflows["Passer en revue les flux de travail de l’assistant Console"]
+* link:reference-audit-actions-services.html["Audit des actions, des services et des colonnes de la page dans le déploiement local de NetApp Console"]
+* link:task-console-configure-notifications-delivery.html["Configurez la diffusion par e-mail et webhook pour les notifications et les journaux d'audit dans le déploiement local de NetApp Console"]
 
 
 
@@ -41,9 +44,11 @@ link:task-manage-licenses.html["Gérer les licences dans le déploiement local d
 [[maintain-and-troubleshoot-the-console-local-deployment-vm]]
 == Assurer la maintenance et le dépannage de la machine virtuelle de déploiement local de la NetApp Console
 
-Maintenez la machine virtuelle hébergeant le déploiement local de NetApp Console, vérifiez les paramètres réseau et système, accédez aux outils de diagnostic et résolvez les problèmes lorsque le service ou l’agent ne se comporte pas comme prévu.
+Assurez la maintenance de la machine virtuelle qui héberge le déploiement local de Console, vérifiez les paramètres réseau et système, accédez aux outils de diagnostic et résolvez les problèmes lorsque le déploiement local de Console ne se comporte pas comme prévu.
 
-link:task-console-local-vm-config.html["Maintenez votre vCenter ou hôte ESXi pour le déploiement local de la Console"].
+* link:task-console-local-vm-config.html["Maintenance de la VM de déploiement local de NetApp Console"]
+* link:task-console-local-increase-vm-size.html["Augmentez la taille de la VM pour le déploiement local de NetApp Console"]
+
 
 
 

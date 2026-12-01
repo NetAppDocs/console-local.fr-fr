@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: task-dashboard-get-started.html 
 keywords: dashboards, quick start, get started, custom dashboards, predefined dashboards, monitoring, netapp console local 
-summary: 'Commencez à utiliser les tableaux de bord dans le déploiement local de NetApp Console en consultant la page d"accueil et les tableaux de bord prédéfinis, en créant des tableaux de bord personnalisés et en les maintenant à jour.' 
+summary: 'Consultez la page d"accueil et les tableaux de bord prédéfinis, créez des tableaux de bord personnalisés et tenez-les à jour dans le déploiement local de NetApp Console.' 
 ---
 = Commencez à utiliser les tableaux de bord dans le déploiement local de la NetApp Console
 :hardbreaks:

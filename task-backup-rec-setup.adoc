@@ -1,0 +1,58 @@
+---
+sidebar: sidebar 
+permalink: task-backup-rec-setup.html 
+keywords: backup and recovery, set up, get started, license, roles, credentials, AWS credentials, Azure credentials, Amazon S3, Azure Blob Storage, access key, service principal, data services, netapp console local 
+summary: 'Configurez NetApp Backup and Recovery dans le déploiement local de NetApp Console en ajoutant la licence, en attribuant des rôles et en ajoutant les informations d"identification pour les cibles de sauvegarde dans le cloud.' 
+---
+= Configurer NetApp Backup and Recovery dans le déploiement local de NetApp Console
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Protégez vos workloads ONTAP avec NetApp Backup and Recovery en préparant le déploiement local de NetApp Console, puis en configurant la protection dans le service.
+
+.Rôles d'accès requis
+Super administrateur, administrateur d’organisation ou administrateur de dossier ou de flotte. L’ajout d’une licence nécessite un super administrateur ou un administrateur d’organisation. link:reference-iam-predefined-roles.html["Découvrez les rôles d'accès"].
+
+
+
+[[license-advanced-backup-and-recovery-services-in-console-local-deployment]]
+== Accorder une licence aux services avancés de sauvegarde et de restauration dans le déploiement local de Console
+
+Vous n'avez besoin d'une licence que si vous souhaitez bénéficier de services avancés de Backup and Recovery.
+
+* Téléchargez le fichier de licence vers le déploiement local de Console. link:task-manage-licenses.html#add-a-license["Découvrez comment ajouter une licence"].
+
+
+
+
+[[control-who-can-use-backup-and-recovery-in-console-local-deployment]]
+== Contrôlez qui peut utiliser Backup and Recovery dans le déploiement local de Console
+
+* Choisissez le rôle Backup and Recovery qui correspond aux responsabilités de protection de chaque membre. link:reference-iam-backup-rec-roles.html["Passer en revue les rôles Backup and Recovery"].
+* Attribuez le rôle au niveau de l'organisation, du dossier ou de la flotte. link:task-iam-manage-roles.html#add-an-access-role-to-an-existing-member["Découvrez comment ajouter un rôle d'accès à un membre"].
+
+
+
+
+[[connect-backup-and-recovery-to-amazon-s3-or-azure-blob-storage]]
+== Connectez Backup and Recovery à Amazon S3 ou à Azure Blob Storage.
+
+Ajoutez des identifiants AWS ou Azure si vous sauvegardez vers Amazon S3 ou Azure Blob Storage. Backup and Recovery les utilise pour atteindre votre cible de sauvegarde. Le déploiement local de Console ne prend pas en charge les identifiants Google Cloud ni les abonnements à la marketplace cloud.
+
+* Créez une clé d'accès utilisateur IAM, puis ajoutez-la au déploiement local de Console. link:task-adding-aws-accounts.html["Découvrez comment ajouter des identifiants AWS"].
+* Créez un principal de service Microsoft Entra, puis ajoutez-le au déploiement local de Console. link:task-adding-azure-accounts.html["Découvrez comment ajouter des informations d'identification Azure"].
+
+
+
+
+[[protect-your-ontap-workloads-with-backup-and-recovery]]
+== Protégez vos workloads ONTAP avec Backup and Recovery
+
+* Activez la sauvegarde et la restauration sur vos systèmes ONTAP et commencez à protéger les workloads https://docs.netapp.com/us-en/data-services-backup-recovery/concept-start-prereq.html#prepare-to-use-backup-and-recovery-on-netapp-console-local-deployment["Préparez-vous à utiliser la sauvegarde et la restauration sur le déploiement local de la NetApp Console"^].
+

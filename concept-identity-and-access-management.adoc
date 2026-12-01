@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: concept-identity-and-access-management.html 
 keywords: iam overview, overview, how iam works, iam example, organization, folders, fleets, resources, members, roles, permissions, resource hierarchy, identity and access management, access roles, iam, authentication, directory users, AD, Active Directory, directory services 
-summary: 'Utilisez la gestion des identités et des accès (IAM) du déploiement local de la NetApp Console pour structurer et contrôler l"accès aux ressources en fonction de votre hiérarchie d"entreprise, par exemple par emplacement, département ou flotte.' 
+summary: 'Utilisez la gestion des identités et des accès (IAM) dans le déploiement local de NetApp Console pour contrôler l"accès aux ressources par emplacement, département ou flotte.' 
 ---
 = Découvrez la gestion des identités et des accès pour le déploiement local de NetApp Console
 :hardbreaks:
@@ -53,15 +53,7 @@ Pour en savoir plus sur l'authentification et les options de connexion sécuris�
 [[how-authorization-works]]
 == Comment fonctionne l'autorisation
 
-Après qu’un utilisateur s’est connecté, le déploiement local de la NetApp Console utilise le contrôle d’accès basé sur les rôles (RBAC) pour déterminer ce que cet utilisateur peut voir et faire.
-
-L'intégration Active Directory ou LDAP gère l'authentification. NetApp Console l'autorisation de déploiement local reste distincte : les administrateurs attribuent des rôles prédéfinis au niveau de l'organisation, du dossier ou du parc de ressources afin de contrôler ce à quoi chaque membre peut accéder.
-
-Un même rôle confère des droits d'accès différents selon le périmètre auquel il est attribué. Ce modèle permet d'accorder un accès étendu aux administrateurs centraux tout en limitant les administrateurs régionaux ou d'équipe aux flottes qu'ils gèrent.
-
-Les rôles que vous attribuez au niveau de l'organisation ou du dossier sont hérités par les périmètres enfants. Ce modèle d'héritage est un élément clé de la manière dont NetApp Console délègue l'accès entre les dossiers et les flottes.
-
-NetApp conçoit les rôles de déploiement local de NetApp Console selon les principes du moindre privilège, de sorte que chaque rôle n'inclut que les autorisations nécessaires à ses tâches.
+Une fois qu'un utilisateur s'est connecté, le déploiement local de NetApp Console utilise le contrôle d'accès basé sur les rôles (RBAC) pour déterminer ce que cet utilisateur peut voir et faire. L'intégration d'Active Directory ou de LDAP gère uniquement la connexion. Vous attribuez des rôles prédéfinis au niveau de l'organisation, du dossier ou de la flotte, et ces rôles sont hérités par les périmètres situés en dessous.
 
 link:concept-iam-rbac.html#role-inheritance["Découvrez le contrôle d'accès basé sur les rôles et l'héritage des rôles dans le déploiement local de NetApp Console"].
 
@@ -70,15 +62,11 @@ link:concept-iam-rbac.html#role-inheritance["Découvrez le contrôle d'accès ba
 [[how-the-iam-hierarchy-works]]
 == Fonctionnement de la hiérarchie IAM
 
-NetApp Console local deployment utilise une hiérarchie pour regrouper les ressources et définir la portée des accès. L'organisation se trouve au sommet, suivie des dossiers, puis des flottes, et enfin des ressources (y compris les éventuels sous-dossiers) associées à ces flottes.
+Le déploiement local de NetApp Console regroupe les ressources dans une hiérarchie : l’organisation, puis les dossiers, puis les flottes, puis les ressources associées à ces flottes. La conception de vos dossiers et de vos flottes détermine la portée de chaque attribution de rôle et vous permet de déléguer l’administration. Par exemple, un administrateur de dossier ou de flotte gère uniquement la partie de la hiérarchie dont il a la charge.
 
-C’est cette hiérarchie qui rend la délégation possible. Par exemple, un administrateur d’organisation peut gérer les accès à l’ensemble de l’organisation, tandis qu’un administrateur de dossier ou de flotte ne peut gérer que les ressources et les membres de la partie de la hiérarchie dont il est responsable.
+* link:concept-folders-fleets-overview.html["Découvrez les dossiers et les flottes dans le déploiement local de la NetApp Console"].
+* link:task-iam-manage-folders-fleets.html["Découvrez comment ajouter des dossiers et des flottes à votre organisation"].
 
-NetApp Console IAM est construite sur trois types de composants : les composants organisationnels qui définissent la hiérarchie, les ressources qui sont affectées au sein de cette hiérarchie, et les membres et rôles qui contrôlent qui peut accéder à quoi.
-
-Étant donné que les rôles sont hérités à travers cette hiérarchie, la conception de vos dossiers et de votre parc influe directement sur l'étendue de chaque attribution d'accès.
-
-link:task-iam-manage-folders-fleets.html["Découvrez comment ajouter des flottes à votre organisation."^].
 
 
 
@@ -100,11 +88,13 @@ link:task-manage-member-security.html["Découvrez comment gérer la sécurité d
 
 IAM dans le déploiement local de la NetApp Console inclut la possibilité de consulter et d’exporter l’activité liée au contrôle d’accès.
 
-La page Audit vous permet de consulter les actions liées à la gestion de votre organisation, telles que l'ajout de membres, la création de flottes et l'association de ressources. Vous pouvez également filtrer les enregistrements d'audit par le service Tenancy pour vous concentrer sur les modifications liées à IAM, ou exporter les journaux d'audit vers un système externe.
+Depuis la page Audit, vous pouvez examiner les actions liées à la gestion de votre organisation, telles que l'ajout de membres, la création de flottes et l'association de ressources. Vous pouvez également filtrer les enregistrements d'audit par le service Tenancy afin de vous concentrer sur les modifications liées à IAM. Exportez les journaux d'audit via des webhooks vers des applications configurées pour notifier les réviseurs ou lancer des workflows de révision des accès.
 
 L'auditabilité est un principe important de la gestion des identités et des accès (IAM) car elle vous permet de vérifier qui a modifié l'accès, quand la modification a eu lieu et si elle a réussi.
 
 link:task-audit-console-activity.html["Découvrez comment auditer l'activité de déploiement local de NetApp Console"].
+
+link:reference-audit-actions-services.html["Découvrez les services et les actions sur la page Audit"].
 
 
 

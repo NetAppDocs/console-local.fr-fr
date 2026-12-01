@@ -8,56 +8,78 @@ indexpage:
   lead: Gérez, surveillez et protégez votre infrastructure de stockage avec le déploiement
     local de NetApp Console.
   tiles:
-  - title: Découvrez le déploiement local de la NetApp Console
+  - title: Configurer le déploiement local de NetApp Console
     links:
+    - title: Démarrage rapide pour la configuration du déploiement local de NetApp
+        Console
+      url: "/task-quick-start-console-setup.html"
+    - title: Installez le déploiement local de la console dans votre vCenter environnement
+      url: "/task-install-console-local-ova.html"
+    - title: Première connexion
+      url: "/task-iam-fleet-mgmt-get-started.html#sign-in-for-the-first-time"
     - title: Découvrez le déploiement local de la NetApp Console
       url: "/concept-netapp-console-local.html"
-    - title: Découvrez la gestion des identités et des accès
-      url: "/concept-identity-and-access-management.html"
-    - title: Découvrez comment gérer le stockage avec le déploiement local de la NetApp
-        Console
-      url: "/concept-manage-storage.html"
-    - title: Découvrez l'intégration LLM (gestion assistée par l'IA)
-      url: "/concept-llm-integration.html"
-    - title: Découvrez NetApp Backup and Recovery
-      url: "/concept-data-services.html"
     - title: Comparez le déploiement local de NetApp Console et NetApp Console
       url: "/console-differences.html"
-  - title: Déployer NetApp Console en local et ajouter des systèmes de stockage
-    links:
-    - title: Découvrez le déploiement local de NetApp Console
-      url: "/concept-deploy-netapp-console-local.html"
-    - title: Installez le déploiement local de la console dans votre vCenter environnement
-      url: "/task-install-agent-on-prem-ova.html"
-    - title: Ajouter des systèmes de stockage au déploiement local de la NetApp Console
-      url: "/task-add-systems.html"
-    - title: Démarrage rapide pour la configuration de NetApp Console
-      url: "/task-quick-start-console-setup.html"
-    - title: Connectez votre LLM et activez l’assistant NetApp Console
-      url: "/task-llm-connect.html"
-    - title: Connectez un serveur de messagerie pour les notifications
-      url: "/task-console-configure-notifications-delivery.html"
-  - title: Configurer l'accès et l'organisation
+    - title: Configuration réseau requise pour le déploiement local de NetApp Console
+      url: "/reference-ports-on-prem.html"
+  - title: Gérez les accès pour votre organisation
     links:
     - title: Commencez avec l'identité et l'accès
       url: "/task-iam-fleet-mgmt-get-started.html"
+    - title: Choisissez les rôles d'accès
+      url: "/concept-iam-choose-roles.html"
     - title: Créer des dossiers et des flottes
       url: "/task-iam-manage-folders-fleets.html"
-    - title: Ajouter des membres et attribuer des rôles
-      url: "/task-iam-manage-members-permissions.html"
     - title: Intégrez-vous à Active Directory
       url: "/task-iam-active-directory-integrate.html"
-  - title: Provisionner et standardiser le stockage
+    - title: Ajouter des membres et attribuer des rôles
+      url: "/task-iam-manage-members-permissions.html"
+    - title: Découvrez la gestion des identités et des accès
+      url: "/concept-identity-and-access-management.html"
+  - title: Configurer et maintenir le déploiement local de NetApp Console
+    links:
+    - title: Connectez un serveur de messagerie pour les notifications
+      url: "/task-console-configure-notifications-delivery.html"
+    - title: Connectez votre LLM et activez l’assistant NetApp Console
+      url: "/task-llm-connect.html"
+    - title: Configurer un serveur proxy
+      url: "/task-proxy-configure.html"
+    - title: Installer un certificat HTTPS signé par une autorité de certification
+      url: "/task-install-ca-cert.html"
+    - title: Mettre à niveau le déploiement local de NetApp Console
+      url: "/task-upgrade-console-local.html"
+    - title: Recherchez, suivez et exportez les journaux d'audit dans le déploiement
+        local de NetApp Console
+      url: "/task-audit-console-activity.html"
+  - title: Intégrer, organiser et mettre à niveau les systèmes de stockage
+    links:
+    - title: Ajouter des systèmes de stockage au déploiement local de la NetApp Console
+      url: "/task-add-systems.html"
+    - title: Migrer depuis Active IQ Unified Manager
+      url: "/task-aiqum-migrate-console.html"
+    - title: Découvrez comment gérer le stockage avec le déploiement local de la NetApp
+        Console
+      url: "/concept-manage-storage.html"
+    - title: Découvrez les étiquettes
+      url: "/concept-labels.html"
+    - title: Découvrez les mises à niveau d'ONTAP
+      url: "/concept-ontap-upgrades.html"
+    - title: Surveiller l'état de préparation et l'état de la mise à niveau d'ONTAP
+      url: "/task-ontap-upgrades-monitor.html"
+  - title: Standardiser et provisionner le stockage
     links:
     - title: Découvrez les classes de stockage et les politiques associées
       url: "/concept-storage-classes.html"
     - title: Créer une classe de stockage
       url: "/task-storage-class-manage.html"
+    - title: Associer une classe de stockage
+      url: "/task-storage-class-volume-associate.html"
     - title: Provisionner manuellement le stockage
       url: "/task-provisioning-manual.html"
-    - title: Provisionner automatiquement le stockage
-      url: "/task-provisioning-automated.html"
-  - title: Surveillez, examinez et corrigez le stockage
+    - title: Provisionnez le stockage avec l'aide de l'IA
+      url: "/task-provisioning-agentic.html"
+  - title: Surveiller l'état du stockage
     links:
     - title: Découvrez comment surveiller l'état du stockage dans la NetApp Console
       url: "/concept-monitor-storage.html"
@@ -66,34 +88,44 @@ indexpage:
     - title: Commencez à utiliser les tableaux de bord dans le déploiement local de
         la NetApp Console
       url: "/task-dashboard-get-started.html"
-    - title: Analysez un volume avec le Workload Analyzer
-      url: "/concept-workload-analyzer.html"
-    - title: Consulter et gérer les alertes
-      url: "/task-alerts-monitor.html"
-  - title: Utilisez la gestion assistée par l'IA
-    links:
+    - title: Surveillez les flottes à l'aide de l'inventaire
+      url: "/concept-monitor-fleets-inventory.html"
     - title: Utilisez l’assistant de la console NetApp
       url: "/task-console-asst-use.html"
-    - title: Fournisseurs et modèles de LLM pris en charge
-      url: "/reference-llm-supported-models.html"
-  - title: Maintenir le déploiement local de NetApp Console
+    - title: Découvrez l'intégration LLM (gestion assistée par l'IA)
+      url: "/concept-llm-integration.html"
+  - title: Examiner et corriger les problèmes
     links:
-    - title: Maintenir un déploiement local de NetApp Console installé sur vCenter
-      url: "/task-console-local-vm-config.html"
-    - title: Audit des opérations de déploiement local de la NetApp Console
-      url: "/task-audit-console-activity.html"
-  - title: Documentation API
+    - title: Découvrez les alertes
+      url: "/concept-console-alerts.html"
+    - title: Consulter et gérer les alertes
+      url: "/task-alerts-monitor.html"
+    - title: Corriger la dérive de la classe de stockage
+      url: "/task-storage-class-drift-remediate.html"
+    - title: Actions de remédiation des alertes
+      url: "/reference-alert-remediation.html"
+    - title: Analysez un volume avec le Workload Analyzer
+      url: "/concept-workload-analyzer.html"
+  - title: Automatisez avec les API
     links:
-    - title: Agentic Platform
+    - title: NetApp Console Référence de l'API de déploiement local
+      url: https://docs.netapp.com/us-en/console-local-automation/index.html
+    - title: API Agentic Platform
       url: https://docs.netapp.com/us-en/console-local-automation/agentic/get-configs.html
-    - title: Actifs
+    - title: API des actifs
       url: https://docs.netapp.com/us-en/console-local-automation/asset/get-organizations-aggregates.html
-    - title: gestion des accès et des identités
+    - title: API de gestion des identités et des accès
       url: https://docs.netapp.com/us-en/console-local-automation/tenancyv4/get-fleets.html
-    - title: Gestion du stockage
+    - title: API de gestion du stockage
       url: https://docs.netapp.com/us-en/console-local-automation/storage-management/get-v1-organizations-capacitypolicies.html
-  - title: Blogs et communauté
+    - title: Identifiants de l'organisation et de la flotte
+      url: "/task-iam-rename-organization.html"
+  - title: Obtenez de l'aide et des ressources
     links:
+    - title: Obtenez de l'aide
+      url: "/task-get-help.html"
+    - title: Quoi de neuf
+      url: "/whats-new.html"
     - title: NetApp Console déploiement local
       url: https://www.netapp.com/console
     - title: Communauté NetApp

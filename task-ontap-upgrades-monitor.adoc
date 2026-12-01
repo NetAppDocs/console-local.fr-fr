@@ -1,0 +1,147 @@
+---
+sidebar: sidebar 
+permalink: task-ontap-upgrades-monitor.html 
+keywords: ontap upgrade, fleet upgrade, upgrade readiness, upgrade status, upgrade history, vulnerabilities, cve, netapp console local 
+summary: 'Surveillez la conformité des versions ONTAP, l"exposition aux vulnérabilités, l"état de préparation aux mises à niveau et la progression des mises à niveau sur l"ensemble de votre parc dans le déploiement local de NetApp Console.' 
+---
+= Surveillez l’état et la préparation de la mise à niveau d’ONTAP dans le déploiement local de NetApp Console
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Surveillez la conformité des versions ONTAP, l'exposition aux vulnérabilités, ainsi que l'état de préparation et la progression des mises à niveau sur l'ensemble de votre parc dans le déploiement local de NetApp Console.
+
+
+NOTE: Cette documentation concernant les mises à niveau d’ONTAP dans le déploiement local de NetApp Console est fournie à titre d’aperçu technologique. Dans le cadre de cette offre d’aperçu, NetApp se réserve le droit de modifier les détails, le contenu et le calendrier de l’offre avant sa disponibilité générale.
+
+
+
+[[view-the-upgrades-dashboard]]
+== Afficher le tableau de bord des mises à niveau
+
+Utilisez le tableau de bord des mises à niveau pour obtenir une vue de triage quotidienne de l'état des mises à niveau de votre flotte.
+
+.Étapes
+. Sélectionnez *Stockage > Flottes*.
+. Sélectionnez *Upgrades > Dashboard*.
+. Dans le sélecteur de portée *Flotte*, choisissez *Toutes les flottes* ou une flotte spécifique.
+. Consultez les cartes *Préparation*, *Vulnérabilités* et *Mises à niveau en cours* pour obtenir un résumé des systèmes prêts à être mis à niveau, des systèmes bloqués, des CVE ouverts et des mises à niveau en cours ou en pause.
+. Consultez les fiches récapitulatives par flotte pour connaître le ratio de préparation à la mise à niveau, le nombre de vulnérabilités critiques et le nombre de mises à niveau en cours pour chaque flotte.
+. Consultez la section *Vulnérabilités* pour obtenir un résumé à l'échelle de la flotte des CVE ouvertes, des flottes et systèmes concernés, ainsi qu'une ventilation par niveau de gravité.
+. Consultez les tableaux de répartition des versions ONTAP et de répartition matérielle pour voir comment les versions et les modèles de matériel sont répartis au sein de votre parc.
+
+
+
+
+[[review-upgrade-readiness]]
+== Examiner l'état de préparation à la mise à niveau
+
+Utilisez l'onglet « État de préparation » pour voir quels systèmes sont prêts à être mis à niveau et lesquels sont bloqués.
+
+.Étapes
+. Sélectionnez *Stockage > Flottes*.
+. Sélectionnez *Mises à niveau > Inventaire ONTAP*.
+. Dans le sélecteur de portée *Flotte*, choisissez *Toutes les flottes* ou une flotte spécifique.
+. Sélectionnez l'onglet *Readiness*.
+. Sous *Affichage par*, choisissez *Systèmes* pour consulter le niveau de préparation par système, ou *ID CVE* pour afficher chaque CVE ouverte avec son avis de sécurité, son niveau de gravité, les versions dans lesquelles elle est corrigée et le nombre de systèmes et de nœuds affectés. Développez une CVE pour afficher les systèmes affectés et une version cible filtrée pour n'afficher que les versions qui corrigent cette CVE.
+. Examinez les colonnes *Vulnérabilités*, *Version actuelle* et *Version cible* pour chaque système.
+. Consultez la colonne *État de préparation à la mise à niveau*. Un système affiche *Prêt* s'il ne présente aucun problème de préparation en suspens, ou *Bloqué* si des problèmes doivent être résolus avant de pouvoir l'inclure dans une mise à niveau.
++
+
+NOTE: Vous ne pouvez pas sélectionner un système bloqué pour la mise à niveau tant que ses problèmes de préparation ne sont pas résolus.
+
+
+
+
+
+[[review-a-systems-upgrade-details]]
+== Consultez les détails de la mise à niveau du système
+
+Sélectionnez un nom de système dans le tableau de préparation pour examiner plus en détail son état de préparation à la mise à niveau, ses vulnérabilités et son historique de mise à niveau.
+
+.Étapes
+. Sélectionnez *Stockage > Flottes*.
+. Sélectionnez *Mises à niveau > Inventaire ONTAP*.
+. Sélectionnez l'onglet *Readiness*.
+. Sélectionnez le nom du système que vous souhaitez examiner.
+. Veuillez consulter le résumé de la *version actuelle*, de l'*état de préparation à la mise à niveau*, des *vulnérabilités* et de la *dernière mise à niveau* du système.
+. Sélectionnez l'onglet *Préparation à la mise à niveau*, *Vulnérabilités* ou *Historique des mises à niveau* pour plus de détails.
+. Si vous le souhaitez, sélectionnez *Exécuter la vérification préalable* pour valider l'état de préparation du système à la mise à niveau sans planifier de mise à niveau.
+
+
+
+
+[[upgrade-a-single-system]]
+== Mettre à niveau un seul système
+
+Mettez à niveau un seul système directement depuis l'onglet Readiness.
+
+.Étapes
+. Sélectionnez *Stockage > Flottes*.
+. Sélectionnez *Mises à niveau > Inventaire ONTAP*.
+. Sélectionnez l'onglet *Readiness*.
+. Pour le système que vous souhaitez mettre à niveau, sélectionnez la *version cible* que vous souhaitez utiliser. La version recommandée est sélectionnée par défaut.
++
+
+TIP: Sélectionnez *Afficher les avantages* pour comparer plus en détail les options de version cible. Le panneau affiche un résumé des points forts de chaque version et un onglet *Impact des vulnérabilités* indiquant les risques que chaque version corrige, ainsi qu’un bouton *Planifier la mise à niveau* qui vous permet de choisir une version et de commencer la planification depuis ce même panneau.
+
+. Cochez la case correspondant au système.
+. Sélectionnez *Plan upgrade*.
+. Le déploiement local de Console exécute une validation préliminaire par rapport à la version cible sélectionnée et ouvre un panneau affichant les résultats.
++
+** Si aucun problème n'est détecté, sélectionnez *Mettre à niveau*.
+** S'il y a des avertissements, examinez chaque avertissement, les nœuds concernés et la zone d'impact, puis sélectionnez *Mettre à niveau avec les avertissements* pour continuer, ou *Fermer* pour annuler et d'abord résoudre les avertissements.
++
+
+NOTE: Les systèmes bloqués ne peuvent pas être sélectionnés pour une mise à niveau, donc la validation préalable ne signale que des avertissements, et non des blocages, à cette étape. Résolvez les blocages d'un système avant qu'il ne puisse être sélectionné. <<review-upgrade-readiness,En savoir plus>>.
+
+
+
+. Sur la page *Télécharger une image*, vous pouvez éventuellement modifier le *Nom de la mise à niveau* par défaut.
+. Sous *ONTAP images*, indiquez une URL d’image auto-hébergée pour la version cible du système. Si la source de l’image nécessite une authentification, activez *Image source authentication* et fournissez les informations d’identification.
+. Sélectionnez *Suivant*.
+
+
+Pour suivre la progression de la mise à niveau, rendez-vous dans l'onglet *Mise à niveau en cours*. <<monitor-upgrades-in-progress,Apprenez comment suivre les mises à niveau en cours>>.
+
+
+
+[[monitor-upgrades-in-progress]]
+== Surveillez les mises à niveau en cours
+
+Utilisez l'onglet « Mise à niveau en cours » pour suivre l'état des mises à niveau en cours ou suspendues.
+
+.Étapes
+. Sélectionnez *Stockage > Flottes*.
+. Sélectionnez *Mises à niveau > Inventaire ONTAP*.
+. Sélectionnez l'onglet *Mise à niveau en cours*.
+. Sous *Grouper par*, choisissez *Systèmes* pour voir la progression par système, ou *Nom de la mise à niveau* pour voir la progression regroupée par plan de mise à niveau.
+. Consultez la colonne *État* pour connaître la phase actuelle de chaque système, par exemple le téléchargement de l'image de mise à niveau ou l'installation d'ONTAP. Une mise à niveau interrompue indique à quelle étape elle s'est arrêtée, par exemple les vérifications préalables ou les vérifications finales.
+. Si la colonne *Problèmes* affiche un avertissement ou une erreur, sélectionnez *Afficher* pour consulter les détails.
+
+
+
+
+[[review-upgrade-history]]
+== Consulter l'historique des mises à niveau
+
+Utilisez l'onglet Historique des mises à niveau pour consulter le résultat des mises à niveau terminées et ayant échoué.
+
+.Étapes
+. Sélectionnez *Stockage > Flottes*.
+. Sélectionnez *Mises à niveau > Inventaire ONTAP*.
+. Sélectionnez l'onglet *Historique des mises à niveau*.
+. Consultez la colonne *Statut* pour connaître le résultat de la mise à niveau de chaque système.
+. Si la colonne *Problèmes* affiche une erreur, consultez le message ou sélectionnez *Afficher* pour plus de détails.
+. Dans les détails du problème, sélectionnez *Exécuter la vérification préalable* pour revalider l’état de préparation, ou *Continuer malgré les avertissements* pour poursuivre la mise à niveau malgré les avertissements restants.
+
+
+.Informations connexes
+* link:concept-ontap-upgrades.html["Découvrez les mises à niveau d'ONTAP"]
+* link:reference-ontap-upgrade-status.html["Découvrez les valeurs d'état de mise à niveau d'ONTAP"]
+

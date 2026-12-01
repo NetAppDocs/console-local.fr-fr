@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: task-get-help.html 
 keywords: help, ticket, open support case, support, netapp support, technical support, call support, open ticket, web ticket, open an issue 
-summary: 'NetApp propose une assistance pour le déploiement local de NetApp Console de différentes manières. De nombreuses options d’assistance en libre-service gratuites sont disponibles 24h/24 et 7j/7, telles que des articles de la base de connaissances (KB) et un forum communautaire. Votre inscription à l’assistance inclut un support technique à distance via un système de tickets web.' 
+summary: 'Bénéficiez d"une assistance pour le déploiement local de NetApp Console grâce à une assistance en libre-service gratuite 24h/24 et 7j/7, comprenant des articles de la base de connaissances et un forum communautaire, ainsi qu"une assistance à distance par ticket web.' 
 ---
 = Obtenez de l'aide concernant le déploiement local de la NetApp Console
 :hardbreaks:

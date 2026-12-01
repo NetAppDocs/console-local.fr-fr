@@ -1,0 +1,21 @@
+= 
+:allow-uri-read: 
+
+
+[cols="1,1,1,2"]
+|===
+| Taille du déploiement | vCPU réservés | Mémoire réservée | Systèmes que vous pouvez gérer 
+
+
+| Petit | 12 | 48 GB | Jusqu'à une dizaine de systèmes 
+
+
+| Moyen | 16 | 64 GB | Environ 10 à 40 systèmes 
+
+
+| Grand format (Aperçu) | 24 | 80 GB | Environ 40 à 80 systèmes 
+|===
+La capacité réelle dépend de la taille du système et du workload. Contactez votre représentant commercial NetApp pour obtenir des conseils sur le dimensionnement.
+
+
+NOTE: Large est proposé en avant-première technologique. Dans le cadre de cette offre d'avant-première, NetApp se réserve le droit de modifier les détails, le contenu et le calendrier de l'offre avant sa mise à disposition générale.

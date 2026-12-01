@@ -1,8 +1,8 @@
 ---
 sidebar: sidebar 
 permalink: task-storage-class-drift-remediate.html 
-keywords: storage class drift, drift remediation, compliance, fix-it, guided remediation, automated remediation, drift detection, storage governance, storage standards, netapp console local 
-summary: Détectez, analysez et corrigez les dérives de classe de stockage dans le déploiement local de NetApp Console. 
+keywords: storage class drift, drift remediation, compliance, fix-it, guided remediation, automated remediation, autofix, drift detection, storage governance, storage standards, netapp console local 
+summary: Identifiez et corrigez les dérives de classe de stockage et activez la correction automatique dans le déploiement local de NetApp Console. 
 ---
 = Corriger la dérive des classes de stockage dans le déploiement local de la NetApp Console
 :hardbreaks:
@@ -46,12 +46,31 @@ La page *Alertes > Vue d'ensemble* s'ouvre avec les filtres appliqués.
 +
 Pour les dérives de configuration, comparez les paramètres prévus et réels afin de déterminer ce qui a changé.
 
-. Sélectionnez l'action corrective recommandée, telle que *Fix It*.
+. Sélectionnez *Review and fix*.
 . Examinez les modifications proposées et appliquez les mesures correctives.
 . Retournez dans *Stockage > Classes de stockage* et vérifiez que la charge de travail n'apparaît plus comme ayant dérivé.
 +
-L'évaluation de la conformité peut prendre plusieurs minutes pour prendre en compte les modifications de configuration récentes. Si la charge de travail est toujours signalée comme ayant dérivé, retournez à la page des détails de l'alerte et sélectionnez *Analyser* pour examiner les résultats restants.
+L'évaluation de la conformité peut prendre plusieurs minutes pour prendre en compte les modifications de configuration récentes. Si la workload est toujours indiquée comme ayant dérivé, retournez à la page des détails de l'alerte et sélectionnez *Analyser* pour relancer l'analyse.
 
+
+
+
+
+[[turn-on-autofix-for-a-storage-class]]
+== Activer la correction automatique pour une classe de stockage
+
+Activez la correction automatique pour une classe de stockage afin que le déploiement local de Console corrige cet écart.
+
+Une classe définie par le système répertorie *Activer l’extension automatique* et *Récupérer la stratégie Snapshot* dans *Conditions de correction automatique*. *Activer l’extension automatique* rétablit les paramètres d’extension automatique attendus lorsque l’alerte *Dépassement du pourcentage de volume utilisé* se déclenche. *Récupérer la stratégie Snapshot* est la correction appliquée à l’alerte *Dérive de la stratégie Snapshot*.
+
+Sur une classe définie par l'utilisateur, *Conditions de correction automatique* affiche *Aucune correction automatique prise en charge* et *Cette stratégie personnalisée n'a pas de correction automatique associée*.
+
+.Étapes
+. Sélectionnez *Stockage > Classes de stockage*.
+. Sélectionnez une classe de stockage définie par le système.
+. Sélectionnez *Conditions de correction automatique*.
+. Activez l’option *Active* pour la correction que vous souhaitez appliquer au déploiement local de Console.
+. Dans la boîte de dialogue *Activer autofix*, sélectionnez *Activer autofix*.
 
 
 

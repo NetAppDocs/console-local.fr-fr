@@ -14,7 +14,7 @@ summary: 'Découvrez comment utiliser les dossiers et les parcs de stockage pour
 
 
 [role="lead"]
-Dans le déploiement local de NetApp Console, utilisez des dossiers et des parcs de stockage pour organiser vos ressources NetApp et contrôler l'accès en fonction de la structure de votre entreprise—par emplacement, département ou type de charge de travail.
+Dans le déploiement local de NetApp Console, utilisez des dossiers et des parcs de stockage pour organiser vos ressources NetApp et contrôler l'accès par emplacement, département ou type de workload.
 
 Utilisez cette page pour la stratégie hiérarchique et les modèles de conception de flotte. Pour un modèle IAM complet des membres, des rôles et de la portée des ressources, link:concept-identity-and-access-management.html["Découvrez la gestion de l'identité et des accès dans le déploiement local de NetApp Console"].
 
@@ -28,7 +28,7 @@ NOTE: Vous devez disposer du rôle d'administrateur d'organisation, de dossier o
 [[organizational-components]]
 == Composantes organisationnelles
 
-Les composantes organisationnelles — organisation, dossiers et flottes — forment une hiérarchie qui détermine comment les ressources sont regroupées et comment l'accès est délégué.
+L'organisation, les dossiers et les flottes forment une hiérarchie qui détermine comment les ressources sont regroupées et comment l'accès est délégué.
 
 Organisation:: Une organisation constitue le niveau supérieur de la hiérarchie de déploiement local de la NetApp Console et représente généralement votre entreprise. Votre organisation se compose de dossiers, de flottes, de membres, de rôles et de ressources. Les ressources sont associées à des flottes, et les membres se voient attribuer des rôles au niveau de l'organisation, du dossier ou de la flotte.
 Dossiers:: Les dossiers regroupent les flottes associées afin de les organiser par emplacement, site ou unité commerciale. Vous ne pouvez pas associer directement des systèmes de stockage aux dossiers, mais l'attribution d'un rôle à un membre au niveau du dossier lui donne accès à toutes les flottes de ce dossier.
@@ -64,38 +64,11 @@ link:task-iam-manage-resources.html["Découvrez comment associer des ressources 
 [[members-and-roles]]
 == Membres et rôles
 
-Les membres sont les utilisateurs et les comptes de service de votre organisation. Les rôles définissent les actions qu'ils peuvent effectuer et à quel niveau de la hiérarchie : organisation, dossier ou parc informatique.
+Les membres sont les utilisateurs, les groupes fédérés et les comptes de service de votre organisation. Vous devez ajouter explicitement chaque membre et lui attribuer au moins un rôle avant que ce membre puisse accéder au déploiement local de Console. Vous attribuez les rôles au niveau de l’organisation, du dossier ou du parc, et les niveaux inférieurs en héritent. Ainsi, la conception de vos dossiers et de votre parc détermine l’étendue de chaque attribution.
 
-Membres:: Les membres de votre organisation sont des comptes d'utilisateur ou des comptes de service. Un compte de service est généralement utilisé par une application pour exécuter des tâches spécifiques sans intervention humaine.
-+
---
-Les utilisateurs disposant du rôle d'administrateur de l'organisation peuvent ajouter de nouveaux membres à votre organisation. Tous les utilisateurs (y compris les comptes de service et les utilisateurs Active Directory) doivent être ajoutés explicitement et se voir attribuer au moins un rôle pour pouvoir accéder au déploiement local de Console.
+* link:concept-iam-rbac.html["Découvrez le contrôle d'accès basé sur les rôles dans le déploiement local de NetApp Console"].
+* link:task-iam-manage-members-permissions.html["Découvrez comment ajouter des membres à votre organisation"].
 
---
-
-
-link:task-iam-manage-members-permissions.html["Découvrez comment ajouter des membres à votre organisation"].
-
-Rôles d'accès:: Le déploiement local de la Console fournit des rôles d'accès que vous pouvez attribuer aux membres de votre organisation.
-+
---
-Lorsque vous associez un membre à un rôle, vous pouvez lui attribuer ce rôle pour l'ensemble de l'organisation, un dossier spécifique ou une flotte spécifique. Le rôle que vous sélectionnez donne au membre l'autorisation d'accéder aux ressources dans la partie sélectionnée de la hiérarchie.
-
-Le déploiement local de la NetApp Console propose des rôles granulaires qui respectent le principe du moindre privilège, ce qui signifie que les rôles d'accès sont conçus pour donner aux membres l'accès uniquement à ce dont ils ont besoin.
-
-Les utilisateurs peuvent cumuler plusieurs rôles à mesure que leurs responsabilités s'étendent.
-
---
-
-
-
-
-[[role-inheritance]]
-=== Héritage des rôles
-
-Lorsque vous attribuez un rôle au niveau de l'organisation ou du dossier, les sous-dossiers, les flottes et les ressources qui en dépendent héritent de ce rôle, ainsi, la conception de vos dossiers et flottes détermine l'étendue de chaque attribution.
-
-link:concept-iam-rbac.html#role-inheritance["Découvrez l'héritage des rôles dans le déploiement local de NetApp Console"].
 
 
 
@@ -133,7 +106,7 @@ Pour les grandes organisations ayant des activités régionales et des équipes 
 *Exemple : XYZ Corporation (multinational company)*
 
 * *Structure* : Organisation > Dossiers régionaux (Amérique du Nord, Europe, Asie-Pacifique) > Flottes par région
-* *Rôles de la plateforme*:
+* *Rôles administratifs*:
 +
 ** 1 Administration de l'organisation : Supervision globale et gestion des politiques
 ** 3 administrateurs de dossiers ou de flottes : contrôle régional (un par région)
@@ -152,24 +125,18 @@ Pour les grandes organisations ayant des activités régionales et des équipes 
 
 
 
-[[departmental-specialization-strategy]]
-=== Stratégie de spécialisation départementale
+[[departmental-hierarchy-strategy]]
+=== Stratégie de hiérarchie départementale
 
-Pour les organisations disposant d'équipes spécialisées nécessitant un accès spécifique, utilisez des attributions de rôles ciblées basées sur les responsabilités fonctionnelles.
+Créez des dossiers pour les départements lorsque des équipes spécialisées gèrent des flottes et des ressources distinctes.
 
-*Exemple : TechCorp (entreprise technologique de taille moyenne)*
+*Exemple : une entreprise technologique avec des équipes informatiques, de sécurité et de développement distinctes*
 
-* *Structure* : Organisation > Dossiers de département (IT, Security, Development) > Ressources spécifiques à la flotte
-* *Rôles spécialisés* :
-+
-** Équipe de sécurité : rôles d’administrateur de la résilience aux ransomwares et de consultant en classification
-** Équipe de sauvegarde : super administrateur de sauvegarde et de restauration pour des opérations de sauvegarde complètes
-** Équipe de développement : Administrateur de stockage pour la gestion de l’environnement de test
-** Équipe de conformité : Analyste de soutien opérationnel pour le suivi et la gestion des dossiers de support
+* *Structure* : Organisation > Dossiers du département > Parcs pour les ressources de chaque équipe
+* *Avantages* : Délimitation claire des ressources, accès ciblé à la flotte et administration déléguée pour chaque département
 
 
-* *Avantages* : contrôle d'accès personnalisé, efficacité opérationnelle accrue et responsabilisation claire pour les tâches spécialisées
-
+link:concept-iam-choose-roles.html["Découvrez comment choisir les rôles d'accès"].
 
 
 
@@ -179,5 +146,6 @@ Pour les organisations disposant d'équipes spécialisées nécessitant un accè
 * link:task-iam-manage-folders-fleets.html["Créer des dossiers et des fleets de stockage"]
 * link:task-iam-manage-resources.html["Associer les ressources aux dossiers et aux flottes"]
 * link:task-iam-users-fleets-assign.html["Gérer les affectations d'accès à la flotte"]
+* link:concept-iam-choose-roles.html["Découvrez comment choisir les rôles d'accès"]
 * link:task-audit-console-activity.html["Surveiller ou auditer les actions de déploiement local de la Console"]
 

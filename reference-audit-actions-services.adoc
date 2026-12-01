@@ -1,0 +1,137 @@
+---
+sidebar: sidebar 
+permalink: reference-audit-actions-services.html 
+keywords: audit, audit log, activity log, audit page, auditable actions, hidden columns, column chooser, services, actions, columns, Service filter, Action filter, Correlation ID, Request ID, Resource, Status, Tenancy, storage-management, Console, Console Assistant, AP Config Manager, Webhook, AutoSupport, AutoSupport Enabled By Default, AddWorkingEnvironment, Console assistant workflow, Create new Organization, CreateWebhook, Delete LLM configuration, DeleteWebhook, Executed storage management tool, LLM configuration, Test LLM configuration, TestWebhook, Update LLM configuration, Update user, UpdateWebhook, NetApp Console local deployment 
+summary: 'Recherchez les services, les actions et les colonnes, notamment l"ID de requête et l"ID de corrélation, pour filtrer les journaux d"audit dans le déploiement local de NetApp Console.' 
+---
+= Audit des actions, des services et des colonnes de la page dans le déploiement local de NetApp Console
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Vérifiez quels services, actions et colonnes apparaissent sur la page Audit afin de savoir quoi filtrer et examiner dans le déploiement local de NetApp Console.
+
+link:task-audit-console-activity.html#audit-user-activity-from-the-audit-page["Découvrez comment filtrer l’activité d’audit"].
+
+
+
+[[services-in-the-audit-page]]
+[[audit-services]]
+== Services figurant sur la page d'audit
+
+Utilisez le filtre *Service* pour afficher l'activité d'un service.
+
+[cols="2*"]
+|===
+| Service | Ce que cela montre 
+
+
+| *AP Config Manager* | Actions de configuration LLM, telles que la mise à jour de la configuration. 
+
+
+| *Console* | Actions de la Console, telles que l’activation de AutoSupport par défaut. 
+
+
+| *Console Assistant* | Flux de travail de l’assistant Console et actions effectuées par l’assistant. link:task-audit-console-activity.html#review-console-assistant-workflows["Découvrez comment examiner les flux de travail de l’assistant Console"]. 
+
+
+| *gestion du stockage* | Actions de gestion du stockage, telles que l'ajout d'un environnement de travail. 
+
+
+| *Locataire* | Actions de gestion des identités et des accès. 
+
+
+| *Webhook* | Actions liées aux webhooks, telles que la création, la mise à jour, le test et la suppression d'un webhook. link:task-audit-console-activity.html#export-audit-logs-to-external-applications["Découvrez comment exporter les journaux d'audit vers un webhook"]. 
+|===
+
+
+[[actions-in-the-audit-page]]
+[[audit-actions]]
+== Actions dans la page Audit
+
+Utilisez le filtre *Action* pour afficher une action. Trouvez le service qui enregistre une action afin de pouvoir également configurer le filtre *Service*.
+
+[cols="2*"]
+|===
+| Action | Service 
+
+
+| *AddWorkingEnvironment* | gestion du stockage 
+
+
+| *AutoSupport activé par défaut* | Console 
+
+
+| *Workflow de l'assistant Console* | Console Assistant 
+
+
+| *Créer une nouvelle organisation* | Tenant 
+
+
+| *CreateWebhook* | Webhook 
+
+
+| *Supprimer la configuration LLM* | AP Config Manager 
+
+
+| *DeleteWebhook* | Webhook 
+
+
+| *Outil de gestion du stockage exécuté* | Console Assistant 
+
+
+| *Configuration LLM de test* | AP Config Manager 
+
+
+| *TestWebhook* | Webhook 
+
+
+| *Mise à jour de la configuration LLM* | AP Config Manager 
+
+
+| *Mettre à jour l'utilisateur* | Tenant 
+
+
+| *UpdateWebhook* | Webhook 
+|===
+
+
+[[columns-in-the-audit-page]]
+[[audit-columns]]
+== Colonnes de la page d’audit
+
+Utilisez le sélecteur de colonnes situé à la fin de l'en-tête du tableau pour afficher ou masquer les colonnes. link:task-audit-console-activity.html#download-audit-logs-as-a-csv-file["Découvrez comment télécharger les journaux d'audit"].
+
+[cols="2*"]
+|===
+| Colonne | Affiche 
+
+
+| *Temps* | Quand l'action s'est produite. 
+
+
+| *Action* | L'action effectuée. 
+
+
+| *Service* | Le service qui a enregistré l'action. 
+
+
+| *Ressource* | La ressource affectée par l'action. La colonne affiche le nom de la ressource, ou son identifiant si elle n'a pas de nom. 
+
+
+| *ID de la requête* | Un identifiant unique pour chaque événement d'audit. 
+
+
+| *ID de corrélation* | L'identifiant qui fait correspondre l'événement aux journaux d'audit ONTAP. Masqué par défaut. link:task-audit-console-activity.html#trace-console-action-to-ontap["Apprenez à retracer une action jusqu'à ONTAP"]. 
+
+
+| *Utilisateur* | L'utilisateur qui a effectué l'action. 
+
+
+| *Statut* | Le résultat de l'action. 
+|===

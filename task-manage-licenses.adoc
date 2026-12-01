@@ -1,8 +1,8 @@
 ---
 sidebar: sidebar 
 permalink: task-manage-licenses.html 
-keywords: licenses, licensing, NetApp Backup and Recovery, NetApp Console local deployment, BYOL, bring-your-own-license, direct license 
-summary: Gérez les licences directes pour NetApp Backup and Recovery dans le déploiement local de NetApp Console. 
+keywords: licenses, licensing, NetApp Backup and Recovery, NetApp Disaster Recovery, NetApp Console local deployment, BYOL, bring-your-own-license, direct license 
+summary: Ajoutez, mettez à jour et supprimez les licences BYOL pour NetApp Backup and Recovery et NetApp Disaster Recovery dans le déploiement local de NetApp Console. 
 ---
 = Gérer les licences dans le déploiement local de NetApp Console
 :hardbreaks:
@@ -14,10 +14,7 @@ summary: Gérez les licences directes pour NetApp Backup and Recovery dans le d�
 
 
 [role="lead"]
-Gérez la licence NetApp Backup and Recovery dans le déploiement local de NetApp Console. Il s'agit d'une licence flottante que vous pouvez utiliser sur tous les systèmes associés à votre organisation NetApp Console. Si la licence offre une capacité de sauvegarde suffisante, vous n'avez pas besoin d'en acheter une autre. Vous pouvez ajouter, mettre à jour et supprimer la licence, et afficher sa capacité consommée, sa capacité de licence et son expiration.
-
-
-NOTE: Le déploiement local de NetApp Console ne nécessite pas de licence. NetApp Backup and Recovery est actuellement le seul service à prendre en charge l'octroi direct de licences dans le déploiement local de NetApp Console. Cette licence est également appelée licence BYOL (bring-your-own-license). Pour plus d'informations, consultez la link:https://docs.netapp.com/us-en/data-services-backup-recovery/br-start-licensing.html["Documentation de licence de NetApp Backup and Recovery"^].
+Accordez une licence à NetApp Backup and Recovery et à NetApp Disaster Recovery dans le déploiement local de NetApp Console en ajoutant et en gérant des licences BYOL (bring-your-own-license).
 
 .Rôles d'accès requis
 Vous devez disposer du rôle de Super admin ou d'Organization admin pour gérer les licences dans un déploiement local de Console.
@@ -30,7 +27,7 @@ Vous devez disposer du rôle de Super admin ou d'Organization admin pour gérer 
 Ajoutez une licence à votre organisation Console en téléchargeant un fichier de licence.
 
 .Avant de commencer
-Vous avez besoin du numéro de série de votre service cloud et de l’ID de votre organisation NetApp Console pour générer le fichier de licence.
+Vous avez besoin du numéro de série de votre service cloud et de l’ID d’organisation NetApp Console pour générer le fichier de licence. En savoir plus sur https://docs.netapp.com/us-en/data-services-backup-recovery/br-start-licensing.html["Licence de sauvegarde et de restauration"^] et https://docs.netapp.com/us-en/data-services-disaster-recovery/get-started/dr-licensing.html["Licences de reprise après sinistre"^].
 
 .Étapes
 . Sélectionnez *Administration > Licenses*.
@@ -80,7 +77,7 @@ Une fois la licence mise à jour, la ligne sélectionnée affiche la nouvelle ca
 [[remove-a-license]]
 == Supprimer une licence
 
-Supprimez une licence de votre organisation Console. La suppression d'une licence est définitive. Une licence supprimée n'apporte plus de capacité ni de durée à NetApp Backup and Recovery. Si la licence expire, les sauvegardes issues des stratégies existantes et les restaurations se poursuivent, mais vous ne pouvez pas créer de nouvelles stratégies de sauvegarde ni étendre la protection à des charges de travail et des banques de données supplémentaires.
+Supprimez une licence de votre organisation Console. La suppression d'une licence est définitive. Découvrez ce qui se passe lorsqu'une licence expire dans https://docs.netapp.com/us-en/data-services-backup-recovery/br-start-licensing.html["Licence de sauvegarde et de restauration"^] et https://docs.netapp.com/us-en/data-services-disaster-recovery/get-started/dr-licensing.html["Licences de reprise après sinistre"^].
 
 .Étapes
 . Sélectionnez *Administration > Licenses*.

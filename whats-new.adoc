@@ -18,9 +18,262 @@ Découvrez les nouvelles fonctionnalités et améliorations de la dernière vers
 
 
 
+[[01-december-2026]]
+== 1er décembre 2026
+
+
+
+[[administration-features]]
+=== Fonctionnalités d'administration
+
+Les fonctionnalités d’administration vous aident à configurer, sécuriser et maintenir le déploiement local de NetApp Console, y compris l’accès, les connexions réseau, l’audit, les données de support, la migration et la VM. Avant la mise à niveau, examinez la modification du port entrant, car les connexions sur les ports bloqués cessent de fonctionner.
+
+
+
+==== Contrôler l'accès aux paramètres système avec les rôles d'opérations de Console
+
+Vous pouvez désormais contrôler qui configure les paramètres et qui peut uniquement les consulter sur la page Console > Configurations système dans le déploiement local de NetApp Console. Les administrateurs des opérations de Console configurent les paramètres, et les observateurs des opérations de Console les examinent sans les modifier. https://docs.netapp.com/us-en/console-local/reference-iam-console-operations-roles.html["Découvrez les rôles des opérations de Console"^].
+
+
+
+==== Ajouter des membres et attribuer des rôles sur une seule page
+
+Vous pouvez désormais ajouter un membre et attribuer des rôles depuis une seule page dans le déploiement local de NetApp Console, afin que les nouveaux utilisateurs obtiennent un accès plus rapidement. Vous choisissez dans une seule liste de rôles consultable au lieu d’une catégorie de rôles. https://docs.netapp.com/us-en/console-local/task-iam-manage-members-permissions.html["Découvrez comment ajouter des membres et attribuer des rôles"^] et https://docs.netapp.com/us-en/console-local/task-iam-manage-roles.html["Découvrez comment gérer l'accès des membres"^].
+
+
+
+==== Attribuer des rôles aux groupes Active Directory
+
+Vous pouvez désormais intégrer plus rapidement les équipes utilisant un annuaire en ajoutant un groupe Active Directory en tant que groupe fédéré dans le déploiement local de NetApp Console et en lui attribuant des rôles d'accès au niveau de l'organisation, du dossier ou du parc https://docs.netapp.com/us-en/console-local/task-iam-manage-members-permissions.html["Découvrez les rôles des groupes Active Directory"^] et https://docs.netapp.com/us-en/console-local/task-iam-active-directory-integrate.html["Découvrez l’intégration Active Directory"^].
+
+
+
+==== Maintenir l'authentification disponible avec plusieurs contrôleurs de domaine
+
+Vous pouvez désormais ajouter des contrôleurs de domaine de secours pour que l’authentification d’annuaire reste disponible pour le déploiement local de NetApp Console en cas de défaillance du contrôleur de domaine principal. Vous pouvez également vous connecter avec un UPN ou un Bind DN, limiter les recherches d’annuaire à des OUs spécifiques et mettre à jour une intégration Active Directory sans la supprimer https://docs.netapp.com/us-en/console-local/task-iam-active-directory-integrate.html["Découvrez l’intégration Active Directory"^].
+
+
+
+==== Maintenir l'accès pendant les pannes d'Active Directory
+
+Vous pouvez désormais activer un utilisateur administrateur local pour conserver un accès d'urgence au déploiement local de NetApp Console lorsque Active Directory n'est pas disponible ou qu'aucun administrateur de l'organisation n'est disponible. Utilisez-le pour gérer les utilisateurs et mettre à jour les rôles pendant une interruption https://docs.netapp.com/us-en/console-local/task-iam-activate-local-admin-account.html["Découvrez l'utilisateur administrateur local"^].
+
+
+
+==== Acheminer le trafic sortant via un proxy
+
+Vous pouvez désormais configurer un serveur proxy explicite ou transparent afin que le trafic Internet sortant provenant du déploiement local de NetApp Console respecte les politiques réseau de votre organisation. https://docs.netapp.com/us-en/console-local/task-proxy-configure.html["Découvrez la configuration d'un serveur proxy"^].
+
+
+
+==== Protégez les connexions avec un certificat signé par une autorité de certification
+
+Vous pouvez désormais installer un certificat HTTPS signé par une autorité de certification pour le déploiement local de NetApp Console afin que les connexions respectent les politiques de sécurité de votre organisation. https://docs.netapp.com/us-en/console-local/task-install-ca-cert.html["Découvrez les certificats HTTPS signés par une autorité de certification"^].
+
+
+
+==== Examinez les workflows de l’assistant Console dans la page Audit
+
+Vous pouvez désormais trouver les workflows de l’assistant Console dans la page Audit du déploiement local de NetApp Console, aux côtés des autres actions auditées. Développez un workflow pour en consulter les détails, y compris les recommandations du système https://docs.netapp.com/us-en/console-local/task-audit-console-activity.html#review-console-assistant-workflows["Découvrez comment examiner les workflows de l'assistant Console"^].
+
+
+
+==== Suivez les actions jusqu’aux modifications ONTAP à l’aide des ID de corrélation
+
+Vous pouvez désormais suivre, dans le déploiement local de NetApp Console, une action jusqu’à la modification ONTAP qu’elle a apportée. Le déploiement local de Console ajoute un ID de corrélation à l’événement d’audit, aux journaux d’audit ONTAP et au commentaire sur l’objet ONTAP modifié, afin que vous puissiez créer une chronologie unique dans votre outil SIEM https://docs.netapp.com/us-en/console-local/task-audit-console-activity.html#trace-console-action-to-ontap["Découvrez comment suivre une action de Console jusqu’à ONTAP"^].
+
+
+
+==== Exporter les journaux d'audit vers des destinations webhook
+
+Vous pouvez désormais exporter les journaux d'audit du déploiement local de NetApp Console vers des destinations webhook, afin que les applications externes puissent notifier votre équipe ou démarrer des workflows de révision lorsque des actions enregistrées nécessitent une attention particulière https://docs.netapp.com/us-en/console-local/task-audit-console-activity.html#export-audit-logs-to-external-applications["Découvrez comment exporter les journaux d'audit"^].
+
+
+
+==== Modifiez le moment où AutoSupport envoie des journaux et des alertes à NetApp Support
+
+Vous pouvez désormais consulter les paramètres de AutoSupport dans le déploiement local de NetApp Console et modifier le moment où il envoie les journaux et les alertes du système de stockage au support NetApp. AutoSupport est activé par défaut. https://docs.netapp.com/us-en/console-local/task-autosupport-enable.html["Découvrez la configuration de AutoSupport"^].
+
+
+
+==== Déplacez les connexions hors des ports entrants bloqués avant la mise à niveau
+
+La version 5.1.0 bloque tout le trafic entrant vers le déploiement local de NetApp Console, sauf sur les ports TCP 22, 443 et 6443. Les intégrations qui utilisent d'autres ports, comme le port TCP 9083 pour l'interface web, cessent de fonctionner après l'installation ou la mise à niveau. Déplacez-les donc vers un port autorisé, tel que HTTPS sur le port 443, avant d'effectuer la mise à niveau https://docs.netapp.com/us-en/console-local/reference-ports-on-prem.html["Découvrez les ports réseau pour le déploiement local de NetApp Console"^].
+
+
+
+==== Migrer depuis Active IQ Unified Manager
+
+Vous pouvez désormais déplacer vos clusters, utilisateurs et paramètres Active IQ Unified Manager vers le déploiement local de NetApp Console en une seule migration guidée, puis importer 90 jours de données historiques pour conserver vos tendances. https://docs.netapp.com/us-en/console-local/concept-aiqum-migration.html["En savoir plus sur la planification de la migration"^] et https://docs.netapp.com/us-en/console-local/task-aiqum-migrate-console.html["Découvrez comment migrer depuis Unified Manager"^].
+
+
+
+==== Choisissez une taille de déploiement et augmentez-la ultérieurement
+
+Vous pouvez désormais choisir une taille de déploiement Petite, Moyenne ou Grande lors de l’installation du déploiement local de NetApp Console, en fonction du nombre de systèmes de stockage que vous prévoyez de gérer. Vous pouvez augmenter la taille à mesure que votre environnement se développe, mais vous ne pouvez pas revenir à une taille inférieure. https://docs.netapp.com/us-en/console-local/task-install-console-local-ova.html["Découvrez comment installer à partir d’un fichier OVA"^] et https://docs.netapp.com/us-en/console-local/task-console-local-increase-vm-size.html["Découvrez comment augmenter la taille de la machine virtuelle"^].
+
+
+
+==== Modifier les CIDR des pods et du réseau de services
+
+Vous pouvez désormais modifier les plages réseau internes des pods et des services du déploiement local de NetApp Console depuis la console de maintenance lorsque les plages par défaut entrent en conflit avec votre réseau. Cette modification redémarre la machine virtuelle, prévoyez donc une interruption https://docs.netapp.com/us-en/console-local/task-console-local-vm-config.html#change-pod-service-network-cidrs["Découvrez comment modifier les CIDR des pods et du réseau de services"^].
+
+
+
+==== Recevez des alertes concernant les ressources de VM, l'expiration des certificats et les modifications de configuration ayant échoué
+
+Vous pouvez désormais savoir quand la VM de déploiement local NetApp Console manque de processeur, de mémoire ou d'espace disque, afin d'ajouter des ressources avant que les services ne ralentissent ou n'échouent. La page Alertes indique également lorsque le certificat TLS approche de son expiration ou lorsqu'une modification de configuration, telle qu'un changement de proxy ou de taille de déploiement, échoue. https://docs.netapp.com/us-en/console-local/reference-vm-alerts.html["Découvrez les alertes des machines virtuelles du déploiement local de Console"^].
+
+
+
+[[storage-management-features]]
+=== fonctionnalités de gestion du stockage
+
+Les fonctionnalités de gestion du stockage vous aident à ajouter, provisionner, surveiller et protéger les systèmes de stockage gérés par le déploiement local de Console, et à répondre à leurs alertes et événements.
+
+
+
+==== Gérer les notifications avec les rôles de stockage
+
+Les administrateurs du stockage peuvent désormais consulter, créer, modifier et supprimer les règles de notification d'alerte dans le déploiement local de NetApp Console. Les observateurs du stockage peuvent consulter les notifications sans modifier les règles. https://docs.netapp.com/us-en/console-local/reference-iam-storage-roles.html["Découvrez les autorisations liées aux rôles de stockage"^] et https://docs.netapp.com/us-en/console-local/task-alert-rules-manage.html["Découvrez les règles de notification"^].
+
+
+
+==== Afficher les événements en même temps que les alertes
+
+Vous pouvez désormais suivre en direct les événements, tels que le redimensionnement automatique du volume ou les actions d’Autonomous Engine, dans l’onglet Événements de la page Vue d’ensemble des alertes, indépendamment des alertes avec état https://docs.netapp.com/us-en/console-local/task-console-events-monitor.html["Découvrez comment afficher les événements"^] et  https://docs.netapp.com/us-en/console-local/concept-console-alerts.html["Découvrez les alertes et les événements"^].
+
+
+
+==== Acheminer les notifications pour les alertes, les événements ou les deux
+
+Vous pouvez désormais créer des règles de notification correspondant à des alertes, à des événements ou aux deux, avec des conditions limitées aux flottes, aux systèmes ou aux classes de stockage. Cela vous permet d'acheminer les événements opérationnels, tels que la fin des tâches, via les mêmes canaux de notification que vous utilisez déjà pour les alertes https://docs.netapp.com/us-en/console-local/task-alert-rules-manage.html["Découvrez comment configurer les règles de notification"^].
+
+
+
+==== Examiner et personnaliser les moniteurs d'alerte
+
+Vous pouvez désormais consulter tous les moniteurs d’alerte et d’événement que NetApp fournit sur la page Monitors du déploiement local de NetApp Console. Vous pouvez activer ou désactiver les moniteurs d’alerte et ajuster leurs seuils. https://docs.netapp.com/us-en/console-local/concept-alert-event-rules.html["Découvrez les moniteurs d'alertes et d'événements"^].
+
+
+
+==== Surveillez la protection et l'état de l'ensemble de votre parc
+
+Vous pouvez désormais consulter la couverture de protection et l’état des relations à l’échelle de votre flotte, et surveiller l’état du matériel et des opérations sur l’ensemble des systèmes, SVM, volumes, etc. Les nouvelles vues Protection et État rejoignent les vues Capacité, Performance et Sécurité dans l’inventaire de flotte du déploiement local de NetApp Console. https://docs.netapp.com/us-en/console-local/concept-monitor-fleets-inventory.html["Découvrez comment surveiller les flottes à l'aide de l'inventaire"^].
+
+
+
+==== Étiquetez et organisez le stockage avec des étiquettes
+
+Vous pouvez désormais créer un catalogue d'étiquettes et des règles d'étiquetage à l'échelle de l'organisation, et appliquer manuellement des étiquettes aux systèmes, SVM, volumes et LUN lors de la découverte ou du provisionnement. Attribuez le rôle Label admin pour gérer le catalogue et le rôle Label user pour appliquer les étiquettes. https://docs.netapp.com/us-en/console-local/concept-labels.html["Découvrez les étiquettes"^].
+
+
+
+==== Obtenez des recommandations système lors du provisionnement du stockage
+
+Lorsque vous provisionnez un volume ou un LUN avec une classe de stockage, vous pouvez désormais choisir parmi les systèmes les plus recommandés, classés selon leur adéquation aux politiques de la classe de stockage. La création de volumes et de LUN s’exécute désormais comme une tâche d’arrière-plan, et vous recevez des notifications lorsqu’elle démarre, se termine ou échoue. https://docs.netapp.com/us-en/console-local/task-provisioning-manual.html["Découvrez le provisionnement du stockage"^].
+
+
+
+==== Associez une classe de stockage à un volume existant
+
+Vous pouvez désormais associer, modifier ou supprimer la classe de stockage d'un volume existant dans le déploiement local de NetApp Console, afin que le volume soit surveillé par rapport à cette classe. https://docs.netapp.com/us-en/console-local/task-storage-class-volume-associate.html["Découvrez comment associer une classe de stockage à un volume"^].
+
+
+
+==== Activez la correction automatique de la dérive des classes de stockage
+
+Vous pouvez désormais activer la correction automatique pour une classe de stockage définie par le système, afin que le déploiement local de NetApp Console restaure les paramètres attendus de stratégie d'extension automatique ou de Snapshot lorsque l'alerte de dérive correspondante se déclenche. https://docs.netapp.com/us-en/console-local/task-storage-class-drift-remediate.html["Découvrez comment remédier à la dérive des classes de stockage"^].
+
+
+
+==== Ajoutez les systèmes StorageGRID et E-Series
+
+Vous pouvez désormais ajouter des systèmes StorageGRID et E-Series au déploiement local de NetApp Console, en plus des clusters ONTAP sur site, en utilisant le même flux guidé d’ajout de système. https://docs.netapp.com/us-en/console-local/task-add-systems.html["Découvrez comment ajouter des systèmes"^].
+
+
+
+==== Regrouper et corriger en masse les alertes
+
+Vous pouvez désormais consulter les alertes regroupées par règle d'alerte depuis l'onglet Alertes corrigibles et appliquer une seule action corrective ou un rejet à l'ensemble du groupe au lieu de traiter chaque alerte individuellement. https://docs.netapp.com/us-en/console-local/reference-alert-remediation.html["Découvrez les mesures correctives en cas d'alerte"^].
+
+
+
+==== Trouvez les groupes d'alertes pouvant être corrigés sur la page d'accueil
+
+Vous pouvez désormais consulter les groupes d’alertes que vous pouvez corriger directement depuis la page d’accueil de NetApp Console en déploiement local. Cette liste remplace la carte Corrections recommandées. https://docs.netapp.com/us-en/console-local/task-storage-dashboard.html["Découvrez les indicateurs de la page d'accueil"^].
+
+
+
+==== Planifier et surveiller les mises à niveau d'ONTAP
+
+Vous pouvez désormais consulter l'état de préparation aux mises à niveau à l'échelle du parc, l'exposition aux CVE et la répartition des versions d'ONTAP depuis le tableau de bord des mises à niveau, et planifier des mises à niveau sur des systèmes individuels grâce à des vérifications automatisées avant et après la mise à niveau. Suivez les mises à niveau en cours et consultez l'historique des mises à niveau de votre parc. Les mises à niveau ONTAP sont une préversion technologique dans le déploiement local de NetApp Console. https://docs.netapp.com/us-en/console-local/concept-ontap-upgrades.html["Découvrez les mises à niveau d'ONTAP"^] et https://docs.netapp.com/us-en/console-local/task-ontap-upgrades-monitor.html["En savoir plus sur la surveillance des mises à niveau"^].
+
+
+
+==== Surveiller les relations de flotte de MetroCluster
+
+Vous pouvez désormais suivre les relations de protection ONTAP MetroCluster et leur état dans la même vue de flotte que les autres relations de protection https://docs.netapp.com/us-en/console-local/concept-ontap-metrocluster-fleet-support.html["Découvrez la prise en charge des flottes MetroCluster"^].
+
+
+
+==== Surveiller les alertes E-Series et StorageGRID
+
+Vous pouvez désormais surveiller les alertes E-Series et StorageGRID dans le déploiement local de NetApp Console, sur la même page Alertes que vos alertes ONTAP et NetApp Backup and Recovery. Chaque alerte comprend un niveau de gravité et une zone d’impact, et vous pouvez inclure ces alertes dans des règles de notification. https://docs.netapp.com/us-en/console-local/reference-e-series-alerts.html["Découvrez les alertes E-Series"^] et https://docs.netapp.com/us-en/console-local/reference-storagegrid-alerts.html["Découvrez les alertes StorageGRID"^].
+
+
+
+==== Utilisez l’assistant Console pour les métriques, le provisionnement et la gestion ONTAP
+
+Vous pouvez désormais utiliser l'assistant Console dans le cadre d'un déploiement local de NetApp Console pour analyser les indicateurs de capacité et de performance, obtenir des recommandations de provisionnement ou provisionner des volumes, des LUN et des partages CIFS/SMB, ainsi qu'effectuer des opérations de gestion ONTAP prises en charge. Les opérations disponibles dépendent de votre rôle. L'assistant Console est une version préliminaire de technologie (Technology Preview). https://docs.netapp.com/us-en/console-local/reference-console-assistant-operations.html["Découvrez les opérations prises en charge par l'assistant NetApp Console"^].
+
+
+
+==== Contrôlez ce que l’assistant Console fait sans demander
+
+Vous pouvez désormais choisir les fonctionnalités que l'assistant Console utilise dans le déploiement local de NetApp Console et le niveau d'autonomie de chacune d'elles, afin que les modifications apportées au stockage fassent l'objet de l'examen requis par votre équipe. Pour Analyser le stockage et Gérer le stockage, sélectionnez Désactivé, Demander d'approuver chaque nouvelle demande ou Autoriser pour permettre à l'assistant de continuer sans approbation. L'assistant Console est une version préliminaire de la technologie. https://docs.netapp.com/us-en/console-local/task-console-asst-use.html#console-assistant-capabilities["Découvrez comment choisir quand l’assistant Console vous demande avant d’agir"^].
+
+
+
+[[data-services-features]]
+=== Fonctionnalités des services de données
+
+Les fonctionnalités des services de données intègrent des services NetApp qui protègent et récupèrent vos données dans le déploiement local de Console, avec des rôles qui contrôlent qui peut utiliser chaque service.
+
+Le déploiement local de Console 5.1.0 inclut les versions de service de données suivantes.
+
+[cols="2,1,3"]
+|===
+| Nom du produit | Version | Modifications apportées depuis la version précédente 
+
+
+| NetApp Backup and Recovery | 5.9.0 | Allez à la https://docs.netapp.com/us-en/console-relnotes/whats-new.html#09-november-2026["Nouveautés de la page NetApp Console"^]. 
+
+
+| NetApp Disaster Recovery | 4.3.9 | Première version disponible dans le déploiement local de Console. Accédez à https://docs.netapp.com/us-en/data-services-disaster-recovery/release-notes/dr-whats-new.html#09-november-2026["Nouveautés de la page NetApp Disaster Recovery"^]. 
+|===
+
+
+==== Protégez et restaurez vos applications VMware et Kubernetes grâce à NetApp Disaster Recovery
+
+Vous pouvez désormais utiliser NetApp Disaster Recovery dans le déploiement local de NetApp Console pour protéger vos applications VMware et Kubernetes et les restaurer après une panne, une défaillance ou une maintenance planifiée. Les rôles de reprise après sinistre contrôlent qui peut utiliser le service. https://docs.netapp.com/us-en/console-local/reference-iam-disaster-rec-roles.html["Découvrez les rôles en matière de reprise après sinistre"^] et https://docs.netapp.com/us-en/console-local/concept-data-services.html["Découvrez les services de données"^].
+
+
+
+==== Gérer les identifiants AWS et Azure pour NetApp Backup and Recovery
+
+Vous pouvez désormais connecter NetApp Backup and Recovery à vos cibles de sauvegarde cloud à l’aide d’identifiants AWS ou Azure stockés dans le déploiement local de NetApp Console, et gérer des ensembles d’identifiants distincts pour différents comptes ou différentes portées d’accès https://docs.netapp.com/us-en/console-local/task-adding-aws-accounts.html["Découvrez les identifiants AWS"^] ou https://docs.netapp.com/us-en/console-local/task-adding-azure-accounts.html["Découvrez les identifiants Azure"^].
+
+
+
+[[10-august-2026]]
+== 10 août 2026
+
+
+
 [[introducing-netapp-console-local-deployment]]
 === Présentation du déploiement local de la NetApp Console
 
-https://docs.netapp.com/us-en/console-local/concept-netapp-console-local.html["Découvrez le déploiement local de NetApp Console"].
+https://docs.netapp.com/us-en/console-local/concept-netapp-console-local.html["Découvrez le déploiement local de NetApp Console"^].
 
-https://docs.netapp.com/us-en/console-local/console-differences.html["Découvrez les différences entre le déploiement local de NetApp Console et NetApp Console SaaS et le mode privé"].
+https://docs.netapp.com/us-en/console-local/console-differences.html["Découvrez les différences entre le déploiement local de NetApp Console et NetApp Console SaaS et le mode privé"^].

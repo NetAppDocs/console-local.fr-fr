@@ -1,0 +1,179 @@
+---
+sidebar: sidebar 
+permalink: task-upgrade-console-local.html 
+keywords: NetApp Console local deployment upgrade, ISO upgrade, vCenter, vSphere, VM maintenance console, quiesced snapshot, deployment size, minimum disk size, disk requirements, etcd disk, Hard disk 6, 10 GiB disk 
+summary: Mettez à niveau le déploiement local de NetApp Console en montant une image ISO sur la machine virtuelle et en utilisant la console de maintenance. 
+---
+= Mettre à niveau le déploiement local de NetApp Console avec une image ISO
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Appliquez une nouvelle version de déploiement local de NetApp Console à l’aide d’une image ISO et conservez un instantané de la machine virtuelle au cas où vous devriez la restaurer.
+
+L'ISO de mise à niveau met à jour simultanément le système d'exploitation de la VM et le logiciel de déploiement local de Console.
+
+Vous ne pouvez pas accéder à l’interface Web de déploiement local de Console pendant la mise à niveau. La machine virtuelle redémarre automatiquement une fois la mise à niveau terminée. Ne mettez pas la machine virtuelle hors tension.
+
+
+
+[[prepare-to-upgrade-netapp-console-local-deployment]]
+== Préparez la mise à niveau du déploiement local de NetApp Console
+
+Examinez la taille minimale de déploiement, les limitations connues et les exigences d'accès afin d'éviter toute interruption de mise à niveau évitable.
+
+[WARNING]
+====
+La mise à niveau vers la version 5.1.0 ou ultérieure bloque automatiquement les ports entrants qui ne figurent pas dans la liste d’autorisation approuvée, y compris le port TCP 9083. Avant de procéder à la mise à niveau, identifiez les intégrations et les processus de gestion qui utilisent des ports bloqués. La mise à niveau ne vous avertit pas des connexions qui utilisent des ports bloqués. Basculez l’accès web vers HTTPS sur le port TCP 443 et déplacez les autres dépendances vers des ports pris en charge. NetApp ne prend pas en charge les exceptions à la liste d’autorisation.
+
+Revoir link:reference-ports-on-prem.html#blocked-inbound-ports["ports entrants bloqués pour le déploiement local de NetApp Console"].
+
+====
+* Prévoyez un déploiement de taille moyenne après la mise à niveau depuis la version MVP GA. La mise à niveau ne modifie ni le nombre de vCPU ni la mémoire de la machine virtuelle.
+* Revoir link:reference-local-known-limitations.html["limitations connues du déploiement local de Console"].
+* Vérifiez qu’aucune opération de NetApp Backup and Recovery n’est en cours.
+* Assurez-vous de disposer des autorisations vCenter nécessaires pour télécharger une image ISO, créer un instantané de machine virtuelle, modifier les paramètres de la machine virtuelle et accéder à la console Web de la VM.
+* Obtenez le `maint` mot de passe de l'utilisateur.
++
+
+NOTE: Vous avez défini le mot de passe de maintenance lors du déploiement de l'OVA. link:task-install-console-local-ova.html["Découvrez le déploiement local de NetApp Console dans VMware vCenter"].
+
+* Si vous prévoyez de migrer depuis Active IQ Unified Manager (Unified Manager) après la mise à niveau vers la version 5.1.0, prévoyez d’ajouter le rôle d’administrateur des opérations Console à un utilisateur qui possède déjà le rôle d’administrateur de l’organisation. link:#assign-console-operations-admin-before-migration["Découvrez la marche à suivre après la mise à niveau"].
+
+
+
+
+[[download-the-netapp-console-local-deployment-upgrade-iso]]
+== Télécharger l’ISO de mise à niveau du déploiement local de la NetApp Console
+
+Téléchargez l'ISO de mise à niveau afin que la console de maintenance puisse vérifier et appliquer la nouvelle version.
+
+.Étapes
+. Téléchargez l’ISO de déploiement local de Console à partir du https://mysupport.netapp.com/site/products/all/details/cloud-manager/downloads-tab["Site de support NetApp"^].
+
+
+
+
+[[check-the-vm-size-and-add-the-disks-before-you-upgrade]]
+== Vérifiez la taille de la VM et ajoutez les disques avant de procéder à la mise à niveau
+
+Vérifiez la taille de la machine virtuelle, augmentez le disque du programme d'installation et ajoutez le nouveau disque afin que la mise à niveau ne s'interrompe pas.
+
+.Étapes
+. Dans le client vSphere, sélectionnez la machine virtuelle de déploiement local de Console.
+. Vérifiez que la machine virtuelle dispose d'au moins 16 vCPU réservés et de 64 Go de mémoire réservée, ce qui correspond à la taille de déploiement Medium. Si ce n'est pas le cas, link:task-console-local-increase-vm-size.html["augmenter la taille de la machine virtuelle"].
+. Supprimez tous les instantanés présents sur la machine virtuelle. VMware ne permet pas d'étendre un disque tant qu'un instantané existe.
+. Faites un clic droit sur la machine virtuelle et sélectionnez *Modifier les paramètres*.
+. Réglez *Disque dur 4* sur `645` GB, puis sélectionnez *OK*. Ne modifiez pas les autres disques.
++
+La mise à niveau s'interrompt si la capacité du disque de provisionnement est inférieure à 645 Go. Il est impossible d'augmenter la capacité du disque depuis le menu de mise à niveau.
+
+. Dans le client vSphere, sélectionnez *Launch Web Console*, puis connectez-vous avec le `maint` nom d'utilisateur et le mot de passe de maintenance.
+. Entrez `1` pour ouvrir le menu *Configuration système*, puis entrez `2` pour sélectionner *Augmenter la taille du disque*.
+. Vérifiez que le volume du provisionneur est d'environ 645 Go. Vous pouvez consulter sa taille dans *Modifier les paramètres*, dans la liste des disques durs.
+. Dans *Modifier les paramètres*, ajoutez un nouveau disque dur de 10 GiB sur le même contrôleur que les disques existants, puis sélectionnez *OK*.
++
+Ne formatez pas le disque et ne le réanalysez pas depuis la machine virtuelle. Ajoutez un seul disque de 10 Gio. L'appliance ne peut pas détecter le disque tant que la mise à niveau n'est pas exécutée.
+
+
+
+
+
+[[create-a-snapshot-of-the-netapp-console-local-deployment-vm]]
+== Créez un instantané de la machine virtuelle de déploiement local de NetApp Console
+
+Créez un instantané de VM mis au repos afin de disposer d'un point de récupération connu en cas d'échec de la mise à niveau.
+
+La mise à niveau déplace la base de données etcd vers un nouveau disque, et la console de maintenance ne peut pas la remettre à son emplacement d'origine. Prenez l’instantané avant de commencer la mise à niveau.
+
+.Étapes
+. Dans le client vSphere, sélectionnez la machine virtuelle de déploiement local de Console.
+. Ouvrez l'action d'instantané et sélectionnez *Take Snapshot*.
+. Saisissez un nom et une description permettant d'identifier l'instantané comme point de restauration avant la mise à niveau.
+. Activez la mise en pause du système de fichiers invité si VMware Tools et votre environnement la prennent en charge.
+. Créez l'instantané et vérifiez qu'il apparaît dans la liste des instantanés de la machine virtuelle.
+
+
+
+
+[[upgrade-netapp-console-local-deployment-from-the-vm-maintenance-console]]
+== Mettre à niveau le déploiement local de NetApp Console depuis la console de maintenance de la VM
+
+Appliquez l’ISO vérifiée depuis la console de maintenance de la VM afin que le déploiement local de Console soit de nouveau en ligne avec la nouvelle version.
+
+.Étapes
+. Chargez l’ISO de mise à niveau dans une bibliothèque de contenu vCenter ou un datastore auquel la VM de déploiement locale de Console peut accéder.
+. Vérifiez que la console web de la VM affiche *Welcome to NetApp Console Local* dans l’état de l’application.
+. Dans le client vSphere, sélectionnez la machine virtuelle de déploiement local de Console.
+. Montez l'ISO :
++
+.. Faites un clic droit sur la machine virtuelle et sélectionnez *Modifier les paramètres*.
+.. Sélectionnez le lecteur CD/DVD et choisissez l'option ISO applicable de la bibliothèque de contenu ou du datastore.
+.. Accédez à l'emplacement du fichier ISO de mise à niveau et sélectionnez-le.
+.. Activez *Connected* et sélectionnez *OK*.
+
+
+. Sélectionnez *Lancer la console Web*.
+. Connectez-vous avec le  `maint`nom d'utilisateur et le mot de passe de maintenance.
+. Appuyez sur  `1` pour ouvrir le menu *Configuration système*.
+. Appuyez sur Entrée `3` pour sélectionner *Upgrade*.
+. Vérifiez que vous avez monté l'ISO correcte et sauvegardé la VM, puis saisissez `y` à chaque invite pour démarrer la mise à niveau.
++
+La console de maintenance vérifie l'ISO avant d'appliquer la mise à niveau. En cas d'échec de la vérification, assurez-vous que le lecteur CD/DVD virtuel contient une image ISO de mise à niveau valide.
+
++
+La mise à niveau recherche d'abord le nouveau disque de 10 Gio et y déplace la base de données etcd. Laissez la mise à niveau s'exécuter.
+
+. Attendez que la console de maintenance signale la réussite de la mise à niveau, puis attendez que la machine virtuelle redémarre automatiquement. Ne mettez pas la machine virtuelle hors tension.
+. Vérifiez la mise à niveau :
++
+.. Dans le vSphere Client, vérifiez que l’état d’alimentation de la machine virtuelle est *On*.
+.. Vérifiez que vous pouvez accéder à l’interface Web de déploiement local de Console.
+.. Vérifiez que vos intégrations et processus de gestion fonctionnent via des ports approuvés.
+
+
+. Démontez l'ISO de mise à niveau :
++
+.. Faites un clic droit sur la machine virtuelle et sélectionnez *Modifier les paramètres*.
+.. Sélectionnez le lecteur CD/DVD et déconnectez l'ISO ou sélectionnez *Périphérique client*.
+.. Sélectionnez *OK*.
+
+
+
+
+.Résultat
+Le déploiement local de NetApp Console est mis à niveau vers la nouvelle version. Conservez l’instantané précédant la mise à niveau jusqu’à ce que vous confirmiez que le déploiement local de Console fonctionne correctement. Supprimez ensuite l’instantané conformément à la politique de conservation des données de votre organisation.
+
+
+
+[[fix-an-upgrade-that-stops]]
+== Corriger une mise à niveau qui s'interrompt
+
+Résolvez le problème de disque qui a interrompu la mise à niveau, puis relancez-la avec le même ISO.
+
+* Si la console de maintenance signale le code de sortie 4 et affiche « Échec de la mise à niveau : le disque du plan de contrôle est manquant. », le nouveau disque de 10 Gio est absent. Ajoutez *Hard disk 6* (10 Gio) dans le vSphere Client, et ne le réanalysez pas. Exécutez de nouveau *Upgrade* avec la même image ISO.
+* Si la console de maintenance signale le code de sortie 3 et affiche « Upgrade Failed: provisioner disk is smaller than 645 GB. », *Hard disk 4* est inférieur à 645 GB. Augmentez *Hard disk 4*, exécutez *Increase disk size*, puis exécutez de nouveau *Upgrade* avec le même ISO.
+
+
+
+
+[[assign-the-console-operations-admin-role-before-you-migrate-from-unified-manager]]
+[[assign-console-operations-admin-before-migration]]
+== Attribuez le rôle d’administrateur des opérations de Console avant de migrer depuis Unified Manager
+
+Attribuez à l’utilisateur qui exécutera votre migration le rôle Console operations admin avant de commencer, afin que la migration ne soit pas bloquée par des autorisations manquantes.
+
+Après la mise à niveau vers la version 5.1.0, vous pouvez migrer de Unified Manager vers un déploiement local de Console. Ajoutez le rôle d’administrateur des opérations de Console avant de migrer. La séquence est la suivante : mise à niveau, ajout du rôle, puis migration.
+
+Les nouvelles installations de la version 5.1.0 n'ont pas besoin de cette étape, car le premier utilisateur à se connecter reçoit automatiquement les rôles d'administrateur de l'organisation et d'administrateur des opérations Console. link:task-aiqum-migrate-console.html#before-you-begin["Découvrez les rôles que vous devez migrer"].
+
+.Étapes
+. Terminez la mise à niveau décrite dans cette rubrique et vérifiez que vous pouvez accéder à l’interface Web de déploiement local de Console.
+. Ajoutez le rôle d’administrateur des opérations de Console à un utilisateur qui possède déjà le rôle d’administrateur de l’organisation, afin qu’il puisse effectuer la migration, puis accorder l’accès et créer des flottes supplémentaires. N’utilisez le rôle de Super admin que si votre organisation l’utilise déjà. link:task-iam-manage-roles.html#add-an-access-role-to-an-existing-member["Découvrez comment ajouter un rôle d'accès à un membre existant"].
+. Connectez-vous en tant que cet utilisateur et lancez la migration. link:task-aiqum-migrate-console.html["Découvrez comment migrer d'Unified Manager vers le déploiement local de Console"].
+

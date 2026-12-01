@@ -1,0 +1,58 @@
+---
+sidebar: sidebar 
+permalink: concept-alert-event-rules.html 
+keywords: monitors, alert monitors, event monitors, modified defaults, storage classes, netapp console local 
+summary: 'Découvrez les moniteurs d"alertes et d"événements dans le déploiement local de NetApp Console, y compris les valeurs par défaut modifiées et les classes de stockage.' 
+---
+= Découvrez les moniteurs d'alertes et d'événements dans le déploiement local de NetApp Console
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+La page Monitors du déploiement local de NetApp Console vous offre une vue unique de chaque moniteur d’alerte et moniteur d’événement fourni par NetApp, ainsi que de toutes les personnalisations que vous avez effectuées.
+
+.Rôles d'accès requis
+Seuls les super administrateurs, les administrateurs de l'organisation ou les administrateurs du stockage peuvent personnaliser les moniteurs. Tous les autres rôles peuvent consulter la page Moniteurs. link:reference-iam-predefined-roles.html["Découvrez les rôles d'accès"].
+
+
+
+[[why-shipped-monitors]]
+== Pourquoi les moniteurs expédiés
+
+NetApp sélectionne, classe et gère les versions de chaque moniteur d’alertes et de chaque moniteur d’événements, et fournit des mises à jour avec les versions de déploiement local de NetApp Console. Vous ne pouvez pas créer de nouveaux moniteurs d’alertes ou moniteurs d’événements à partir de signaux ONTAP EMS ou E-Series MEL bruts. À la place, vous :
+
+* Activez ou désactivez un moniteur fourni.
+* Ajustez le seuil d’un moniteur livré comportant une valeur de seuil. Ce seuil s’applique à l’ensemble de l’organisation.
+* Demandez à NetApp, par l’intermédiaire de votre contact d’assistance, d’ajouter la prise en charge d’une condition que la page Monitors n’inclut pas encore.
+
+
+Cette approche maintient la cohérence de la gravité, de la liaison des objets et des recommandations de correction dans l’ensemble de votre patrimoine, et elle garantit la stabilité des identifiants des moniteurs lors des mises à niveau.
+
+
+
+[[tabs]]
+== Onglets
+
+La page *Monitors* organise les moniteurs en onglets, filtrés selon le service que vous sélectionnez (*All services*, *Backup and Recovery*, *Console*, *E-Series*, *ONTAP management* ou *StorageGRID*) :
+
+* *Moniteurs d'alertes* : moniteurs d'alertes fournis par NetApp. Chaque ligne affiche le nom de l'alerte, le service, la zone d'impact, la gravité, la source de l'alerte et le seuil. Utilisez le commutateur *Status* pour activer ou désactiver le moniteur.
+* *Paramètres par défaut modifiés* : moniteurs d’alertes dont les paramètres diffèrent des paramètres par défaut de NetApp. Chaque ligne indique le nom de l’alerte, le service, le niveau de gravité, la source de l’alerte, la valeur par défaut et le seuil.
+* *Classes de stockage* : vue en lecture seule des moniteurs d’alerte que le déploiement local de Console dérive automatiquement de vos définitions de classes de stockage. Ces moniteurs se mettent à jour automatiquement lorsque vous enregistrez une classe de stockage ; vous les gérez donc à partir de la classe de stockage, et non depuis cet onglet. link:concept-storage-classes.html["Découvrez les classes de stockage"].
+* *Moniteurs d'événements* : registre en lecture seule des types d'événements opérationnels que le déploiement local de NetApp Console et ses services connectés peuvent émettre.
+
+
+
+
+[[related-information]]
+== Informations connexes
+
+* link:concept-console-alerts.html["Découvrez les alertes et les événements"]
+* link:task-console-events-monitor.html["Voir les événements"]
+* link:task-alert-rules-manage.html["Créer et gérer des règles de notification"]
+* link:concept-storage-classes.html["Découvrez les classes de stockage"]
+

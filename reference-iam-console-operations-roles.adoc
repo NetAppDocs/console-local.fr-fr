@@ -1,0 +1,51 @@
+---
+sidebar: sidebar 
+permalink: reference-iam-console-operations-roles.html 
+keywords: operational continuity, configuration oversight, controlled administration, migration readiness, network compliance, notification delivery, Console operations admin, Console operations viewer, proxy configuration, email configuration, migration configuration, Console alerts, platform roles 
+summary: Les rôles des opérations de Console permettent de séparer la configuration de l’accès en lecture seule aux paramètres de messagerie, de proxy, de notification et de migration dans le déploiement local de NetApp Console. 
+---
+= Rôles d’exploitation de Console pour le déploiement local de NetApp Console
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Les rôles des opérations de Console déterminent qui peut configurer et qui peut uniquement afficher les paramètres de messagerie, de proxy, de distribution des notifications et de migration dans le déploiement local de NetApp Console.
+
+Le premier utilisateur à se connecter au déploiement local de Console reçoit automatiquement les rôles Organization admin et Console operations admin, afin que cet utilisateur puisse tout configurer sur la page Console > System configurations, y compris une migration depuis Active IQ Unified Manager. Pour accorder ces autorisations à un autre utilisateur, ajoutez le rôle Console operations admin à cet utilisateur. link:task-iam-manage-roles.html#add-an-access-role-to-an-existing-member["Découvrez comment ajouter un rôle d'accès à un membre existant"].
+
+link:concept-iam-choose-roles.html#platform-role-examples["Découvrez comment choisir les rôles pour administrer le déploiement local de Console"].
+
+
+
+[[console-operations-role-permissions]]
+== Autorisations du rôle des opérations de Console
+
+Comparez les autorisations d’administrateur des opérations Console et de lecteur des opérations Console pour déterminer qui configure la page Console > Configurations système et qui peut uniquement la consulter.
+
+[cols="2,1,1"]
+|===
+| Autorisation | [[console-operations-admin]]Administration des opérations de Console | [[console-operations-viewer]]Visualiseur des opérations de Console 
+
+
+| Afficher la configuration du courrier électronique et du proxy | Oui | Oui 
+
+
+| Configurer la remise des notifications et les paramètres du proxy | Oui | Non 
+
+
+| Afficher les alertes de configuration de Console | Oui | Non 
+
+
+| Afficher les alertes de migration de Console | Oui | Oui 
+
+
+| Afficher la configuration de migration | Oui | Oui 
+
+
+| Configurer les paramètres de migration | Oui | Non 
+|===

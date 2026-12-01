@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: task-iam-manage-folders-fleets.html 
 keywords: folders, fleets, resource hierarchy, create folders, create fleets, iam, identity and access management, fleet id, initial iam setup, fleet hierarchy design, folder hierarchy configuration, rbac setup, tenancy setup, organizational onboarding, team structure alignment, delegated administration model, access governance planning, operational readiness 
-summary: 'Ajoutez des dossiers et des flottes en fonction de la structure de votre entreprise. Après avoir créé des dossiers et des flottes, vous pouvez leur associer des ressources et gérer l"accès des membres à ces flottes.' 
+summary: 'Ajoutez des dossiers et des flottes en fonction de la structure de votre entreprise, puis associez-y des ressources et gérez l"accès des membres à ces flottes.' 
 ---
 = Ajoutez des dossiers et des flottes à l’organisation de déploiement local de votre NetApp Console
 :hardbreaks:
@@ -78,10 +78,7 @@ Vous pouvez ajouter des ressources et attribuer des accès aux membres lors de l
 . Depuis la page *Organization*, sélectionnez *Add folder or fleet*.
 . Sélectionnez *Dossier* ou *Flotte*.
 . Dans *Nom et emplacement* : saisissez un nom et choisissez un emplacement pour le dossier ou la flotte.
-
-
-[[associate-resource-folder]]
-. Facultatif : Développez la section *Ressources* pour associer des ressources à la flotte ou au dossier.
+. [[associate-resource-folder]](Facultatif) Développez la section *Ressources* pour associer des ressources à la flotte ou au dossier.
 +
 .. Cochez la case à cocher en regard de la ressource que vous souhaitez associer, puis sélectionnez *Associer à la flotte*. Si vous n'avez pas encore ajouté de systèmes au déploiement local de NetApp Console, vous pouvez effectuer cette étape ultérieurement.
 +
@@ -90,7 +87,7 @@ NOTE: Les membres ne peuvent pas accéder aux ressources d'un dossier tant que c
 
 
 
-. Facultatif : développez la section *Accès* pour attribuer des droits d’accès aux membres. Sélectionnez *Ajouter un membre* pour attribuer un accès et un rôle. Par défaut, l’utilisateur qui crée la flotte y a accès.
+. (Facultatif) Développez la section *Accès* pour attribuer l'accès aux membres. Sélectionnez *Ajouter un membre* pour attribuer un accès et un rôle. Par défaut, l'utilisateur qui crée la flotte y a accès.
 +
 link:reference-iam-predefined-roles.html["Découvrez les rôles d'accès"].
 

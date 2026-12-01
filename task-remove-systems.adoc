@@ -1,0 +1,67 @@
+---
+sidebar: sidebar 
+permalink: task-remove-systems.html 
+keywords: remove storage systems, delete storage systems, permanently delete, fleet, storage management, ONTAP, StorageGRID, E-Series, netapp console local 
+summary: Supprimez un système de stockage d’une flotte ou supprimez-le définitivement du déploiement local de NetApp Console. 
+---
+= Supprimer les systèmes de stockage du déploiement local de NetApp Console
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Retirez un système de stockage d'une flotte lorsqu'il n'est plus nécessaire de le gérer dans le cadre de cette flotte, ou supprimez définitivement un système de l'organisation lorsque vous ne souhaitez plus que le déploiement local de NetApp Console le gère.
+
+.Rôle d'accès requis
+Administrateur de l'organisation ou Super admin. link:reference-iam-platform-roles.html#organization-admin-roles["Découvrez les autorisations d'administrateur de l'organisation"]. link:reference-iam-platform-roles.html#super-admin-roles["Découvrez les autorisations de Super admin"].
+
+Un Organization admin ou un Super admin peut retirer un système d’un parc informatique ou le supprimer définitivement de l’organisation.
+
+
+
+[[remove-a-system-from-a-fleet]]
+== Retirer un système d'une flotte
+
+Réduisez le périmètre d'une flotte sans affecter le système de stockage lui-même ni son appartenance à d'autres flottes.
+
+.Étapes
+. Sélectionnez *Stockage > Flottes*.
+. Sélectionnez *Systèmes*.
+. Utilisez le filtre *Fleet* pour sélectionner la flotte contenant le système que vous souhaitez supprimer.
+. Sélectionnez le système, puis dans le menu Actions image:icon-action.png["Une icône composée de trois points côte à côte"], sélectionnez *Supprimer le système*.
+. Sélectionnez *Retirer de la flotte*.
++
+Le système est retiré de la flotte sélectionnée. S'il appartient à d'autres flottes, il reste visible dans celles-ci, et le système de stockage sous-jacent n'est pas affecté. Pour ajouter de nouveau le système à la flotte ultérieurement, sélectionnez *Associer le système* sur la page Systèmes.
+
+
+
+
+
+[[permanently-delete-a-system-from-the-organization]]
+== Supprimer définitivement un système de l'organisation
+
+Supprimez définitivement un système lorsque vous ne souhaitez plus qu’il soit géré où que ce soit dans l’organisation, sachant que vous devrez l’ajouter à nouveau pour le gérer.
+
+
+NOTE: Cette option est disponible uniquement lorsque le système appartient à une seule flotte et que vous disposez du rôle d'administrateur de l'organisation ou de Super admin.
+
+.Étapes
+. Sélectionnez *Stockage > Flottes*.
+. Sélectionnez *Systèmes*.
+. Utilisez le filtre *Fleet* pour sélectionner la flotte contenant le système que vous souhaitez supprimer.
+. Sélectionnez le système, puis dans le menu Actions image:icon-action.png["Une icône composée de trois points côte à côte"], sélectionnez *Supprimer le système*.
+. Cochez la case *Supprimer ce système du parc et de l'organisation. Les données seront supprimées à l'expiration de la période de conservation.*
+. Sélectionnez *Retirer de l'organisation*.
++
+Le système est retiré du parc et de l’organisation. Le déploiement local de NetApp Console supprime les données du système à l’expiration de la période de conservation. Si vous réintégrez le système avant cette échéance, ses données et son historique sont restaurés.
+
++
+** link:task-add-systems.html["Découvrez comment ajouter des systèmes de stockage"]
+** link:task-update-system-credentials.html["Découvrez comment mettre à jour les identifiants du système de stockage"]
+
+
+

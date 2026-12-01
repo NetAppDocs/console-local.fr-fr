@@ -52,19 +52,14 @@ Accès RBAC requis. Veuillez confirmer que vous avez accès aux flottes où vous
 * Utilisez des modèles cohérents pour garantir que les charges de travail sont provisionnées conformément à vos normes.
 
 
-.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-4.png["Quatre"]Associer les classes de stockage aux flottes
-[role="quick-margin-list"]
-* Associez les classes de stockage aux flottes où elles s'appliquent.
-* Attribuez les classes de portée aux flottes appropriées afin que les options correctes apparaissent lors du provisionnement.
-
-
-.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-5.png["Cinq"]Provisionnez des volumes ou des LUN
+.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-4.png["Quatre"]Provisionnez des volumes ou des LUN
 [role="quick-margin-list"]
 * Provisionnez des volumes ou des LUN à l'aide de la méthode qui correspond à votre modèle opérationnel.
 * Choisissez le flux de travail qui correspond à la manière dont vos équipes demandent, approuvent et fournissent le stockage.
+* Vous pouvez également associer une classe de stockage à un volume existant, et supprimer cette association ultérieurement.
 
 
-.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-6.png["Six"]Surveillez les charges de travail et corrigez les dérives
+.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-5.png["Cinq"]Surveillez les charges de travail et corrigez les dérives
 [role="quick-margin-list"]
 * Surveillez les charges de travail pour détecter tout écart par rapport aux politiques définies.
 * Corrigez les configurations non conformes afin de rétablir l'alignement avec les politiques.

@@ -14,7 +14,7 @@ summary: 'Découvrez comment le déploiement local de NetApp Console s"intègre 
 
 
 [role="lead"]
-NetApp Console local deployment se connecte à un large modèle de langage (LLM) pour une gestion du stockage assistée par l'IA. Après la configuration, les utilisateurs peuvent utiliser le langage naturel pour obtenir des conseils sur le stockage, des analyses, le provisionnement et les opérations prises en charge.
+Décidez s’il convient de connecter un modèle de langage étendu (LLM) au déploiement local de NetApp Console afin que les utilisateurs puissent demander, en langage clair, des conseils sur le stockage, des analyses, le provisionnement et les opérations prises en charge.
 
 
 NOTE: Cette documentation relative à la connexion d'un LLM à l'assistant Console pour activer les fonctionnalités d'IA est fournie à titre d'aperçu technologique. Dans le cadre de cette offre d'aperçu, NetApp se réserve le droit de modifier les détails, le contenu et le calendrier de cette offre avant sa disponibilité générale.
@@ -30,10 +30,9 @@ Le déploiement local sur console envoie les requêtes LLM uniquement au point d
 
 Lorsque vous activez l'intégration LLM, le déploiement local de la Console offre ces fonctionnalités via l'assistant de la Console :
 
-* *Provisionnement du stockage* Décrivez les exigences de la charge de travail en langage clair. Le déploiement local via NetApp Console recommande et exécute un plan de provisionnement basé sur vos classes de stockage.
+* *Provisionnement du stockage* Décrivez les exigences du workload en langage clair. Le déploiement local de Console recommande un plan à partir de vos classes de stockage. Vous choisissez de vérifier le volume avant sa création ou de laisser la modification s'exécuter.
 * *Métriques et analyses* Posez des questions sur la capacité de stockage, les performances et d'autres métriques prises en charge pour votre parc actuel. Cette fonctionnalité est en lecture seule.
-* *Réponse à l'alerte* Demandez au déploiement local de NetApp Console d'examiner une alerte active. Il analyse le problème et suggère ou exécute une action prise en charge en fonction des autorisations attribuées.
-* *Gestion ONTAP* Demandez à l’assistant de consulter ou d’effectuer les opérations de gestion prises en charge sur les systèmes ONTAP enregistrés. Les opérations d’écriture nécessitent une révision et une confirmation.
+* *Gestion ONTAP* Demandez à l’assistant de consulter ou d’effectuer les opérations de gestion prises en charge sur les systèmes ONTAP enregistrés.
 * *Recherche et assistance* Posez vos questions sur votre environnement de stockage ou l'administration ONTAP. Le déploiement local de la NetApp Console fournit des réponses contextuelles issues de la documentation et de l'état actuel de votre parc.
 
 
@@ -45,7 +44,7 @@ Lorsque vous activez l'intégration LLM, le déploiement local de la Console off
 Les utilisateurs choisissent un mode d'accès à l'assistant en fonction du résultat souhaité :
 
 * Mode *lecture seule* pour la consultation et l'analyse sans modification de l'infrastructure.
-* Mode lecture/écriture pour une exécution guidée. Le déploiement local sur NetApp Console affiche l'action proposée, demande une confirmation, puis exécute la modification.
+* Mode lecture-écriture lorsque l’assistant doit pouvoir modifier le stockage. L’approbation dépend du niveau d’autonomie de chaque fonctionnalité.
 
 
 
@@ -58,7 +57,7 @@ Le déploiement local de la NetApp Console contrôle les actions de l'assistant 
 * Les contrôles d'accès basés sur les rôles limitent ce que chaque utilisateur peut voir et faire.
 * Les politiques de stockage contraignent le provisionnement et les actions connexes.
 * L'assistant utilise les droits d'accès de l'utilisateur connecté lorsqu'il accède aux flottes, aux systèmes et aux ressources de stockage.
-* L'assistant de la Console requiert une confirmation avant d'exécuter des actions modifiant le stockage.
+* Le niveau d'autonomie de chaque fonctionnalité détermine si l'assistant demande une approbation avant une modification du stockage. Lorsque *Gérer le stockage* est défini sur *Autoriser*, une écriture est effectuée sans approbation. link:task-console-asst-use.html#console-assistant-capabilities["Découvrez comment choisir quand l’assistant Console vous demande avant d’agir"].
 
 
 

@@ -1,10 +1,10 @@
 ---
 sidebar: sidebar 
 permalink: reference-iam-analyst-roles.html 
-keywords: operations support analyst, analyst roles, read-only access, monitoring access, alert access, audit access, identity and access management, access roles, rbac, netapp console local 
-summary: 'Vous pouvez attribuer le rôle d"analyste de support opérationnel aux utilisateurs afin de leur donner accès aux alertes et à la surveillance. Les utilisateurs disposant de ce rôle peuvent également ouvrir des demandes d"assistance.' 
+keywords: operational awareness, incident investigation, alert response, audit readiness, support efficiency, risk monitoring, Operations support analyst, alert monitoring, notification monitoring, audit activity, storage system visibility, role permissions, application roles 
+summary: Le rôle d’analyste du support des opérations permet aux membres d’accéder à la surveillance des alertes, des notifications et de l’activité d’audit dans le déploiement local de NetApp Console. 
 ---
-= Rôle d'accès analyste de support opérationnel dans le déploiement local de NetApp Console
+= Rôle d’analyste du support des opérations pour le déploiement local de NetApp Console
 :hardbreaks:
 :allow-uri-read: 
 :nofooter: 
@@ -14,12 +14,17 @@ summary: 'Vous pouvez attribuer le rôle d"analyste de support opérationnel aux
 
 
 [role="lead"]
-Dans le déploiement local de la NetApp Console, vous pouvez attribuer le rôle d’analyste de support opérationnel aux utilisateurs afin de leur donner accès aux alertes et à la surveillance.
+Le rôle d’analyste du support des opérations dans le déploiement local de NetApp Console donne aux membres l’accès dont ils ont besoin pour surveiller les alertes, les notifications et l’activité d’audit.
+
+link:concept-iam-choose-roles.html#application-role-examples["Découvrez comment choisir les rôles pour la gestion et la surveillance du stockage"].
 
 
 
-[[operational-support-analyst]]
-== Analyste du support opérationnel
+[[operations-support-analyst-permissions]]
+[[operations-support-analyst]]
+== Autorisations de l’analyste du support des opérations
+
+Vérifiez les autorisations des analystes du support opérationnel pour confirmer ce que peuvent faire les membres qui surveillent les alertes, les notifications et l'activité d'audit.
 
 [cols="1,2"]
 |===
@@ -32,5 +37,5 @@ Dans le déploiement local de la NetApp Console, vous pouvez attribuer le rôle 
 | Consultez la page d'audit et les notifications | Oui 
 
 
-| Consultez, téléchargez et configurez les alertes | Oui 
+| Consultez et téléchargez les alertes, et configurez les règles de notification d'alerte | Oui 
 |===

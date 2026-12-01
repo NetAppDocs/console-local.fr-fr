@@ -1,0 +1,117 @@
+---
+sidebar: sidebar 
+permalink: task-adding-azure-accounts.html 
+keywords: azure, azure blob storage, credentials, add credentials, update credentials, edit credentials, delete credentials, rotate credentials, cloud credentials, service principal, client secret, application id, tenant id, permissions, backup target, backup and recovery 
+summary: Créez et gérez les identifiants Azure dans le déploiement local de NetApp Console afin que NetApp Backup and Recovery puisse utiliser les cibles de sauvegarde du stockage Blob Azure. 
+---
+= Créer et gérer les identifiants Azure pour Backup and Recovery dans le déploiement local de NetApp Console
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Ajoutez et gérez les identifiants Azure dans le déploiement local de NetApp Console afin que NetApp Backup and Recovery puisse accéder à vos comptes Azure Blob Storage autorisés.
+
+.Rôles d'accès requis
+Super administrateur, administrateur d'organisation, ou administrateur de dossier ou de flotte. link:reference-iam-predefined-roles.html["Découvrez les rôles d'accès"].
+
+
+
+[[create-a-microsoft-entra-service-principal-and-client-secret]]
+== Créez un principal de service et un secret client Microsoft Entra
+
+Créez et autorisez un principal de service Microsoft Entra afin que le déploiement local de Console puisse gérer les ressources Backup and Recovery approuvées dans Azure.
+
+.Étapes
+. Enregistrez une application et un principal de service Microsoft Entra. Consultez https://learn.microsoft.com/en-us/entra/identity-platform/howto-create-service-principal-portal["Enregistrez une application Microsoft Entra et créez un principal de service"^].
+. Enregistrez l'ID de l'application (client) et l'ID du répertoire (tenant).
+. Créez un rôle personnalisé Azure qui accorde les link:reference-permissions-azure.html["Autorisations Azure pour NetApp Backup and Recovery"].
++
+Reportez-vous à https://learn.microsoft.com/en-us/azure/role-based-access-control/custom-roles-portal["Créer ou mettre à jour des rôles personnalisés Azure"^].
+
+. Attribuez le rôle personnalisé au principal de service dans la portée la plus restreinte qui inclut les ressources de stockage de sauvegarde. Reportez-vous à https://learn.microsoft.com/en-us/azure/role-based-access-control/role-assignments-portal["Attribuer des rôles Azure"^].
+. Créez un secret client pour l'application et stockez sa valeur dans un emplacement sécurisé. Microsoft affiche la valeur du secret client uniquement lorsque vous le créez.
++
+Reportez-vous à https://learn.microsoft.com/en-us/entra/identity-platform/how-to-add-credentials?tabs=client-secret["Ajouter des identifiants à une application Microsoft Entra"^].
+
+
+
+Les nouveaux identifiants Azure peuvent prendre quelques minutes avant d’être disponibles.
+
+
+
+[[add-azure-credentials-to-netapp-console-local-deployment]]
+== Ajouter des identifiants Azure au déploiement local de NetApp Console
+
+Stockez les identifiants Azure dans le déploiement local de Console afin que Backup and Recovery puisse découvrir et gérer les cibles de sauvegarde Azure Blob Storage autorisées.
+
+.Avant de commencer
+* Autorisez la VM de déploiement local de Console à accéder à `login.microsoftonline.com` et à `management.azure.com` via HTTPS (TCP 443). Le déploiement local de Console les utilise pour se connecter au principal de service et pour répertorier les abonnements auxquels il peut accéder. link:reference-ports-on-prem.html#required-outbound-domains-for-cloud-credentials["Découvrez les domaines sortants requis pour les identifiants AWS et Azure"].
+* Utilisez les informations d'identification du cloud public Azure. Le déploiement local de Console ne prend pas en charge les clouds gouvernementaux, tels qu'Azure Government.
+
+
+.Étapes
+. Sélectionnez *Administration > Identifiants*.
+. Sélectionnez *Identifiants Cloud*.
+. Sélectionnez *Ajouter des identifiants*.
+. Sélectionnez *Microsoft Azure* et le déploiement local de Console comme emplacement de l’identifiant.
+. Saisissez un nom d’identifiant et les informations suivantes relatives au principal de service :
++
+** ID de l'application (client)
+** ID de répertoire (tenant)
+** Secret client
+
+
+. Vérifiez les informations et sélectionnez *Ajouter*.
+
+
+.Résultat
+Le déploiement local de Console stocke les identifiants. Il n’affiche pas le secret client après l’ajout des identifiants.
+
+
+
+[[use-azure-credentials-with-an-azure-blob-storage-backup-target]]
+== Utiliser des identifiants Azure avec une cible de sauvegarde Azure Blob Storage
+
+Connectez Backup and Recovery aux comptes de stockage Blob Azure autorisés afin de pouvoir les utiliser comme cibles de sauvegarde hors site.
+
+.Avant de commencer
+* Découvrez au moins un workload dans NetApp Backup and Recovery.
+
+
+Découvrez la cible de sauvegarde dans NetApp Backup and Recovery, et choisissez les identifiants Azure que vous avez enregistrés dans le déploiement local de Console. Backup and Recovery détecte les comptes Azure Blob Storage auxquels les identifiants sont autorisés à accéder et les rend disponibles comme cibles de sauvegarde. Pour connaître la procédure, reportez-vous à https://docs.netapp.com/us-en/data-services-backup-recovery/br-start-discover-backup-targets.html#discover-a-backup-target["Découvrez une cible de sauvegarde dans NetApp Backup and Recovery"^].
+
+
+
+[[update-stored-azure-credentials]]
+== Mettre à jour les identifiants Azure enregistrés
+
+Remplacez le secret client enregistré après l’avoir fait pivoter dans Azure afin que Backup and Recovery continue d’accéder à vos cibles de sauvegarde Azure Blob Storage.
+
+Le déploiement local de Console vous oblige à remplacer l’ensemble complet des identifiants.
+
+.Étapes
+. Sélectionnez *Administration > Identifiants > Identifiants Cloud*.
+. Pour les identifiants Azure, sélectionnez le menu d’actions, puis sélectionnez *Edit Credentials*.
+. Saisissez le nom de l’identifiant, l’ID de l’application (client), l’ID du répertoire (locataire) et le secret client.
+. Sélectionnez *Appliquer*.
+
+
+
+
+[[delete-stored-azure-credentials]]
+== Supprimer les identifiants Azure enregistrés
+
+Supprimez un ensemble d’identifiants que vous n’utilisez plus afin que Backup and Recovery cesse de le proposer pour l’accès à la cible de sauvegarde.
+
+Avant de supprimer les informations d'identification, modifiez toute cible de sauvegarde qui les utilise afin d'employer un autre jeu d'identifiants. Consultez https://docs.netapp.com/us-en/data-services-backup-recovery/br-start-discover-backup-targets.html#change-credentials-for-a-backup-target["Modifier les identifiants d'une cible de sauvegarde dans NetApp Backup and Recovery"^].
+
+.Étapes
+. Sélectionnez *Administration > Identifiants > Identifiants Cloud*.
+. Pour les identifiants Azure, sélectionnez le menu d’actions, puis sélectionnez *Delete Credentials*.
+. Confirmez la suppression.
+

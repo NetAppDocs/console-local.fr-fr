@@ -14,7 +14,7 @@ summary: Consultez les stratégies de classe de stockage définies par le systè
 
 
 [role="lead"]
-NetApp Console local deployment inclut des stratégies système définies pour les quatre types de stratégies. Utilisez cette référence pour identifier la stratégie la mieux adaptée à vos besoins de charge de travail lors de la création ou de la personnalisation d'une classe de stockage.
+Le déploiement local de NetApp Console inclut des stratégies définies par le système pour les quatre types de stratégies. Lors de la création ou de la personnalisation d'une classe de stockage, identifiez la stratégie la mieux adaptée aux exigences de votre workload.
 
 
 
@@ -34,7 +34,8 @@ Valeur:: À utiliser pour les charges de travail sensibles aux coûts, telles qu
 [[capacity-policies]]
 == Politiques de capacité
 
-capacité d'autogrow:: À utiliser pour les charges de travail de production qui doivent s'étendre automatiquement afin d'éviter les pannes dues à un manque d'espace.
+Défaut:: À utiliser pour les workloads généraux lorsque le comportement de capacité par défaut de la plateforme est acceptable.
+Production:: À utiliser pour les workloads de production.
 
 
 
@@ -42,9 +43,9 @@ capacité d'autogrow:: À utiliser pour les charges de travail de production qui
 [[security-policies]]
 == Politiques de sécurité
 
-Chiffrement au repos:: À utiliser pour les charges de travail de production où le chiffrement est requis pour la conformité.
-Protection contre les ransomwares:: À utiliser pour les charges de travail contenant des données stratégiques qui nécessitent une protection active contre les ransomwares.
-Sécurité standard:: À utiliser pour les charges de travail où le comportement de sécurité par défaut de la plateforme est acceptable.
+Anti-ransomware:: À utiliser pour les workloads contenant des données sensibles ou des données stratégiques qui nécessitent une protection contre les ransomwares.
+Défaut:: À utiliser pour les workloads où le comportement de sécurité par défaut de la plateforme est acceptable.
+Production:: À utiliser pour les workloads de production.
 
 
 
@@ -52,8 +53,6 @@ Sécurité standard:: À utiliser pour les charges de travail où le comportemen
 [[data-protection-policies]]
 == Politiques de protection des données
 
-défaut:: À utiliser pour les charges de travail standard nécessitant des points de récupération à court terme sans surcharge de conservation à long terme.
-horaire sur 3 mois:: À utiliser pour les charges de travail réglementées ou critiques pour l'entreprise nécessitant des points de récupération intra-journaliers précis et une conservation de l'historique sur trois mois.
-récupération sur 30 jours:: À utiliser pour les charges de travail standard nécessitant des points de récupération à court terme sans surcharge de conservation à long terme.
-récupération sur 90 jours:: À utiliser pour les charges de travail réglementées ou critiques pour l'entreprise nécessitant des points de récupération intra-journaliers précis et une conservation de l'historique sur trois mois.
+Défaut:: À utiliser pour les charges de travail standard nécessitant des points de récupération à court terme sans surcharge de conservation à long terme.
+3 mois toutes les heures:: À utiliser pour les charges de travail réglementées ou critiques pour l'entreprise nécessitant des points de récupération intrajournaliers précis et une conservation de l'historique sur trois mois.
 

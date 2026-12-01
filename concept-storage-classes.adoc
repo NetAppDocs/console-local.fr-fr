@@ -68,7 +68,7 @@ Les problèmes se répartissent en deux catégories :
 * *Non-conformité des performances* : Le comportement d’exécution de la charge de travail ne répond plus à l’intention de performance de la classe de stockage (par exemple, une pression soutenue près d’une limite QoS ou une latence de queue élevée).
 
 
-Une vue d'analyse explique les modifications apportées et leurs causes. Des actions correctives guidées (par exemple, *Corriger le problème*) peuvent être proposées pour rétablir la conformité. Certaines corrections peuvent être appliquées directement, tandis que d'autres peuvent nécessiter l'affectation de la charge de travail à une classe de stockage différente afin de rétablir le comportement attendu.
+Une vue d'analyse explique ce qui a changé et pourquoi. Des actions correctives guidées (par exemple, *Vérifier et corriger*) peuvent être proposées pour aider à rétablir la conformité. Certaines corrections peuvent être appliquées sur place, tandis que d'autres peuvent nécessiter d'aligner la workload sur une classe de stockage différente afin de rétablir le comportement prévu.
 
 .Où enquêter
 Vous pouvez généralement examiner les dérives et les cas de non-conformité à partir de l'un de ces emplacements (la disponibilité dépend de votre déploiement et de vos autorisations) :
@@ -88,10 +88,10 @@ Les étapes suivantes décrivent le processus d'utilisation des classes de stock
 
 . *Créer des stratégies de classe de stockage* - Les stratégies définissent les différentes dimensions du comportement du stockage (objectifs de performance, paramètres de capacité, exigences de sécurité, calendriers de protection des données). Créez les stratégies avant de créer une classe de stockage.
 . *Créer une classe de stockage* : Assemblez une classe de stockage en combinant une stratégie de chaque catégorie applicable. Vous pouvez utiliser une classe de stockage prédéfinie ou en créer une personnalisée conforme aux normes de votre organisation.
-. *Associer la classe de stockage à une flotte* - Après avoir créé une classe de stockage, associez-la à la flotte où elle sera utilisée pour le provisionnement et le contrôle de la conformité.
 . *Provisionnez le stockage à l'aide de la classe de stockage* - Lors du provisionnement d'un volume ou d'un LUN, sélectionnez une classe de stockage plutôt que de configurer des paramètres individuels. Le déploiement local via NetApp Console utilise la classe pour recommander l'emplacement optimal du cluster, puis provisionne avec les paramètres définis dans la classe.
+. *Associer une classe de stockage à un volume existant* - Vous pouvez associer une classe de stockage à un volume qui n'en a aucune, déplacer le volume vers une autre classe ou supprimer l'association. link:task-storage-class-volume-associate.html["Découvrez comment associer une classe de stockage à un volume"].
 . *Surveillez les charges de travail pour détecter les écarts* - Le déploiement local de la NetApp Console évalue en continu chaque charge de travail par rapport aux normes définies dans sa classe de stockage. En cas d'écart de configuration ou de non-conformité des performances, le problème est signalé et une alerte peut être générée.
-. *Corriger la dérive pour rétablir la conformité* - Lorsqu'une dérive ou une non-conformité des performances est détectée, vous pouvez suivre les étapes guidées pour corriger le problème manuellement, laisser le déploiement local de NetApp Console résoudre automatiquement les conditions de dérive courantes ou dissocier une charge de travail de sa classe de stockage si vous devez modifier ses paramètres.
+. *Corriger la dérive pour rétablir la conformité* - Lorsqu'une dérive est détectée, vous pouvez suivre les étapes guidées pour corriger manuellement le problème, ou activer la correction de la stratégie autogrow ou Snapshot afin que Console local deployment corrige cette dérive. link:task-storage-class-drift-remediate.html["Découvrez comment corriger la dérive de la classe de stockage"].
 
 
 
@@ -99,7 +99,7 @@ Les étapes suivantes décrivent le processus d'utilisation des classes de stock
 [[how-storage-classes-work-with-fleets]]
 == Comment les classes de stockage fonctionnent avec les flottes
 
-Les classes de stockage sont associées à des flottes. Lorsque vous associez une classe de stockage à une flotte, cette classe devient disponible pour tous les provisionnements au sein de la flotte. Cela garantit que chaque charge de travail provisionnée dans la flotte respecte les mêmes normes, faisant des flottes le principal moyen d'assurer un comportement de stockage cohérent entre les clusters associés.
+Vous provisionnez un volume ou un LUN dans un parc, et vous pouvez sélectionner une classe de stockage pour ce workload. Le déploiement local de Console utilise cette classe pour classer les systèmes du parc et applique les stratégies de classe au volume ou au LUN. Vous pouvez également associer une classe de stockage à un volume existant, et vous pouvez supprimer cette association ultérieurement. La classe de stockage reste associée à ce workload.
 
 link:concept-manage-storage.html["Découvrez la gestion de flotte dans le déploiement local de NetApp Console"].
 
@@ -110,6 +110,7 @@ link:concept-manage-storage.html["Découvrez la gestion de flotte dans le déplo
 
 * link:concept-manage-storage.html["Découvrez la gestion de flotte dans le déploiement local de NetApp Console"].
 * link:task-storage-class-manage.html["Gérer les classes de stockage et les politiques"].
+* link:task-storage-class-volume-associate.html["Découvrez comment associer une classe de stockage à un volume"].
 * link:task-provisioning-manual.html["Provisionner manuellement le stockage"]
 * link:task-provisioning-automated.html["Provisionner automatiquement le stockage"]
 * link:task-provisioning-agentic.html["Provisionnez le stockage avec l'aide de l'IA"]

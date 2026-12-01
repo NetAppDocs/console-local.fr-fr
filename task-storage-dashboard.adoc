@@ -18,7 +18,7 @@ Utilisez le tableau de bord de la page d'accueil dans le déploiement local de N
 
 Le tableau de bord de la page d'accueil est automatiquement limité aux flottes et systèmes que vous êtes autorisé à consulter. Vous pouvez également ajouter un tableau de bord personnalisé à la page d'accueil pour une surveillance adaptée à un rôle spécifique.
 
-Utilisez les fiches comme un processus de triage par étapes. Commencez par *Fleet health* et *Alerts* pour identifier les zones à risque. Utilisez *System health status* et *Recommended remediations* pour identifier les ressources impactées. Utilisez *Capacity usage*, *Latency*, *Throughput* et *IOPS* pour analyser les causes profondes.
+Utilisez les cartes comme un processus de triage par étapes. Commencez par *État du parc* et *Alertes* pour identifier les zones à risque. Utilisez *Groupes d'alertes corrigibles* pour repérer les ressources impactées. Utilisez *Utilisation de la capacité*, *Latence*, *Débit* et *IOPS* pour analyser les causes profondes.
 
 
 
@@ -29,10 +29,10 @@ La fiche « Fleet health » présente un résumé de l'état des cinq principale
 
 
 
-[[recommended-remediations]]
-== Mesures correctives recommandées
+[[remediable-alert-groups]]
+== Groupes d'alerte remédiables
 
-La fiche *Mesures correctives recommandées* répertorie les problèmes actifs et les actions suggérées. La fiche hiérarchise les mesures correctives en fonction de la pression sur les capacités, des ressources hors ligne et des risques liés à la protection.
+La liste *Groupes d'alertes corrigibles* affiche les groupes d'alertes que vous pouvez corriger. Développez un groupe pour lire sa description et sélectionnez *Examiner et corriger*. Sélectionnez *Afficher* pour ouvrir la liste complète dans *Alertes corrigibles*.
 
 
 
@@ -82,13 +82,6 @@ La carte *IOPS* affiche les débits d'entrée/sortie au fil du temps. Utilisez c
 == Carte du tableau de bord (exemple de carte de métrique)
 
 La zone inférieure du *Tableau de bord* peut contenir un tableau de bord personnalisé sélectionné par l'utilisateur, tel que la latence moyenne pour un périmètre de production sélectionné. Utilisez ces cartes pour une surveillance ciblée par équipe, charge de travail ou objectif.
-
-
-
-[[system-health-status]]
-== État de santé du système
-
-La fiche *État de santé du système* répertorie chaque système et son état de santé actuel. Utilisez cette fiche pour identifier rapidement les systèmes défaillants et corréler les changements d'état avec les alertes et les indicateurs de performance.
 
 
 

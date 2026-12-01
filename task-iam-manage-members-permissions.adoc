@@ -1,10 +1,10 @@
 ---
 sidebar: sidebar 
 permalink: task-iam-manage-members-permissions.html 
-keywords: user, directory user, directory users, service account, member, role, permissions, organization, fleet, folder, iam, identity and access management, access roles, add members, grant permissions, AD, Active Directory, directory services 
-summary: Ajoutez des membres et attribuez des rôles pour fournir des autorisations à différents niveaux de la hiérarchie des ressources de votre organisation. 
+keywords: user, local user, directory user, directory users, federated group, federated groups, service account, member, role, permissions, organization, fleet, folder, iam, identity and access management, access roles, add members, grant permissions, AD, Active Directory, directory services, onboard user, onboard users, assign role to Active Directory group, service account client secret 
+summary: 'Accordez l"accès aux utilisateurs, aux comptes de service et aux groupes fédérés en une seule étape en les ajoutant et en leur attribuant des rôles au niveau de l"organisation, du dossier ou du parc informatique.' 
 ---
-= Ajoutez des membres à votre organisation de déploiement local NetApp Console
+= Ajouter des membres et attribuer des rôles dans le déploiement local de la NetApp Console
 :hardbreaks:
 :allow-uri-read: 
 :nofooter: 
@@ -14,7 +14,7 @@ summary: Ajoutez des membres et attribuez des rôles pour fournir des autorisati
 
 
 [role="lead"]
-Ajoutez des membres à votre organisation de déploiement local NetApp Console et attribuez des rôles pour accorder l'accès au niveau de l'organisation, du dossier ou de la flotte pour les utilisateurs, les comptes de service et les utilisateurs d'annuaire.
+Donnez aux membres l'accès dont ils ont besoin au sein de votre organisation, de vos dossiers ou de vos flottes en leur attribuant des rôles lors de leur ajout.
 
 .Rôles d'accès requis
 Super administrateur, administrateur d'organisation ou administrateur de dossier ou de flotte (pour les dossiers et les flottes qu'ils administrent). link:reference-iam-predefined-roles.html["Découvrez les rôles d'accès"].
@@ -24,22 +24,21 @@ Super administrateur, administrateur d'organisation ou administrateur de dossier
 [[before-you-begin]]
 == Avant de commencer
 
+Préparez vos dossiers, vos flottes et vos ressources afin que chaque membre ait accès au périmètre approprié.
+
 * Créez la hiérarchie de dossiers et de flottes qui correspond à votre organisation. link:task-iam-manage-folders-fleets.html["Apprenez à organiser vos ressources avec des dossiers et des flottes"].
 * Associez les ressources aux flottes appropriées avant d'attribuer l'accès aux membres. link:task-iam-manage-resources.html["Apprenez à gérer les ressources dans les dossiers et les flottes"].
-* Si vous ajoutez un utilisateur d'annuaire, intégrez d'abord votre service d'annuaire. link:task-iam-active-directory-integrate.html["Découvrez comment intégrer votre service d'annuaire"].
 
 
 
 
-[[understand-how-access-is-granted-in-netapp-console-local-deployment]]
-== Comprendre comment l'accès est accordé dans le déploiement local de la NetApp Console
+[[choose-the-scope-for-each-role]]
+== Choisissez le périmètre de chaque rôle
 
-NetApp Console utilise le contrôle d'accès basé sur les rôles (RBAC) pour gérer les autorisations. Attribuez des rôles aux membres afin de fournir l'accès requis. Chaque rôle définit les actions autorisées pour des ressources spécifiques.
+Choisissez soigneusement le périmètre d’attribution afin que chaque membre ait accès uniquement là où il en a besoin.
 
-Veuillez noter les points suivants concernant l'octroi d'accès dans le déploiement local de NetApp Console :
-
-* Vous devez ajouter explicitement chaque utilisateur à votre organisation et lui attribuer au moins un rôle avant que cet utilisateur puisse accéder aux ressources.
-* Un rôle que vous attribuez au niveau de l'organisation ou du dossier est hérité par les étendues enfants, alors choisissez soigneusement l'étendue d'attribution afin de donner au membre l'accès uniquement là où cela est nécessaire. link:concept-iam-rbac.html#role-inheritance["Découvrez l'héritage des rôles dans le déploiement local de NetApp Console"].
+* Vous devez ajouter explicitement chaque membre à votre organisation et lui attribuer au moins un rôle avant que ce membre puisse accéder aux ressources.
+* Un rôle que vous attribuez au niveau de l’organisation ou du dossier est hérité par les portées enfants. link:concept-iam-rbac.html#role-inheritance["Découvrez l'héritage des rôles dans le déploiement local de NetApp Console"].
 
 
 
@@ -48,48 +47,41 @@ Veuillez noter les points suivants concernant l'octroi d'accès dans le déploie
 [[add-members]]
 == Ajoutez des membres à votre organisation
 
-NetApp Console prend en charge trois types de membres : les comptes d’utilisateurs, les utilisateurs d’annuaire et les comptes de service.
+Ajoutez chaque membre et attribuez-lui ses premiers rôles sur une seule page.
 
 
-NOTE: Vous devez d'abord configurer un serveur de messagerie à utiliser avec le déploiement local de la Console avant de pouvoir ajouter des utilisateurs. link:task-console-configure-notifications-delivery.html["Apprenez à configurer un serveur de messagerie."]
+NOTE: Avant d'ajouter des membres, configurez un serveur de messagerie, car le déploiement local de Console envoie les invitations par son intermédiaire. Pour ajouter des utilisateurs ou des groupes d'annuaire, intégrez également votre service d'annuaire. link:task-console-configure-notifications-delivery.html#configure-an-email-server["Apprenez à configurer un serveur de messagerie"]. link:task-iam-active-directory-integrate.html["Découvrez comment intégrer votre service d'annuaire"].
 
-Les utilisateurs de l'annuaire s'authentifient via votre service d'annuaire intégré, mais vous devez tout de même ajouter chaque utilisateur d'annuaire individuellement et lui attribuer des rôles dans le déploiement local de la NetApp Console. Créez les comptes de service directement dans la NetApp Console.
-
-Tous les membres doivent avoir au moins un rôle explicitement attribué afin d'accéder au déploiement local de la Console.
-
-Lors de l'ajout d'un membre, choisissez l'organisation, le dossier ou la flotte où le membre a besoin d'accès et attribuez le ou les rôles de départ dont il a besoin.
+Les utilisateurs de l'annuaire et les groupes fédérés s'authentifient via votre service d'annuaire intégré, mais vous devez tout de même les ajouter individuellement et leur attribuer des rôles dans le déploiement local de Console.
 
 
 
-[[add-a-user-account]]
-=== Ajouter un compte utilisateur
+[[add-a-local-user]]
+=== Ajouter un utilisateur local
 
-Vous devez disposer du rôle d'administrateur d'organisation, de dossier ou de flotte pour ajouter un utilisateur à une organisation, un dossier ou une flotte afin qu'il puisse accéder aux ressources.
+Ajoutez un utilisateur local afin qu'un membre de l'équipe puisse se connecter au déploiement local de Console et utiliser les ressources auxquelles ses rôles lui donnent accès.
 
 .Étapes
 . Sélectionnez *Administration > Identité et accès*.
 . Sélectionnez *Members*.
-. Sélectionnez *Ajouter un membre*.
-. Pour *Type de membre*, laissez *Utilisateur* sélectionné.
-. Pour *Adresse e-mail de l'utilisateur*, saisissez l'adresse e-mail de l'utilisateur associée à la connexion qu'il a créée.
-. Utilisez la section *Sélectionnez une organisation, un dossier ou une flotte* pour choisir où le membre a besoin d'accéder.
-+
-Remarque :
-
+. Sélectionnez *Ajouter un utilisateur*.
+. Pour *Type de membre*, sélectionnez *Utilisateur local*.
+. Veuillez saisir le nom et l'adresse électronique de l'utilisateur.
+. Dans le panneau *Sélectionner les ressources*, sélectionnez l'organisation, le dossier ou le parc auquel le membre doit avoir accès.
 +
 ** Vous pouvez sélectionner uniquement les dossiers et les flottes pour lesquels vous disposez des autorisations.
-** Lorsque vous sélectionnez une organisation ou un dossier, vous accordez au membre des autorisations sur tout son contenu.
-** Vous ne pouvez attribuer le rôle *Organization admin* qu'au niveau de l'organisation.
+** Lorsque vous sélectionnez l’organisation ou un dossier, le membre obtient les rôles pour tout ce qu’il contient.
 
 
-. *Sélectionnez une catégorie*, puis sélectionnez un *rôle* qui confère au membre les autorisations initiales dont il a besoin pour l’organisation, le dossier ou la flotte que vous avez sélectionnés.
+. Dans le panneau *Sélectionner les rôles*, choisissez un ou plusieurs rôles qui confèrent au membre les autorisations nécessaires sur les ressources sélectionnées. Utilisez *Rechercher par nom de rôle* pour trouver un rôle. link:reference-iam-predefined-roles.html["Découvrez les rôles d'accès"].
+. Sélectionnez *Ajouter un rôle*.
 +
-link:reference-iam-predefined-roles.html["Découvrez les rôles d'accès"].
+Les ressources et les rôles apparaissent dans le tableau *Rôles sélectionnés*.
 
-. Pour donner accès à davantage de dossiers, de flottes ou de rôles, sélectionnez *Ajouter un rôle*, choisissez le dossier, la flotte ou la catégorie de rôle, puis sélectionnez un rôle.
+. Facultatif : Pour donner au membre l’accès à davantage de ressources ou à d’autres rôles sur une autre ressource, sélectionnez à nouveau les ressources et les rôles, puis sélectionnez *Ajouter un rôle*.
 . Sélectionnez *Add*.
 +
-La console envoie des instructions par courriel à l'utilisateur.
+Le déploiement local de Console envoie à l'utilisateur des instructions par e-mail pour définir un mot de passe.
 
 
 
@@ -98,68 +90,94 @@ NOTE: Les liens d'invitation pour les utilisateurs locaux sont à usage unique e
 
 
 
-[[add-a-service-account]]
-[[service-account]]
-=== Ajouter un compte de service
+[[add-a-directory-user-from-active-directory]]
+[[add-a-directory-user]]
+=== Ajouter un utilisateur d'annuaire à partir d'Active Directory
 
-Ajoutez un compte de service lorsque vous devez automatiser des tâches ou vous connecter de manière sécurisée aux API de la Console. Après avoir créé le compte, copiez son client ID et son client secret pour l’intégration qui l’utilisera.
+Attribuez à un utilisateur Active Directory ses premiers rôles afin qu'il puisse travailler sur les ressources que vous lui assignez.
 
 .Étapes
 . Sélectionnez *Administration > Identité et accès*.
 . Sélectionnez *Members*.
-. Sélectionnez *Ajouter un membre*.
-. Pour *Type de membre*, sélectionnez *Compte de service*.
-. Saisissez un nom pour le compte de service.
-. Utilisez la section *Sélectionnez une organisation, un dossier ou une flotte* pour choisir où le compte de service doit avoir accès.
+. Sélectionnez *Ajouter un utilisateur*.
+. Pour le *Type de membre*, sélectionnez *Utilisateur d'annuaire*.
+. Saisissez l'adresse e-mail de l'utilisateur de l'annuaire. Elle doit correspondre à l'adresse e-mail figurant dans votre annuaire.
+. Dans le panneau *Sélectionner les ressources*, sélectionnez l'organisation, le dossier ou le parc auquel le membre doit avoir accès.
 +
-Remarque :
-
-+
-** Vous ne pouvez sélectionner que les dossiers et les flottes pour lesquels vous disposez des autorisations.
-** La sélection d'une organisation ou d'un dossier accorde au membre des autorisations sur tout son contenu.
-** Vous ne pouvez attribuer le rôle *Organization admin* qu'au niveau de l'organisation.
+** Vous pouvez sélectionner uniquement les dossiers et les flottes pour lesquels vous disposez des autorisations.
+** Lorsque vous sélectionnez l’organisation ou un dossier, le membre obtient les rôles pour tout ce qu’il contient.
 
 
-. Sélectionnez une *Catégorie*, puis un *Rôle* qui confère au compte de service les autorisations initiales nécessaires pour l'organisation, le dossier ou le parc que vous avez sélectionné.
+. Dans le panneau *Sélectionner les rôles*, choisissez un ou plusieurs rôles qui confèrent au membre les autorisations nécessaires sur les ressources sélectionnées. Utilisez *Rechercher par nom de rôle* pour trouver un rôle. link:reference-iam-predefined-roles.html["Découvrez les rôles d'accès"].
+. Sélectionnez *Ajouter un rôle*.
 +
-link:reference-iam-predefined-roles.html["Découvrez les rôles d'accès"].
+Les ressources et les rôles apparaissent dans le tableau *Rôles sélectionnés*.
 
-. Pour donner accès à davantage de dossiers, de flottes ou de rôles, sélectionnez *Ajouter un rôle*, choisissez le dossier, la flotte ou la catégorie de rôle, puis sélectionnez un rôle.
-. Téléchargez ou copiez l'identifiant client et le secret client.
+. Facultatif : Pour donner au membre l’accès à davantage de ressources ou à d’autres rôles sur une autre ressource, sélectionnez à nouveau les ressources et les rôles, puis sélectionnez *Ajouter un rôle*.
+. Sélectionnez *Add*.
+
+
+
+
+[[add-a-service-account]]
+[[service-account]]
+=== Ajouter un compte de service
+
+Ajoutez un compte de service afin que l’automatisation et les intégrations puissent appeler les API de déploiement local de Console avec uniquement les rôles que vous accordez.
+
+.Étapes
+. Sélectionnez *Administration > Identité et accès*.
+. Sélectionnez *Members*.
+. Sélectionnez *Ajouter un utilisateur*.
+. Pour le *Type de membre*, sélectionnez *Compte de service*.
+. Saisissez un nom pour le compte de service. Ce nom peut comporter jusqu'à 40 caractères : lettres, chiffres, traits de soulignement (_), points (.) et tirets (-).
+. Dans le panneau *Sélectionner les ressources*, sélectionnez l'organisation, le dossier ou le parc auquel le membre doit avoir accès.
 +
-La console n'affiche le secret client qu'une seule fois. Copiez-le en lieu sûr ; vous pourrez le recréer ultérieurement en cas de perte.
+** Vous pouvez sélectionner uniquement les dossiers et les flottes pour lesquels vous disposez des autorisations.
+** Lorsque vous sélectionnez l’organisation ou un dossier, le membre obtient les rôles pour tout ce qu’il contient.
+
+
+. Dans le panneau *Sélectionner les rôles*, choisissez un ou plusieurs rôles qui confèrent au membre les autorisations nécessaires sur les ressources sélectionnées. Utilisez *Rechercher par nom de rôle* pour trouver un rôle. link:reference-iam-predefined-roles.html["Découvrez les rôles d'accès"].
+. Sélectionnez *Ajouter un rôle*.
++
+Les ressources et les rôles apparaissent dans le tableau *Rôles sélectionnés*.
+
+. Facultatif : Pour donner au membre l’accès à davantage de ressources ou à d’autres rôles sur une autre ressource, sélectionnez à nouveau les ressources et les rôles, puis sélectionnez *Ajouter un rôle*.
+. Sélectionnez *Add*.
+. Copiez ou téléchargez l'identifiant client et le secret client.
++
+Le déploiement local de Console n'affiche le secret client qu'une seule fois. Copiez-le en lieu sûr ; vous pourrez le recréer ultérieurement en cas de perte.
 
 . Sélectionnez *Fermer*.
 
 
 
 
-[[add-a-directory-user-to-your-organization]]
-== Ajoutez un utilisateur d'annuaire à votre organisation
+[[add-a-federated-group-from-active-directory]]
+[[add-a-federated-group]]
+=== Ajouter un groupe fédéré à partir d'Active Directory
 
-Ajoutez un utilisateur depuis votre service d'annuaire intégré et attribuez-lui ses premiers rôles. Par exemple, ajoutez un nouvel ingénieur stockage depuis Active Directory et attribuez-lui le rôle Storage admin sur la flotte  `Production-US-East` afin qu'il puisse y travailler.
+Attribuez aux membres d'un groupe Active Directory leurs premiers rôles afin qu'ils puissent travailler dans les ressources que vous leur attribuez.
 
-Vous devez d'abord configurer votre service d'annuaire avant de pouvoir ajouter des utilisateurs d'annuaire. link:task-iam-active-directory-integrate.html["Découvrez comment intégrer votre service d'annuaire"].
+Les rôles sont cumulatifs. Un utilisateur d'annuaire possédant un rôle et appartenant à un groupe fédéré qui possède également un rôle se voit attribuer les deux rôles lors de sa connexion.
 
 .Étapes
 . Sélectionnez *Administration > Identité et accès*.
 . Sélectionnez *Members*.
-. Sélectionnez *Ajouter un membre*.
-. Pour *Type de membre*, sélectionnez *Utilisateur d'annuaire*.
-. Pour *Adresse e-mail de l'utilisateur*, saisissez l'adresse e-mail de l'utilisateur du répertoire que vous souhaitez ajouter. Cette adresse e-mail doit correspondre à l'adresse e-mail associée à la connexion de l'utilisateur dans votre répertoire.
-. Utilisez la section *Sélectionnez une organisation, un dossier ou une flotte* pour choisir où l'utilisateur du répertoire doit avoir accès.
+. Sélectionnez *Ajouter un utilisateur*.
+. Pour le *Type de membre*, sélectionnez *Groupe fédéré*.
+. Saisissez le nom du groupe Active Directory que vous souhaitez ajouter. Ce nom doit correspondre à celui associé à l'identifiant de connexion du groupe dans votre annuaire.
+. Dans le panneau *Sélectionner les ressources*, sélectionnez l'organisation, le dossier ou le parc auquel le membre doit avoir accès.
 +
-Remarque :
+** Vous pouvez sélectionner uniquement les dossiers et les flottes pour lesquels vous disposez des autorisations.
+** Lorsque vous sélectionnez l’organisation ou un dossier, le membre obtient les rôles pour tout ce qu’il contient.
 
+
+. Dans le panneau *Sélectionner les rôles*, choisissez un ou plusieurs rôles qui confèrent au membre les autorisations nécessaires sur les ressources sélectionnées. Utilisez *Rechercher par nom de rôle* pour trouver un rôle. link:reference-iam-predefined-roles.html["Découvrez les rôles d'accès"].
+. Sélectionnez *Ajouter un rôle*.
 +
-** Vous ne pouvez sélectionner que les dossiers et les flottes pour lesquels vous disposez des autorisations.
-** La sélection d'une organisation ou d'un dossier accorde au membre des autorisations sur tout son contenu.
-** Vous ne pouvez attribuer le rôle *Organization admin* qu'au niveau de l'organisation.
+Les ressources et les rôles apparaissent dans le tableau *Rôles sélectionnés*.
 
-
-. Sélectionnez une *Catégorie*, puis un *Rôle* qui donne à l'utilisateur du répertoire les autorisations de départ dont il a besoin pour l'organisation, le dossier ou la flotte que vous avez sélectionné.
-+
-link:reference-iam-predefined-roles.html["Découvrez les rôles d'accès"].
-
-. Pour donner à l'utilisateur un accès supplémentaire à d'autres dossiers, flottes ou rôles, sélectionnez *Ajouter un rôle*, choisissez le dossier ou la flotte, la catégorie de rôle et sélectionnez un rôle.
+. Facultatif : Pour donner au membre l’accès à davantage de ressources ou à d’autres rôles sur une autre ressource, sélectionnez à nouveau les ressources et les rôles, puis sélectionnez *Ajouter un rôle*.
+. Sélectionnez *Add*.
 

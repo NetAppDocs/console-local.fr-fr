@@ -1,0 +1,136 @@
+---
+sidebar: sidebar 
+permalink: reference-iam-disaster-rec-roles.html 
+keywords: disaster recovery, failover, failback, replication plans, business continuity, recovery readiness, separation of duties, Disaster recovery admin, Disaster recovery failover admin, Disaster recovery application admin, Disaster recovery viewer, NetApp Disaster Recovery, data service roles 
+summary: Les rôles de reprise après sinistre séparent les responsabilités d’administration de la reprise, de basculement, de planification de la réplication et de consultation dans le déploiement local de NetApp Console. 
+---
+= Rôles de reprise après sinistre pour le déploiement local de NetApp Console
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Les rôles de reprise après sinistre dans le déploiement local de NetApp Console séparent les responsabilités d’administration de la reprise, de basculement, de planification de la réplication et de consultation, afin que chaque membre n’ait accès qu’aux éléments requis par son rôle.
+
+link:concept-iam-choose-roles.html#data-service-role-examples["Découvrez comment choisir les rôles pour les services de données"].
+
+NetApp Disaster Recovery a les rôles suivants :
+
+* [[disaster-recovery-admin]]*Administrateur de reprise après sinistre*: Effectuez n’importe quelle action.
+* [[disaster-recovery-failover-admin]]*Administrateur de basculement de reprise après sinistre*: Effectuer des basculements et des migrations.
+* [[disaster-recovery-application-admin]]*Administrateur d'application de reprise après sinistre*: Créer et modifier des plans de réplication et lancer des tests de basculement.
+* [[disaster-recovery-viewer]]*Visionneuse de reprise après sinistre* : Affichez des informations sans effectuer d’actions.
+
+
+Chaque rôle s'applique uniquement aux ressources de l'organisation, du dossier ou du parc où vous l'attribuez.
+
+link:reference-iam-predefined-roles.html["Comparer tous les rôles d'accès documentés"].
+
+
+
+[[disaster-recovery-role-permissions]]
+== Autorisations du rôle Disaster Recovery
+
+Comparez les autorisations des rôles de reprise après sinistre pour déterminer qui administre la reprise, qui effectue les basculements et les migrations, qui planifie la réplication et qui peut seulement consulter.
+
+[cols="28,18,18,18,18"]
+|===
+| Action | Administrateur de reprise après sinistre | Administrateur du basculement de reprise après sinistre | Administration de l'application de reprise après sinistre | Visionneuse de reprise après sinistre 
+
+
+5+| *Activation et découverte* 
+
+
+| Activer la licence | Oui | Non | Oui | Non 
+
+
+| Démarrez un essai gratuit | Oui | Non | Non | Non 
+
+
+| Lancer la découverte des charges de travail | Oui | Non | Non | Non 
+
+
+| Afficher le tableau de bord et tous les onglets | Oui | Oui | Oui | Oui 
+
+
+| Consulter les informations de licence | Oui | Oui | Oui | Oui 
+
+
+| Afficher les identifiants | Oui | Oui | Non | Non 
+
+
+| Créer, mettre à jour ou supprimer des identifiants | Oui | Oui | Non | Non 
+
+
+5+| *Sites* 
+
+
+| Afficher les sites | Oui | Oui | Oui | Oui 
+
+
+| Ajouter, modifier ou supprimer des sites ou des clusters | Oui | Non | Non | Non 
+
+
+| Afficher les clusters | Oui | Non | Non | Non 
+
+
+5+| *Plans de réplication* 
+
+
+| Consulter les plans de réplication | Oui | Oui | Oui | Oui 
+
+
+| Afficher les détails du plan de réplication | Oui | Oui | Oui | Oui 
+
+
+| Créer ou modifier des plans de réplication | Oui | Oui | Oui | Non 
+
+
+| Créer des rapports | Oui | Non | Non | Non 
+
+
+| Afficher les instantanés | Oui | Oui | Oui | Oui 
+
+
+| Effectuer des tests de basculement | Oui | Oui | Oui | Non 
+
+
+| Effectuer des basculements | Oui | Oui | Non | Non 
+
+
+| Effectuer des failbacks | Oui | Oui | Non | Non 
+
+
+| Effectuer des migrations | Oui | Oui | Non | Non 
+
+
+5+| *Paramètres* 
+
+
+| Créer ou modifier AppVaults | Oui | Oui | Non | Non 
+
+
+| Créer ou modifier des transformations de ressources | Oui | Oui | Non | Non 
+
+
+5+| *Groupes de ressources* 
+
+
+| Afficher les groupes de ressources | Oui | Oui | Oui | Oui 
+
+
+| Créer, modifier ou supprimer des groupes de ressources | Oui | Non | Oui | Non 
+
+
+5+| *Surveillance des tâches* 
+
+
+| Afficher les tâches | Oui | Non | Oui | Oui 
+
+
+| Annuler des tâches | Oui | Oui | Oui | Non 
+|===

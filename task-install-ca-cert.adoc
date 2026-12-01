@@ -1,0 +1,93 @@
+---
+sidebar: sidebar 
+permalink: task-install-ca-cert.html 
+keywords: CA-signed HTTPS certificate, certificate authority, certificate signing request, NetApp Console local deployment 
+summary: Installez ou renouvelez un certificat HTTPS signé par une autorité de certification pour le déploiement local de NetApp Console. 
+---
+= Installez un certificat HTTPS signé par une autorité de certification pour le déploiement local de NetApp Console
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Installez un certificat HTTPS signé par une autorité de certification pour répondre aux exigences de sécurité de votre organisation en matière d'accès au déploiement local de NetApp Console.
+
+Par défaut, la Console utilise un certificat auto-signé pour l'accès HTTPS au déploiement local de NetApp Console. Vous pouvez le remplacer par un certificat signé par une autorité de certification (AC).
+
+Vous pouvez générer une demande de signature de certificat (CSR) dans la Console ou installer un certificat existant signé par une CA.
+
+
+
+[[generate-a-csr-and-install-a-ca-signed-certificate]]
+[[generate-csr]]
+== Générez une CSR et installez un certificat signé par une autorité de certification
+
+Lorsque vous générez une demande de signature de certificat (CSR) dans la Console, celle-ci stocke la paire de clés sur le déploiement local de la Console et récupère la clé privée lorsque vous installez le certificat.
+
+.Étapes
+. Sélectionnez *Administration > Console*.
+. Sur la page *Configuration*, sélectionnez *Modifier* dans la vignette *Certificat*.
+. Sur la page *Configurer le certificat de sécurité*, saisissez le nom de l'hôte ou le DNS de l'hôte de déploiement local de Console (son nom commun), puis sélectionnez *Générer le CSR*.
++
+La Console affiche une demande de signature de certificat.
+
+. Utilisez la CSR pour soumettre une demande de certificat à une autorité de certification.
++
+Assurez-vous que le certificat que vous installez est au format X.509 encodé en Base-64 avec Privacy Enhanced Mail (PEM).
+
+. Téléversez le fichier de certificat, puis sélectionnez *Installer*.
+
+
+
+
+[[install-an-existing-ca-signed-certificate]]
+[[install-existing-certificate]]
+== Installer un certificat existant signé par une autorité de certification
+
+Si vous avez généré la CSR en dehors de la Console, fournissez le certificat et la clé privée stockée en externe lors de son installation.
+
+.Étapes
+. Sélectionnez *Administration > Console*.
+. Sur la page *Configuration*, sélectionnez *Modifier* dans la vignette *Certificat*.
+. Sur la page *Configurer le certificat de sécurité*, sélectionnez *Installer le certificat signé par l'autorité de certification*.
++
+Assurez-vous que le certificat que vous installez est au format X.509 encodé en Base-64 avec Privacy Enhanced Mail (PEM).
+
+. Chargez le fichier de certificat et la clé privée, puis sélectionnez *Installer*.
+
+
+
+
+[[renew-the-ca-signed-certificate]]
+== Renouvelez le certificat signé par l'AC
+
+Renouvelez le certificat avant son expiration afin d'éviter un avertissement lorsque les utilisateurs accèdent au déploiement local de NetApp Console.
+
+.Étapes
+. Sélectionnez *Administration > Console*.
+. Sur la page *Configuration*, sélectionnez *Modifier* dans la vignette *Certificat*.
++
+Détails concernant l'affichage du certificat, y compris la date d'expiration.
+
+. Suivez les étapes dans <<generate-csr,Générez une CSR et installez un certificat signé par une autorité de certification>> ou <<install-existing-certificate,Installer un certificat existant signé par une autorité de certification>>.
+
+
+
+
+[[view-the-details-for-the-ca-signed-certificate]]
+== Consultez les détails du certificat signé par l'autorité de certification
+
+Vous pouvez consulter les détails du certificat signé par l'autorité de certification pour vérifier la date d'expiration et d'autres informations pertinentes.
+
+.Étapes
+. Sélectionnez *Administration > Console*.
+. Sur la page *Configuration*, sélectionnez *Affichage* dans la vignette *Certificat*.
++
+Détails concernant l'affichage du certificat, y compris la date d'expiration.
+
+. Suivez les étapes dans <<generate-csr,Générez une CSR et installez un certificat signé par une autorité de certification>> ou <<install-existing-certificate,Installer un certificat existant signé par une autorité de certification>>.
+

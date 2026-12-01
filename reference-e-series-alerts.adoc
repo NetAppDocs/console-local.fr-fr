@@ -1,0 +1,249 @@
+---
+sidebar: sidebar 
+permalink: reference-e-series-alerts.html 
+keywords: E-Series alerts, MEL alerts, alert categories, disk pool, drive failure, netapp console local 
+summary: 'Référence des alertes de la série E surveillées dans le déploiement local de NetApp Console, organisées par catégorie d"impact.' 
+---
+= Référence des alertes E-Series dans le déploiement local de NetApp Console
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Cette référence répertorie les alertes E-Series que NetApp Console local deployment surveille pour les principales conditions d'état de santé, organisées par domaine d'impact.
+
+Les sections ci-dessous regroupent les alertes par zone d'impact et trient chaque tableau par ordre alphabétique du nom de l'alerte.
+
+
+
+[[availability-alerts]]
+== Alertes de disponibilité
+
+Ces alertes peuvent affecter l'accès à la baie de stockage, à un volume ou à un disque.
+
+[cols="35,15,50"]
+|===
+| Nom de l'alerte | Gravité | Description 
+
+
+| Contournement générique | Primordial | Disque contourné 
+
+
+| Basculement de canal | Primordial | Disque individuel - Chemin dégradé 
+
+
+| Perte de redondance du contrôleur | Primordial | Perte de redondance du contrôleur 
+
+
+| Contrôleur retiré | Primordial | Contrôleur supprimé 
+
+
+| Le port étendu du contrôleur est passé à l’état de défaillance | Primordial | Le port global du contrôleur est passé à l’état de défaillance. 
+
+
+| DBM Hck Altctl Not Func | Primordial | Le contrôleur de secours de ce contrôleur est hors service et est maintenu en réinitialisation. 
+
+
+| Tiroir ouvert ou retiré | Primordial | Tiroir ouvert ou retiré 
+
+
+| Panne de disque | Primordial | Panne de disque 
+
+
+| Disque d’un groupe de volumes ou disque de secours à chaud en cours d’utilisation retiré | Primordial | Disque attribué ou disque de secours en cours d'utilisation retiré 
+
+
+| Aucune réponse du lecteur | Primordial | Le disque a échoué - aucune réponse au début de la journée. 
+
+
+| Perte de redondance du disque | Primordial | Perte de la redondance du chemin d'accès du disque 
+
+
+| Défaillance du boîtier | Primordial | Le composant du tiroir de disque est tombé en panne ou a été retiré. 
+
+
+| Contournement du lecteur ESM | Primordial | Port du disque contourné - Seuils d'erreur dépassés. 
+
+
+| Redémarrages excessifs détectés | Primordial | Le contrôleur a subi un nombre excessif de redémarrages (exceptions). 
+
+
+| Perte de la redondance de connexion hôte | Primordial | Perte de redondance de connexion côté hôte détectée 
+
+
+| Échec de la ligne | Primordial | Le composant du tiroir de contrôleur est tombé en panne. 
+
+
+| Ligne manquante | Primordial | Composant du tiroir de contrôleur retiré 
+
+
+| LUN inaccessible | Primordial | Défaillance du volume 
+
+
+| Verrouillage du lecteur manquant | Primordial | Le contrôleur est bloqué en raison d'un trop grand nombre de disques manquants. 
+
+
+| Panne d'alimentation électrique | Primordial | Défaillance de l’alimentation. 
+
+
+| Bloc d’alimentation sans entrée d’alimentation | Primordial | Le bloc d'alimentation n'a pas d'entrée d'alimentation. 
+
+
+| Capteur de température défectueux | Primordial | Température maximale dépassée. 
+
+
+| Capteur de température manquant | Primordial | Capteur de température retiré 
+
+
+| Avertissement du capteur de température | Primordial | Température nominale dépassée. 
+
+
+| Perte de redondance du tiroir | Primordial | Perte de redondance du chemin du tiroir de disques 
+
+
+| Alerte de transfert de volume | Primordial | Le volume n'est pas sur le chemin privilégié en raison d'un basculement AVT/RDAC 
+
+
+| Groupe de volumes incomplet | Primordial | Composant incomplet 
+
+
+| Groupe de volumes manquant | Primordial | Composant manquant. 
+|===
+
+
+[[capacity-alerts]]
+== Alertes de capacité
+
+Ces alertes indiquent qu'un pool de disques manque de capacité libre ou de disques réservés.
+
+[cols="35,15,50"]
+|===
+| Nom de l'alerte | Gravité | Description 
+
+
+| Capacité du pool de disques épuisée | Primordial | Toute la capacité libre du pool de disques a été utilisée. 
+
+
+| Mémoire insuffisante du pool de disques | Primordial | La configuration du pool de disques ne dispose pas d'une mémoire suffisante. 
+
+
+| Reconstruction du pool de disques : nombre de disques réservés inférieur au seuil | Primordial | Le nombre de disques réservés pour la reconstruction du pool de disques est inférieur au seuil. 
+
+
+| Utilisation critique du pool de disques | Primordial | L'utilisation du pool de disques a dépassé le seuil critique. 
+
+
+| Avertissement concernant l'utilisation du pool de disques | Primordial | L'utilisation du pool de disques a dépassé le seuil d'alerte. 
+|===
+
+
+[[configuration-alerts]]
+== Alertes de configuration
+
+Ces alertes signalent une configuration de disque, de batterie, de pool ou d'hôte que la baie de stockage n'accepte pas.
+
+[cols="35,15,50"]
+|===
+| Nom de l'alerte | Gravité | Description 
+
+
+| Configuration incorrecte du type de lecteur | Primordial | Le disque défectueux a été remplacé par un disque de type incorrect. 
+
+
+| Échec du formatage rapide | Primordial | Le formatage rapide du disque a échoué. 
+
+
+| Micrologiciel du disque non vérifié | Avertissement | Firmware de disque d’une révision antérieure détecté 
+
+
+| Technologie Flash non prise en charge | Primordial | La technologie Flash du disque n'est pas prise en charge sur ce système. Par exemple, un disque NVMe QLC dans un système qui ne prend pas en charge les disques QLC, ou un disque non-QLC dans un système qui requiert des disques QLC. 
+
+
+| Alignement incompatible pour le disque d'émulation | Primordial | Alignement incompatible pour le disque d'émulation 
+
+
+| Disque incompatible en raison d'une configuration non valide | Primordial | Disque incompatible en raison d'une configuration non valide sur le disque 
+
+
+| Version du pool non valide | Primordial | Blocage dû à une version de pool de disques non valide 
+
+
+| Erreur de configuration multipath | Primordial | Erreur détectée dans la configuration du pilote multipath de l’hôte 
+
+
+| Conflit de paramétrage OCB | Primordial | Batteries présentes, mais fichier NVSRAM configuré sans batteries 
+
+
+| Le disque physique a une capacité non prise en charge | Primordial | Le disque physique a une capacité non prise en charge. 
+
+
+| Disque non certifié | Primordial | Disque non certifié détecté 
+
+
+| Taille du secteur incorrecte | Primordial | Le disque a une taille de bloc incorrecte. 
+|===
+
+
+[[performance-alerts]]
+== Alertes de performance
+
+Ces alertes signalent un cache SSD qui ne peut pas fonctionner tel qu'il est configuré.
+
+[cols="35,15,50"]
+|===
+| Nom de l'alerte | Gravité | Description 
+
+
+| Échec du cache SSD : taille du cache non concordante | Primordial | Le cache SSD a échoué en raison d'une incompatibilité de taille du cache entre les deux contrôleurs. 
+
+
+| Disques non optimaux de SSD Cache | Primordial | Le cache SSD est associé à des disques non optimaux. 
+|===
+
+
+[[protection-alerts]]
+== Alertes de protection
+
+Ces alertes signalent un état de la batterie, du cache ou du disque pouvant affecter la protection des données.
+
+[cols="35,15,50"]
+|===
+| Nom de l'alerte | Gravité | Description 
+
+
+| Batterie manquante | Primordial | Batterie manquante 
+
+
+| BBU en surchauffe | Primordial | L'unité de batterie de secours a surchauffé. 
+
+
+| Défaillance de la batterie du cache | Primordial | La batterie du cache du contrôleur est défectueuse. 
+
+
+| Copie puis panne sans disque de secours | Primordial | En attente d'une destination de copie éligible pour démarrer la copie du disque 
+
+
+| Cache sale non vidé sur le seul contrôleur actif | Primordial | Cache sale non vidé sur le seul contrôleur actif 
+
+
+| PFA 2 du disque | Primordial | Panne disque imminente détectée par le disque 
+
+
+| Capacité apprise insuffisante | Primordial | Capacité apprise de la batterie insuffisante 
+
+
+| PI Drive verrouillé | Primordial | Le disque Data Assurance a été mis hors service. 
+
+
+| Échec de la reconfiguration | Primordial | L'opération de modification du volume a échoué. 
+
+
+| Synth Drv PFA | Primordial | Panne disque imminente détectée par le contrôleur 
+
+
+| Mise en cache en écriture différée désactivée de force | Primordial | Mise en cache en écriture différée désactivée de force 
+|===

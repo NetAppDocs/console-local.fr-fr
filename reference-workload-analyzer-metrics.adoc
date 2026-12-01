@@ -17,6 +17,9 @@ summary: 'Référence pour toutes les métriques disponibles dans le Workload An
 Dans le déploiement local de NetApp Console, l'analyseur de charge de travail affiche les métriques réparties en six sections. La description de chaque métrique explique comment l'analyseur la représente sur le graphique et ce qu'elle indique concernant le comportement du volume.
 
 
+NOTE: Si vous avez effectué une migration depuis Active IQ Unified Manager, certains graphiques affichent votre historique importé. link:reference-aiqum-metrics-mapping.html["Découvrez quels graphiques affichent l'historique importé et quel historique n'est pas conservé."]
+
+
 
 [[qos-reference-lines-in-latency-charts]]
 === Lignes de référence QoS dans les graphiques de latence

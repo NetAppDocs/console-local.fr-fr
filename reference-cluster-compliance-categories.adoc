@@ -14,7 +14,7 @@ summary: Référence pour les catégories de conformité de sécurité du cluste
 
 
 [role="lead"]
-Utilisez cette référence pour examiner les catégories de conformité de sécurité du cluster affichées dans le déploiement local de la NetApp Console, y compris la valeur recommandée et si chaque catégorie affecte l'état de conformité global.
+Examinez les catégories de conformité de sécurité du cluster affichées dans le déploiement local de NetApp Console, y compris la valeur recommandée et si chaque catégorie affecte l'état global de conformité.
 
 Ces catégories sont basées sur les contrôles de posture de sécurité ONTAP.
 

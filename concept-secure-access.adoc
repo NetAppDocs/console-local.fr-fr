@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: concept-secure-access.html 
 keywords: security, access control, MFA, multi-factor authentication, AD, Active Directory, LDAP, LDAPS, directory services, authentication, zero trust, secure access governance, reduce attack surface, netapp console local 
-summary: 'Découvrez les options de sécurité disponibles dans le déploiement local de la NetApp Console, notamment l"intégration Active Directory et l"authentification multifacteur.' 
+summary: 'Découvrez comment les certificats HTTPS, l"intégration Active Directory et l"authentification multifacteur sécurisent l"accès au déploiement local de NetApp Console.' 
 ---
 = Découvrez l'accès sécurisé au déploiement local de la NetApp Console
 :hardbreaks:
@@ -14,7 +14,16 @@ summary: 'Découvrez les options de sécurité disponibles dans le déploiement 
 
 
 [role="lead"]
-NetApp Console local deployment offre plusieurs niveaux de sécurité pour protéger votre environnement de gestion du stockage et contrôler qui peut y accéder.
+Utilisez les couches de sécurité du déploiement local de NetApp Console pour protéger votre environnement de gestion du stockage et contrôler qui peut y accéder.
+
+
+
+[[use-a-ca-signed-https-certificate-for-console-access]]
+== Utilisez un certificat HTTPS signé par une autorité de certification pour accéder à Console
+
+Le déploiement local de NetApp Console utilise par défaut un certificat auto-signé pour l'accès HTTPS. Si votre organisation exige un certificat signé par une autorité de certification, vous pouvez en installer un ou renouveler un certificat existant.
+
+link:task-install-ca-cert.html["Installez ou renouvelez un certificat HTTPS signé par une autorité de certification"].
 
 
 
@@ -56,4 +65,10 @@ Utilisez le contrôle d'accès basé sur les rôles pour définir ce que chaque 
 
 Suivez toute l'activité des utilisateurs (y compris les utilisateurs d'API et de comptes de service) dans le déploiement local de NetApp Console à des fins de conformité et d'enquêtes de sécurité.
 
+Utilisez les webhooks pour transmettre les enregistrements d'audit à des applications externes configurées pour notifier votre équipe ou démarrer des flux de travail de suivi.
+
 link:task-audit-console-activity.html["Consultez les journaux d'audit pour le déploiement local de la NetApp Console"].
+
+Si votre rôle vous permet de consulter la page Audit, recherchez les workflows de l'assistant Console et examinez leurs recommandations système. link:task-audit-console-activity.html#review-console-assistant-workflows["Passer en revue les flux de travail de l’assistant Console"].
+
+link:reference-audit-actions-services.html["Découvrez les services, les actions et les colonnes de la page Audit"].

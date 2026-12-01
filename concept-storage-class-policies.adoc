@@ -53,22 +53,22 @@ Le déploiement local de la Console inclut des stratégies système définies po
 | Nom | Type | IOPS/TB attendus | Pic d'IOPS/TB | IOPS minimales absolues | Latence attendue (ms) | Résumé 
 
 
-| Extrême pour les données de base de données | Système défini | 12 288 | 24 576 | 2 000 | 1 | À utiliser pour les volumes de données de bases de données transactionnelles nécessitant un nombre élevé d'IOPS soutenu et une latence inférieure à la milliseconde. 
+| Extrême pour les données de base de données | Défini par le système | 12 288 | 24 576 | 2 000 | 1 | À utiliser pour les volumes de données de bases de données transactionnelles nécessitant un nombre élevé d'IOPS soutenu et une latence inférieure à la milliseconde. 
 
 
-| Extrême pour les journaux de bases de données | Système défini | 22 528 | 45 056 | 4 000 | 1 | À utiliser pour les volumes de journaux de transaction de bases de données nécessitant le seuil d'IOPS le plus élevé afin de prévenir les goulots d'étranglement en écriture. 
+| Extrême pour les journaux de bases de données | Défini par le système | 22 528 | 45 056 | 4 000 | 1 | À utiliser pour les volumes de journaux de transaction de bases de données nécessitant le seuil d'IOPS le plus élevé afin de prévenir les goulots d'étranglement en écriture. 
 
 
-| Extrême pour les données partagées de bases de données | Système défini | 16 384 | 32 768 | 2 000 | 1 | À utiliser pour les volumes de base de données partagés accessibles par plusieurs hôtes nécessitant un débit élevé et une latence constante. 
+| Extrême pour les données partagées de bases de données | Défini par le système | 16 384 | 32 768 | 2 000 | 1 | À utiliser pour les volumes de base de données partagés accessibles par plusieurs hôtes nécessitant un débit élevé et une latence constante. 
 
 
-| Performances extrêmes | Système défini | 6 144 | 12 288 | 1 000 | 1 | À utiliser pour les charges de travail HPC, IA/ML et analytiques nécessitant des IOPS en rafale élevées et une faible latence prévisible. 
+| Performances extrêmes | Défini par le système | 6 144 | 12 288 | 1 000 | 1 | À utiliser pour les charges de travail HPC, IA/ML et analytiques nécessitant des IOPS en rafale élevées et une faible latence prévisible. 
 
 
-| Performances | Système défini | 2 048 | 4 096 | 500 | 2 | À utiliser pour les applications virtualisées et d'entreprise nécessitant des performances fiables sans exigences extrêmes en matière d'IOPS. 
+| Performances | Défini par le système | 2 048 | 4 096 | 500 | 2 | À utiliser pour les applications virtualisées et d'entreprise nécessitant des performances fiables sans exigences extrêmes en matière d'IOPS. 
 
 
-| Valeur | Système défini | 128 | 512 | 75 | 17 | À utiliser pour les charges de travail sensibles aux coûts, telles que les répertoires personnels, les partages de fichiers et les archives. 
+| Valeur | Défini par le système | 128 | 512 | 75 | 17 | À utiliser pour les charges de travail sensibles aux coûts, telles que les répertoires personnels, les partages de fichiers et les archives. 
 |===
 
 
@@ -80,10 +80,10 @@ Le déploiement local de la Console inclut des stratégies système définies po
 | Nom | Type | Réserve d'espace | Mode de croissance automatique | politique de hiérarchisation | Type de volume (NAS) | Résumé 
 
 
-| défaut | Système défini | Paramètre par défaut du système | Paramètre par défaut du système | aucun | Paramètre par défaut du système | À utiliser pour les charges de travail générales où le comportement de capacité par défaut de la plateforme est acceptable. 
+| Défaut | Défini par le système | Paramètre par défaut du système | Développer | Aucune | Paramètre par défaut du système | À utiliser pour les charges de travail générales où le comportement de capacité par défaut de la plateforme est acceptable. 
 
 
-| production | Système défini | Paramètre par défaut du système | étendre | aucun | Paramètre par défaut du système | À utiliser pour les charges de travail de production qui doivent s'étendre automatiquement afin d'éviter les pannes dues à un manque d'espace. 
+| Production | Défini par le système | Paramètre par défaut du système | Développer | Aucune | Paramètre par défaut du système | À utiliser pour les workloads de production. 
 |===
 
 
@@ -95,13 +95,13 @@ Le déploiement local de la Console inclut des stratégies système définies po
 | Nom | Type | Chiffrement | Protection contre les ransomwares | FIPS | Résumé 
 
 
-| défaut | Système défini | n'importe lequel | n'importe lequel | n'importe lequel | À utiliser pour les charges de travail où le comportement de sécurité par défaut de la plateforme est acceptable. 
+| Défaut | Défini par le système | N'importe lequel | N'importe lequel | N'importe lequel | À utiliser pour les charges de travail où le comportement de sécurité par défaut de la plateforme est acceptable. 
 
 
-| anti-ransomware | Système défini | n'importe lequel | sur | n'importe lequel | À utiliser pour les charges de travail contenant des données stratégiques qui nécessitent une protection active contre les ransomwares. 
+| Anti-ransomware | Défini par le système | N'importe lequel | Disponible | N'importe lequel | À utiliser pour les charges de travail contenant des données stratégiques qui nécessitent une protection active contre les ransomwares. 
 
 
-| production | Système défini | activé | n'importe lequel | n'importe lequel | À utiliser pour les charges de travail de production où le chiffrement est requis pour la conformité. 
+| Production | Défini par le système | N'importe lequel | N'importe lequel | N'importe lequel | À utiliser pour les workloads de production. 
 |===
 
 
@@ -113,8 +113,8 @@ Le déploiement local de la Console inclut des stratégies système définies po
 | Nom | Type | Instantanés horaires | Instantanés quotidiens | Instantanés hebdomadaires | Instantanés mensuels | Résumé 
 
 
-| défaut | Système défini | 6 | 2 | 2 | 0 | À utiliser pour les charges de travail standard nécessitant des points de récupération à court terme sans surcharge de conservation à long terme. 
+| Défaut | Défini par le système | 6 | 2 | 2 | 0 | À utiliser pour les charges de travail standard nécessitant des points de récupération à court terme sans surcharge de conservation à long terme. 
 
 
-| horaire sur 3 mois | Système défini | 23 | 6 | 4 | 3 | À utiliser pour les charges de travail réglementées ou critiques pour l'entreprise nécessitant des points de récupération intrajournaliers précis et une conservation de l'historique sur trois mois. 
+| 3 mois toutes les heures | Défini par le système | 23 | 6 | 4 | 3 | À utiliser pour les charges de travail réglementées ou critiques pour l'entreprise nécessitant des points de récupération intrajournaliers précis et une conservation de l'historique sur trois mois. 
 |===

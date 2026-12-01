@@ -1,0 +1,67 @@
+---
+sidebar: sidebar 
+permalink: concept-ontap-upgrades.html 
+keywords: ontap upgrade, fleet upgrade, upgrade orchestration, CVE, vulnerability, upgrade readiness, ontap version, netapp console local 
+summary: 'Suivez la conformité des versions de ONTAP, l"exposition aux vulnérabilités, ainsi que l"état de préparation et la progression des mises à niveau de votre parc dans le déploiement local de NetApp Console.' 
+---
+= Découvrez les mises à niveau d'ONTAP dans le déploiement local de NetApp Console
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Le déploiement local de NetApp Console vous offre une vue unique de la conformité des versions ONTAP, de l'exposition aux vulnérabilités et de l'état de préparation aux mises à niveau sur l'ensemble de votre parc, afin que vous puissiez planifier et suivre les mises à niveau ONTAP sans comparer manuellement les avis de sécurité à une feuille de calcul de systèmes.
+
+
+NOTE: Cette documentation concernant les mises à niveau d’ONTAP dans le déploiement local de NetApp Console est fournie à titre d’aperçu technologique. Dans le cadre de cette offre d’aperçu, NetApp se réserve le droit de modifier les détails, le contenu et le calendrier de l’offre avant sa disponibilité générale.
+
+Sans une vue d’ensemble de l’ensemble du parc, identifier les systèmes exposés à une vulnérabilité donnée implique de vérifier les avis de sécurité par rapport à la version actuelle de chaque système, un par un, sans disposer d’une vue consolidée des systèmes prêts à être mis à niveau ni de ce qui pourrait empêcher une mise à niveau de se terminer correctement.
+
+Utilisez les mises à niveau ONTAP dans le déploiement local de Console pour :
+
+* Consultez la distribution des versions d'ONTAP et l'état de préparation à la mise à niveau sur l'ensemble des systèmes de votre parc.
+* Identifiez les systèmes exposés à des vulnérabilités connues (CVEs) et combien de systèmes ou de flottes sont affectés.
+* Avant de procéder à la mise à niveau, vérifiez l'état de préparation de chaque système et résolvez les problèmes éventuels.
+* Suivez l'état des mises à niveau en cours et consultez l'historique des mises à niveau.
+
+
+
+NOTE: Les mises à niveau des systèmes StorageGRID et E-Series ne sont pas prises en charge. Cette page couvre uniquement les mises à niveau d'ONTAP.
+
+
+
+[[upgrades-dashboard]]
+== Tableau de bord des mises à niveau
+
+Le tableau de bord « Mises à niveau » vous offre une vue de triage quotidien de l'état des mises à niveau de votre parc. Le sélecteur de périmètre vous permet d'afficher l'ensemble de l'organisation ou de filtrer sur un parc spécifique.
+
+Le tableau de bord affiche :
+
+* *État de préparation* : Combien de systèmes sont prêts à être mis à niveau et combien sont bloqués.
+* *Vulnérabilités* : combien de CVE ouvertes affectent votre parc, et combien de systèmes présentent des vulnérabilités critiques.
+* *Mises à jour en cours* : Combien de mises à jour sont actuellement en cours et combien sont suspendues.
+* Un résumé par flotte indiquant le taux de préparation à la mise à niveau, le nombre de vulnérabilités critiques et le nombre de mises à niveau en cours pour chaque flotte.
+* Un résumé des vulnérabilités à l'échelle de la flotte, incluant le nombre de CVE ouvertes, les flottes et systèmes affectés, et une ventilation de la gravité (Critique, Élevée, Moyenne, Faible).
+* Distribution des versions ONTAP et distribution du matériel au sein de votre parc.
+
+
+
+
+[[ontap-upgrades-page]]
+== page des mises à niveau ONTAP
+
+La page des mises à niveau ONTAP vous permet de vérifier l'état de préparation à la mise à niveau, de surveiller les mises à niveau en cours et de consulter l'historique des mises à niveau. Elle comprend trois onglets :
+
+* *État de préparation* : Répertorie chaque système avec sa version ONTAP actuelle et cible, les vulnérabilités connues et son état de préparation à la mise à niveau (Prêt ou Bloqué). Un système est bloqué jusqu’à ce que tous les problèmes d’état de préparation soient résolus.
+* *Mise à niveau en cours* : Liste les systèmes en cours de mise à niveau, y compris la phase actuelle (telle que le téléchargement de l’image de mise à niveau ou l’installation de ONTAP), les problèmes rencontrés et le temps écoulé.
+* *Historique des mises à niveau* : Liste les mises à niveau réussies et celles qui ont échoué, y compris le résultat et les problèmes rencontrés.
+
+
+.Informations connexes
+* link:task-ontap-upgrades-monitor.html["Surveiller l'état de préparation et l'état de la mise à niveau d'ONTAP"]
+* link:reference-ontap-upgrade-status.html["Découvrez les valeurs d'état de mise à niveau d'ONTAP"]
+

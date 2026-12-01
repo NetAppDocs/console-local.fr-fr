@@ -4,7 +4,7 @@ permalink: task-llm-connect.html
 keywords: LLM, AI, connect, large language model, console assistant, openai, openai-compatible proxy, netapp console 
 summary: Connectez un point de terminaison LLM pris en charge pour activer l’assistant de la Console et la gestion assistée par IA dans le déploiement local de NetApp Console. 
 ---
-= Connectez votre LLM et activez l’assistant NetApp Console dans le déploiement local de NetApp Console
+= Connectez votre LLM et activez Console assistant dans le déploiement local de NetApp Console
 :hardbreaks:
 :allow-uri-read: 
 :nofooter: 
@@ -22,10 +22,10 @@ NOTE: Cette documentation relative à la connexion d'un LLM à l'assistant Conso
 .Rôles d'accès requis
 Super administrateur ou administrateur de l'organisation. link:reference-iam-predefined-roles.html["Découvrez les rôles d'accès"].
 
-Une fois la configuration terminée, les utilisateurs ouvrent l'assistant Console depuis le tableau de bord et choisissent un mode d'accès :
+Une fois la configuration terminée, les utilisateurs ouvrent Console assistant depuis le tableau de bord et choisissent un mode :
 
-* En mode *Lecture seule*, l'assistant répond aux questions et fournit des conseils sans apporter de modifications.
-* En mode *Lecture/écriture*, l'assistant peut interagir avec l'infrastructure de stockage. Il affiche les détails pour vérification et confirmation avant chaque modification. Pour les opérations asynchrones, telles que la création de volume, il crée une tâche que les utilisateurs peuvent vérifier depuis l'assistant.
+* En mode *lecture seule*, l'assistant répond aux questions et fournit des conseils sans apporter de modifications.
+* En mode *Lecture-écriture*, l'assistant peut agir sur l'infrastructure de stockage. La nécessité d'une approbation avant toute modification dépend du niveau d'autonomie sélectionné pour chaque fonctionnalité. Pour les opérations asynchrones, comme la création d'un volume, il crée une tâche que les utilisateurs peuvent consulter depuis l'assistant. link:task-console-asst-use.html#console-assistant-capabilities["Découvrez comment choisir quand l’assistant Console vous demande avant d’agir"].
 
 
 Pour connecter votre LLM, sélectionnez un chemin de fournisseur, saisissez les détails de l'endpoint et la clé API, puis sélectionnez un modèle dans *Administration > AI Tools*. Les actions de l’assistant restent conformes à vos politiques de stockage et à vos contrôles d’accès basés sur les rôles.
@@ -54,7 +54,6 @@ link:reference-llm-supported-models.html["Découvrez les fournisseurs et modèle
 Activez les fonctionnalités d'assistance via une configuration de fournisseur validée tout en conservant le contrôle administratif des informations d'identification des points de terminaison.
 
 .Étapes
-. Connectez-vous au déploiement local de la NetApp Console.
 . Sélectionnez *Administration > Outils d'IA*.
 . Sélectionnez le menu, puis sélectionnez *Modifier*.
 . Dans *Type de fournisseur*, sélectionnez un type de fournisseur.
@@ -72,9 +71,6 @@ link:concept-llm-integration.html["Découvrez l'intégration LLM dans le déploi
 . Dans le champ *clé API*, collez la clé API provenant du chemin de votre fournisseur sélectionné.
 . Sélectionnez un modèle dans la liste.
 . Vérifiez la configuration, puis sélectionnez *Enregistrer*.
-+
-Vérifiez le type de fournisseur, l'URL du point de terminaison, la clé API et le modèle sélectionné avant d'enregistrer la configuration.
-
 
 
 
@@ -85,8 +81,8 @@ Vérifiez le type de fournisseur, l'URL du point de terminaison, la clé API et 
 Confirmez la disponibilité de l’assistant et son comportement d’approbation afin que les utilisateurs puissent se fier à l’intégration configurée pour les opérations encadrées.
 
 .Étapes
-. Ouvrez l'assistant de console en mode lecture seule et exécutez une requête de base.
-. Ouvrez l'assistant *Console assistant* en mode *Lecture/écriture* et confirmez que les actions modifiant le stockage nécessitent une confirmation de l'utilisateur avant leur exécution.
+. Ouvrez *Console assistant* en mode *Read-only* et exécutez une requête de base.
+. Passez en mode *Read-write*, réglez *Manage storage* sur *Ask* et vérifiez que l'assistant demande une approbation avant de modifier le stockage.
 . Vérifiez que les utilisateurs qui ont besoin de flux de travail d’actions disposent des contrôles d’accès basés sur les rôles requis.
 
 

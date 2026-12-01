@@ -1,0 +1,109 @@
+---
+sidebar: sidebar 
+permalink: task-adding-aws-accounts.html 
+keywords: aws, amazon s3, credentials, add credentials, update credentials, edit credentials, delete credentials, rotate credentials, cloud credentials, access key, secret key, iam user, permissions, backup target, backup and recovery 
+summary: Créez et gérez les identifiants AWS dans le déploiement local de NetApp Console afin que NetApp Backup and Recovery puisse utiliser les cibles de sauvegarde Amazon S3. 
+---
+= Créer et gérer les identifiants AWS pour Backup and Recovery dans le déploiement local de NetApp Console
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Ajoutez et gérez les identifiants AWS dans le déploiement local de NetApp Console afin que NetApp Backup and Recovery puisse accéder à vos compartiments Amazon S3 autorisés.
+
+.Rôles d'accès requis
+Super administrateur, administrateur d'organisation, ou administrateur de dossier ou de flotte. link:reference-iam-predefined-roles.html["Découvrez les rôles d'accès"].
+
+
+
+[[create-an-aws-iam-user-and-access-key]]
+== Créez un utilisateur AWS IAM et une clé d'accès
+
+Créez un utilisateur IAM et une clé d'accès disposant des autorisations requises afin que le déploiement local de Console puisse gérer les ressources Backup and Recovery autorisées dans AWS.
+
+.Étapes
+. Créez un utilisateur IAM. Consultez https://docs.aws.amazon.com/IAM/latest/UserGuide/id_users_create.html["Créez un utilisateur IAM dans votre compte AWS"^].
+. Créez une politique IAM gérée par le client qui autorise le link:reference-permissions-aws.html["Autorisations AWS pour NetApp Backup and Recovery"].
++
+Reportez-vous à https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_create-console.html["Créer des politiques IAM"^].
+
+. Associez la stratégie gérée par le client à l'utilisateur IAM. Reportez-vous à https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_manage-attach-detach.html["Ajouter les autorisations d'identité IAM"^].
+. Créez une clé d'accès pour l'utilisateur IAM. Consultez https://docs.aws.amazon.com/IAM/latest/UserGuide/access-keys-admin-managed.html["Gérer les clés d'accès des utilisateurs IAM"^].
+. Stockez l'ID de clé d'accès et la clé d'accès secrète dans un emplacement sécurisé. AWS n'affiche la clé d'accès secrète que lors de sa création.
+
+
+Les nouveaux identifiants AWS peuvent prendre quelques minutes avant d'être disponibles.
+
+
+
+[[add-aws-credentials-to-netapp-console-local-deployment]]
+== Ajouter les informations d'identification AWS au déploiement local de NetApp Console
+
+Stockez les identifiants AWS dans le déploiement local de Console afin que Backup and Recovery puisse découvrir et gérer les cibles de sauvegarde Amazon S3 autorisées.
+
+.Avant de commencer
+* Autorisez la VM de déploiement local de Console à accéder `sts.us-east-1.amazonaws.com` via HTTPS (TCP 443). Le déploiement local de Console l’utilise pour vérifier la clé d’accès. link:reference-ports-on-prem.html#required-outbound-domains-for-cloud-credentials["Découvrez les domaines sortants requis pour les identifiants AWS et Azure"].
+* Utilisez les identifiants du cloud public AWS. Le déploiement local de Console ne prend pas en charge les clouds gouvernementaux, tels qu’AWS GovCloud (US).
+
+
+.Étapes
+. Sélectionnez *Administration > Identifiants*.
+. Sélectionnez *Identifiants Cloud*.
+. Sélectionnez *Ajouter des identifiants*.
+. Sélectionnez *Amazon Web Services* et le déploiement local de Console comme emplacement de l’identifiant.
+. Saisissez un nom d’identifiant, un ID de clé d’accès et une clé d’accès secrète.
+. Vérifiez les informations et sélectionnez *Ajouter*.
+
+
+.Résultat
+Le déploiement local de Console stocke les identifiants. Il n’affiche pas la clé d’accès secrète après l’ajout des identifiants.
+
+
+
+[[use-aws-credentials-with-an-amazon-s3-backup-target]]
+== Utiliser les identifiants AWS avec une cible de sauvegarde Amazon S3
+
+Connectez Backup and Recovery à des buckets Amazon S3 autorisés afin de pouvoir les utiliser comme cibles de sauvegarde hors site.
+
+.Avant de commencer
+* Découvrez au moins un workload dans NetApp Backup and Recovery.
+* Vérifiez les autorisations S3 dont Backup and Recovery a besoin pour le cluster ONTAP. Consultez https://docs.netapp.com/us-en/data-services-backup-recovery/br-start-setup.html#set-up-s3-permissions["Configurer les autorisations S3 pour NetApp Backup and Recovery"^].
+
+
+Découvrez la cible de sauvegarde dans NetApp Backup and Recovery, et choisissez les identifiants AWS que vous avez enregistrés dans le déploiement local de Console. Backup and Recovery détecte les compartiments Amazon S3 auxquels les identifiants sont autorisés à accéder et les met à disposition comme cibles de sauvegarde. Pour connaître les étapes, reportez-vous à https://docs.netapp.com/us-en/data-services-backup-recovery/br-start-discover-backup-targets.html#discover-a-backup-target["Découvrez une cible de sauvegarde dans NetApp Backup and Recovery"^].
+
+
+
+[[update-stored-aws-credentials]]
+== Mettre à jour les identifiants AWS enregistrés
+
+Remplacez la clé d'accès stockée après l'avoir renouvelée dans AWS afin que Backup and Recovery continue d'accéder à vos cibles de sauvegarde Amazon S3.
+
+Le déploiement local de Console vous oblige à remplacer l’ensemble complet des identifiants.
+
+.Étapes
+. Sélectionnez *Administration > Identifiants > Identifiants Cloud*.
+. Pour les identifiants AWS, sélectionnez le menu d’actions, puis sélectionnez *Edit Credentials*.
+. Saisissez le nom de l’identifiant, l’ID de la clé d’accès et la clé d’accès secrète.
+. Sélectionnez *Appliquer*.
+
+
+
+
+[[delete-stored-aws-credentials]]
+== Supprimer les identifiants AWS enregistrés
+
+Supprimez un ensemble d’identifiants que vous n’utilisez plus afin que Backup and Recovery cesse de le proposer pour l’accès à la cible de sauvegarde.
+
+Avant de supprimer les informations d'identification, modifiez toute cible de sauvegarde qui les utilise afin d'employer un autre jeu d'identifiants. Consultez https://docs.netapp.com/us-en/data-services-backup-recovery/br-start-discover-backup-targets.html#change-credentials-for-a-backup-target["Modifier les identifiants d'une cible de sauvegarde dans NetApp Backup and Recovery"^].
+
+.Étapes
+. Sélectionnez *Administration > Identifiants > Identifiants Cloud*.
+. Pour les identifiants AWS, sélectionnez le menu d'action, puis sélectionnez *Delete Credentials*.
+. Confirmez la suppression.
+

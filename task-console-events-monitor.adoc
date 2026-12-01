@@ -1,0 +1,51 @@
+---
+sidebar: sidebar 
+permalink: task-console-events-monitor.html 
+keywords: events, events feed, event types, operational events, netapp console local 
+summary: 'Consultez le flux d"événements en direct dans le déploiement local de NetApp Console pour voir les occurrences opérationnelles distinctes dans l"ensemble de votre patrimoine.' 
+---
+= Afficher les événements dans le déploiement local de NetApp Console
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Utilisez l'onglet Événements dans le déploiement local de NetApp Console pour voir un flux en direct d'occurrences opérationnelles distinctes dans l'ensemble de votre patrimoine, séparées des alertes avec état affichées dans l'onglet Alertes.
+
+.Rôle d'accès requis
+Tous les rôles. Les événements ne sont affichés que pour les ressources que vous êtes autorisé à consulter. link:reference-iam-predefined-roles.html["Découvrez les rôles d'accès"].
+
+Un événement enregistre ce qui s'est produit à un moment précis, comme le redimensionnement automatique d'un volume ou une action Autonomous Engine sur un volume. Contrairement à une alerte, un événement n'a pas d'état ouvert ou résolu : il n'y a rien à acquitter ni à fermer dans l'onglet Événements. Lorsqu'une alerte est résolue, elle n'apparaît pas sous la forme d'un événement ; elle est consignée dans son propre historique d'alertes.
+
+
+NOTE: L'onglet Événements conserve les enregistrements sur une période glissante de 3 jours. Cette période n'est pas configurable. Les événements datant de plus de 3 jours sont automatiquement supprimés.
+
+
+
+[[view-the-events-feed]]
+== Consultez le flux des événements
+
+Consultez les événements récents, tels que les redimensionnements automatiques de volume, pour comprendre ce qui a changé sur vos ressources au cours des 3 derniers jours.
+
+.Étapes
+. Sélectionnez *Santé > Alertes > Vue d'ensemble*.
+. Sélectionnez l'onglet *Événements*.
+. Consultez le flux. Chaque ligne affiche le nom de l'événement, le service, la source (la ressource affectée, liée à ses détails), la catégorie et la gravité (Information, Avertissement ou Critique).
+. Si vous le souhaitez, utilisez les filtres de colonne sur *Service*, *Catégorie* ou *Gravité* pour affiner la liste, ou utilisez l'icône de recherche pour trouver un événement spécifique.
+. Sélectionnez le lien source sur une ligne pour afficher les détails de la ressource concernée.
+
+
+
+
+[[related-information]]
+== Informations connexes
+
+* link:concept-console-alerts.html["Découvrez les alertes et les événements"]
+* link:concept-alert-event-rules.html["Découvrez les moniteurs d'alertes et d'événements"]
+* link:task-alerts-monitor.html["Surveiller et analyser les alertes"]
+* link:task-alert-rules-manage.html["Créer et gérer des règles de notification"]
+

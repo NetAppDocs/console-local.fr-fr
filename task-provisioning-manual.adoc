@@ -24,9 +24,10 @@ Super administrateur, administrateur d'organisation, administrateur de dossier o
 [[provision-a-volume]]
 == Provisionner un volume
 
+Configurez un volume pour gérer et protéger vos fichiers et utiliser des fonctionnalités telles que les instantanés, la hiérarchisation et l'optimisation des performances. Vous pouvez associer ce volume à une classe de stockage afin d'appliquer des stratégies de performance, de protection et de capacité.
+
 .Étapes
-. Sélectionnez *Stockage > Gestion*.
-. Sélectionnez *Fleets*.
+. Sélectionnez *Stockage > Flottes*.
 . Sélectionnez la flotte dans laquelle vous souhaitez effectuer le provisionnement.
 . Sélectionnez *Add*.
 . Dans le menu, sélectionnez *Volume*.
@@ -39,27 +40,45 @@ Super administrateur, administrateur d'organisation, administrateur de dossier o
 
 . Sous *Détails du système* :
 +
-.. Sélectionnez un système parmi les systèmes éligibles pour la flotte sélectionnée.
+.. Si vous avez sélectionné une classe de stockage, choisissez l'une des options suivantes :
++
+*** Sélectionnez une option parmi les plus recommandées pour afficher jusqu'à trois systèmes parfaitement adaptés, classés selon leur adéquation aux politiques de classe de stockage. Cliquez sur l'icône d'information à côté d'un système pour en savoir plus sur les raisons de sa recommandation.
+*** *Sélectionnez parmi tous les systèmes compatibles* pour voir tous les systèmes qui répondent aux exigences minimales de capacité.
++
+Si vous n'avez pas sélectionné de classe de stockage, tous les systèmes de la flotte sont répertoriés sans classement.
+
+
+
+.. Sélectionnez un système.
 .. Sélectionnez une machine virtuelle de stockage.
++
+
+NOTE: La machine virtuelle de stockage que vous sélectionnez détermine les protocoles disponibles dans *Détails de l'hôte (NAS)*. Si la machine virtuelle de stockage ne prend pas en charge NFS ou SMB/CIFS, la case correspondante n'est pas disponible.
+
 
 
 . Sous *Détails de l’hôte (NAS)*, choisissez comment les hôtes accèdent au volume :
 +
-.. Exportation via NFS (les politiques d'exportation contrôlent quels hôtes NFS peuvent accéder au volume)
-.. Partage par SMB/CIFS
+.. Pour l'accès NFS, cochez la case *Exporter par NFS*, puis choisissez *Créer une nouvelle stratégie* et saisissez une liste d'adresses IP ou de noms d'hôtes clients, ou choisissez *Sélectionner une stratégie existante* et sélectionnez des règles d'export dans la liste déroulante.
+.. Pour l’accès SMB/CIFS, cochez la case *Partager par SMB/CIFS*, puis saisissez un nom de partage, spécifiez les utilisateurs ou les groupes auxquels accorder l’accès et sélectionnez un niveau d’autorisation (Contrôle total, Lecture+écriture, Lecture seule ou Aucun accès).
 
 
+. (Facultatif) Appliquez une ou plusieurs étiquettes au volume pour enregistrer le contexte métier, comme l'application ou l'environnement. Les détails du système affichent les étiquettes déjà présentes sur le système parent. Les étiquettes que vous appliquez à cette étape sont ajoutées au volume. Pour plus d'informations, consultez link:task-labels-manage.html["Gérer les étiquettes"].
 . Sélectionnez *Add*.
 
+
+.Résultat
+La création du volume s'exécute en arrière-plan. Une notification confirme le démarrage de la tâche, et la table des volumes s'actualise automatiquement lorsque le volume est créé. En cas d'échec ou de dépassement de délai, une notification vous en informe.
 
 
 
 [[provision-a-lun]]
 == Approvisionner un LUN
 
+Les LUN offrent un stockage bloc dédié sur un volume, fournissant aux hôtes un espace rapide et fiable pour les bases de données et les machines virtuelles. Vous pouvez associer les LUN à une classe de stockage afin d'appliquer des stratégies de performance, de protection et de capacité.
+
 .Étapes
-. Sélectionnez *Stockage > Gestion*.
-. Sélectionnez *Fleets*.
+. Sélectionnez *Stockage > Flottes*.
 . Sélectionnez la flotte dans laquelle vous souhaitez effectuer le provisionnement.
 . Sélectionnez *Add*.
 . Dans le menu, sélectionnez *LUNs*.
@@ -73,15 +92,34 @@ Super administrateur, administrateur d'organisation, administrateur de dossier o
 
 . Sous *Détails du système* :
 +
-.. Sélectionnez un système (si vous y êtes invité).
+.. Si vous avez sélectionné une classe de stockage, choisissez l'une des options suivantes :
++
+*** Sélectionnez une option parmi les plus recommandées pour afficher jusqu'à trois systèmes parfaitement adaptés, classés selon leur adéquation aux politiques de classe de stockage. Cliquez sur l'icône d'information à côté d'un système pour en savoir plus sur les raisons de sa recommandation.
+*** *Sélectionnez parmi tous les systèmes compatibles* pour voir tous les systèmes qui répondent aux exigences minimales de capacité.
++
+Si vous n'avez pas sélectionné de classe de stockage, tous les systèmes de la flotte sont répertoriés sans classement.
+
+
+
+.. Sélectionnez un système.
 .. Sélectionnez une machine virtuelle de stockage.
 
 
-. Sous *Détails de l’hôte (SAN)*, choisissez comment les hôtes accèdent au volume :
+. Sous *Détails de l'hôte (SAN)*, choisissez comment les hôtes accèdent aux LUN :
 +
-.. Choisissez le système d'exploitation hôte (par exemple, Windows ou Linux) pour définir les valeurs par défaut recommandées pour l'alignement LUN et la taille des blocs.
-.. Choisissez le groupe de mappage hôte pour contrôler quels initiateurs peuvent accéder aux LUNs.
+.. Choisissez le système d'exploitation hôte (par exemple, Windows ou Linux). Si un champ *LUN format* apparaît pour ce système d'exploitation, sélectionnez un format. Ce champ s'affiche uniquement pour les systèmes d'exploitation proposant plusieurs options de format ; pour les autres, le format est défini automatiquement.
+.. Sous *Mappage hôte*, choisissez comment mapper les initiateurs aux LUN :
++
+... *Groupe d'initiateurs existant*: Sélectionnez un groupe d'initiateurs existant dans le tableau.
+... *Nouveau groupe utilisant un groupe initiateur existant*: Sélectionnez un ou plusieurs groupes initiateurs existants, puis saisissez un nom pour le nouveau groupe initiateur.
+... *Créer un nouveau groupe d'initiateurs* : Saisissez un nom pour le nouveau groupe d'initiateurs, puis sélectionnez les initiateurs dans la liste détectée ou saisissez-les manuellement.
 
 
+
+
+. (Facultatif) Appliquez une ou plusieurs étiquettes aux LUN pour consigner le contexte métier, comme l'application ou l'environnement. Une étiquette appliquée à un LUN reste associée uniquement à ce LUN ; si ce flux de travail crée également le volume parent du LUN, ce dernier ne reçoit pas les étiquettes du LUN. Pour étiqueter ce volume, sélectionnez *Ajouter*, puis *Volume*, ou ajoutez l'étiquette depuis *Inventaire*. Pour plus d'informations, consultez link:task-labels-manage.html["Gérer les étiquettes"].
 . Sélectionnez *Add*.
 
+
+.Résultat
+La création des LUN s'exécute en arrière-plan. Une notification confirme le démarrage de la tâche, et le tableau des LUN se rafraîchit automatiquement lorsque les LUN sont créées. En cas d'échec ou de dépassement du délai, une notification vous en informe.

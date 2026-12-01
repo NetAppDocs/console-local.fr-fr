@@ -1,8 +1,8 @@
 ---
 sidebar: sidebar 
 permalink: task-iam-manage-roles.html 
-keywords: fleets, access, resources, user roles, iam, identity and access management, folder, organization, permissions, roles, members, access roles, directory users, AD, Active Directory, directory services 
-summary: 'Gérez les accès des membres de votre organisation Console. Attribuez des rôles pour définir les autorisations. Supprimez les membres lorsqu"ils quittent.' 
+keywords: access governance, least privilege, access review, role maintenance, responsibility changes, member offboarding, member roles, additive permissions, role inheritance, role assignment scope, access role assignment, NetApp Console local deployment 
+summary: 'Gérez l"accès des membres dans le déploiement local de NetApp Console. Attribuez des rôles pour définir les autorisations, modifiez ou supprimez les rôles et supprimez les membres lorsqu"ils quittent l"organisation.' 
 ---
 = Gérer l'accès des membres dans le déploiement local de la NetApp Console
 :hardbreaks:
@@ -14,33 +14,20 @@ summary: 'Gérez les accès des membres de votre organisation Console. Attribuez
 
 
 [role="lead"]
-Dans le déploiement local de NetApp Console, examinez ou modifiez les rôles d'un utilisateur sur plusieurs dossiers ou flottes, par exemple en vérifiant tout ce à quoi un ingénieur de stockage peut accéder, en ajoutant un nouveau rôle dans une autre région ou en supprimant l'accès de cet utilisateur lorsque ses responsabilités changent.
+Veillez à ce que l'accès de chaque membre corresponde à ses responsabilités actuelles en examinant, modifiant ou supprimant les rôles et en supprimant les membres qui partent.
 
 .Rôles d'accès requis
 Super administrateur, administrateur d'organisation ou administrateur de dossier ou de flotte (pour les dossiers et les flottes qu'ils administrent). link:reference-iam-predefined-roles.html["Découvrez les rôles d'accès"].
 
-Vous pouvez consulter et gérer les accès de deux manières, selon vos besoins. Si vous souhaitez consulter les rôles qu’un utilisateur particulier possède sur l’ensemble de la flotte de votre organisation, utilisez la page *Membres*.
-
-Si vous souhaitez confirmer qui peut accéder à une flotte spécifique, consultez plutôt les membres affectés à cette flotte. link:task-iam-users-fleets-assign.html["Gérer les affectations d'accès à la flotte"].
-
-Pour ajouter un nouveau membre, un compte de service ou un utilisateur d'annuaire et lui attribuer son premier rôle, utilisez plutôt la tâche d'intégration. link:task-iam-manage-members-permissions.html["Ajouter des membres et attribuer des rôles"].
+Pour voir qui peut accéder à une flotte plutôt qu'à un seul membre, link:task-iam-users-fleets-assign.html["gérer les affectations d'accès à la flotte"]. Pour ajouter un nouveau membre et lui attribuer le premier rôle, link:task-iam-manage-members-permissions.html["ajouter des membres et attribuer des rôles"].
 
 
 
-[[understand-how-access-is-granted-in-netapp-console]]
-== Comprendre comment l'accès est accordé dans la NetApp Console
-
-NetApp Console utilise le contrôle d'accès basé sur les rôles (RBAC) pour gérer les autorisations des membres. Vous pouvez attribuer des rôles prédéfinis au niveau de l'organisation, du dossier ou de la flotte, selon l'étendue de l'accès dont un membre a besoin.
-
-
-
-[[using-role-inheritance]]
+[[role-scope-and-inheritance-for-member-access]]
 [[role-inheritance]]
-=== Utilisation de l'héritage de rôles
+== Étendue des rôles et héritage pour l'accès des membres
 
-Un rôle que vous attribuez au niveau de l'organisation ou du dossier est hérité par les périmètres enfants situés en dessous, donc modifiez une attribution héritée au niveau du périmètre supérieur où vous l'avez initialement accordée.
-
-link:concept-iam-rbac.html#role-inheritance["Découvrez l'héritage des rôles dans le déploiement local de NetApp Console"].
+Un rôle que vous attribuez au niveau de l'organisation ou du dossier est hérité par les périmètres enfants situés en dessous, donc modifiez une attribution héritée au niveau du périmètre supérieur où vous l'avez initialement accordée. link:concept-iam-rbac.html#role-inheritance["Découvrez l'héritage des rôles dans le déploiement local de NetApp Console"].
 
 
 
@@ -48,96 +35,82 @@ link:concept-iam-rbac.html#role-inheritance["Découvrez l'héritage des rôles d
 [[manage-permissions]]
 == Afficher les rôles attribués à un membre
 
-Confirmez exactement quels rôles un membre détient et à quelle étendue avant d’effectuer une modification. Par exemple, vérifiez si un collègue possède déjà le rôle Storage admin sur la  `Production-EU-West` flotte.
+Vérifiez quels rôles un membre détient et à quelle portée, afin de modifier ou de supprimer l’attribution appropriée.
 
-Si vous possédez le rôle d’administrateur de dossier ou de flotte, la page affiche tous les membres de l’organisation. Cependant, vous ne pouvez consulter et gérer les autorisations que pour les dossiers et les flottes que vous administrez. link:reference-iam-predefined-roles.html["Découvrez les actions d'administration de dossiers ou de flottes dans le déploiement local de la NetApp Console"].
+Si vous possédez le rôle d’administrateur de dossier ou de flotte, la page affiche tous les membres de l’organisation. Cependant, vous ne pouvez consulter et gérer les autorisations que pour les dossiers et les flottes que vous administrez.
 
-. Depuis la page *Membres*, accédez à un membre dans le tableau, sélectionnez image:icon-action.png["Une icône composée de trois points côte à côte"] puis sélectionnez *Voir les détails*.
-. Dans le tableau, développez la ligne correspondante à l'organisation, au dossier ou à la flotte où vous souhaitez afficher le rôle attribué au membre et sélectionnez *Afficher* dans la colonne *Rôle*.
+.Étapes
+. Sélectionnez *Administration > Identité et accès*.
+. Sélectionnez *Members*.
+. Sélectionnez l'un des onglets membres : *Utilisateurs*, *Comptes de service* ou *Groupes fédérés*.
+. Sélectionnez le menu Actions image:icon-action.png["Une icône composée de trois points côte à côte"] à côté du membre, puis sélectionnez *Afficher les détails*.
+. Dans le tableau, développez la ligne correspondant à l'organisation, au dossier ou à la flotte pour laquelle vous souhaitez afficher le rôle attribué au membre, puis sélectionnez *Afficher* dans la colonne *Rôle*.
 
-
-
-
-[[assign-or-modify-member-access]]
-== Attribuer ou modifier l'accès des membres
-
-Vous pouvez modifier les droits d'accès d'un membre en fonction de l'évolution de ses responsabilités. Par exemple, lorsqu'un collègue prend en charge les sauvegardes pour une deuxième région, ajoutez le rôle Backup and Recovery admin à la flotte de cette région sans toucher à ses rôles de stockage existants.
-
-link:task-iam-manage-members-permissions.html#add-members["Apprenez comment ajouter des membres et attribuer des rôles"].
 
 
 
 [[add-an-access-role-to-an-existing-member]]
-=== Ajouter un rôle d'accès à un membre existant
+== Ajouter un rôle d'accès à un membre existant
 
-Attribuez un rôle supplémentaire à un membre au niveau de l'organisation, du dossier ou de la flotte lorsque ses responsabilités s'étendent. Par exemple, attribuez à un Storage admin le rôle de Backup and recovery admin au niveau de l'organisation afin qu'il puisse gérer les tâches de sauvegarde et de restauration sur l'ensemble de la flotte sans perdre ses autorisations de stockage existantes.
+Attribuez à un membre un rôle supplémentaire lorsque ses responsabilités s'étendent afin qu'il puisse travailler dans le nouveau périmètre sans perdre ses autorisations existantes.
 
-Vous pouvez attribuer à un membre un rôle d'accès pour votre organisation, votre dossier ou votre flotte.
-
-Les membres peuvent cumuler plusieurs rôles au sein d'une même flotte et dans différentes flottes. Par exemple, les petites organisations peuvent attribuer tous les rôles d'accès disponibles à un même utilisateur, tandis que les grandes organisations peuvent confier des tâches plus spécialisées à certains utilisateurs. Vous pouvez également attribuer à un utilisateur le rôle d'administrateur de la résilience aux ransomwares au niveau de l'organisation. Dans cet exemple, l'utilisateur pourra effectuer des tâches de résilience aux ransomwares sur toutes les flottes de votre organisation.
-
-Votre stratégie de gestion des rôles d'accès doit être cohérente avec la manière dont vous avez organisé vos ressources NetApp.
+Les membres peuvent cumuler plusieurs rôles au sein d'une même flotte et dans différentes flottes.
 
 .Étapes
 . Sélectionnez *Administration > Identité et accès*.
 . Sélectionnez *Members*.
-. Sélectionnez l'un des onglets membres : *Utilisateurs*, *Utilisateurs de l'annuaire* ou *Comptes de service*.
-. Sélectionnez le menu Actions image:icon-action.png["une icône avec trois points verticaux"] à côté du membre auquel vous souhaitez attribuer un rôle et sélectionnez *Ajouter un rôle*.
-. Pour ajouter un rôle, complétez les étapes dans la boîte de dialogue :
+. Sélectionnez l'un des onglets membres : *Utilisateurs*, *Comptes de service* ou *Groupes fédérés*.
+. Sélectionnez le menu Actions image:icon-action.png["une icône avec trois points verticaux"] à côté du membre auquel vous souhaitez attribuer un rôle, puis sélectionnez *Gérer les rôles*.
+. Dans le panneau *Sélectionner les ressources*, sélectionnez l'organisation, le dossier ou le parc auquel le membre doit avoir accès.
 +
-** *Sélectionnez une organisation, un dossier ou une flotte* : Choisissez le niveau de votre hiérarchie de ressources pour lequel le membre doit disposer d’autorisations.
+** Vous pouvez sélectionner uniquement les dossiers et les flottes pour lesquels vous disposez des autorisations.
+** Lorsque vous sélectionnez l’organisation ou un dossier, le membre obtient les rôles pour tout ce qu’il contient.
+
+
+. Dans le panneau *Sélectionner les rôles*, choisissez un ou plusieurs rôles qui confèrent au membre les autorisations nécessaires sur les ressources sélectionnées. Utilisez *Rechercher par nom de rôle* pour trouver un rôle. link:reference-iam-predefined-roles.html["Découvrez les rôles d'accès"].
+. Sélectionnez *Ajouter un rôle*.
 +
-Si vous sélectionnez l'organisation ou un dossier, le membre aura des autorisations sur tout ce qui se trouve dans l'organisation ou le dossier.
+Les ressources et les rôles apparaissent dans le tableau *Rôles sélectionnés*.
 
-** *Sélectionnez une catégorie* : Choisissez une catégorie de rôle. link:reference-iam-predefined-roles.html["Découvrez les rôles d'accès"^].
-** Sélectionnez un *rôle* : Choisissez un rôle qui confère au membre les autorisations nécessaires pour accéder aux ressources associées à l’organisation, au dossier ou à la flotte que vous avez sélectionnés.
-** *Ajouter un rôle* : Si vous souhaitez donner accès à des dossiers ou des flottes supplémentaires au sein de votre organisation, sélectionnez *Ajouter un rôle*, spécifiez un autre dossier, une autre flotte ou une autre catégorie de rôle, puis sélectionnez une catégorie de rôle et un rôle correspondant.
-
-
-. Sélectionnez *Ajouter de nouveaux rôles*.
+. Facultatif : Pour donner au membre l’accès à davantage de ressources ou à d’autres rôles sur une autre ressource, sélectionnez à nouveau les ressources et les rôles, puis sélectionnez *Ajouter un rôle*.
+. Sélectionnez *Enregistrer*.
 
 
 
 
-[[change-a-members-assigned-role]]
-=== Modifier le rôle attribué à un membre
+[[change-or-remove-a-members-role]]
+== Modifier ou supprimer le rôle d'un membre
 
-Remplacez le rôle actuel d'un membre par un autre lorsque ses responsabilités évoluent. Par exemple, lorsqu'un Storage viewer sur la  `Production-US-East` fleet a besoin du rôle Storage admin à la place.
+Remplacez ou supprimez le rôle d'un membre lorsque ses responsabilités évoluent, afin que ce membre ne conserve que l'accès dont il a besoin.
 
 
-NOTE: Chaque utilisateur doit posséder au moins un rôle. Il est impossible de supprimer tous les rôles d'un utilisateur. Si vous devez supprimer tous les rôles, supprimez l'utilisateur de votre organisation.
+NOTE: Un membre doit conserver au moins un rôle. Pour supprimer tous les accès d'un membre, supprimez-le de votre organisation.
 
 .Étapes
 . Sélectionnez *Administration > Identité et accès*.
 . Sélectionnez *Members*.
-. Sélectionnez l'un des onglets membres : *Utilisateurs*, *Utilisateurs de l'annuaire* ou *Comptes de service*.
-. Depuis la page *Membres*, accédez à un membre dans le tableau, sélectionnez image:icon-action.png["Une icône composée de trois points côte à côte"] puis sélectionnez *Voir les détails*.
-. Dans le tableau, développez la ligne correspondante à l'organisation, au dossier ou à la flotte où vous souhaitez modifier le rôle attribué au membre et sélectionnez *Afficher* dans la colonne *Rôle* pour afficher les rôles attribués à ce membre.
-. Vous pouvez modifier un rôle existant pour un membre ou supprimer un rôle.
-+
-.. Pour modifier le rôle d'un membre, sélectionnez *Modifier* à côté du rôle que vous souhaitez modifier. Vous ne pouvez changer un rôle que pour un rôle appartenant à la même catégorie de rôles. Par exemple, vous pouvez passer d'un rôle de service de données à un autre. Confirmez la modification.
-.. Pour retirer un rôle à un membre, sélectionnez image:icon-delete.png["Une icône qui ressemble à une poubelle"] à côté du rôle pour retirer le rôle correspondant au membre. Une confirmation vous sera demandée.
+. Sélectionnez l'un des onglets membres : *Utilisateurs*, *Comptes de service* ou *Groupes fédérés*.
+. Sélectionnez le menu d’actions image:icon-action.png["Une icône composée de trois points côte à côte"] à côté du membre, puis sélectionnez *Gérer les rôles*.
+. Dans le tableau *Rôles sélectionnés*, sélectionnez l'icône de suppression en regard du rôle que vous souhaitez supprimer.
+. Facultatif : Pour remplacer le rôle par un autre, sélectionnez la ressource, sélectionnez le nouveau rôle, puis sélectionnez *Ajouter un rôle*.
+. Sélectionnez *Enregistrer*.
 
 
 
 
-
-
+[[delete-a-member-from-your-organization]]
 [[remove-a-member-from-your-organization]]
-=== Retirer un membre de votre organisation
+== Supprimer un membre de votre organisation
 
-Supprimez un membre lorsqu'il quitte l'organisation ou change de rôle de manière à ne plus avoir besoin d'accéder à la Console. Par exemple, lorsqu'un prestataire termine sa mission ou qu'un employé est muté dans une équipe extérieure à votre organisation Console.
+Supprimez un membre qui n’a plus besoin d’accès afin que ses rôles soient supprimés et que la liste des membres reste exacte.
 
-[NOTE]
-====
-.Utilisateurs de l'annuaire
-Supprimer un utilisateur de votre annuaire l'empêche de s'authentifier. Vous devez également supprimer l'utilisateur de votre organisation Console afin de garantir l'exactitude de la liste des membres et de supprimer les rôles qui lui ont été attribués lors du déploiement local de Console.
 
-====
+NOTE: Supprimez d'abord un utilisateur d'annuaire du déploiement local de Console, puis supprimez l'utilisateur de votre annuaire. Si vous supprimez d'abord l'utilisateur de votre annuaire, il ne pourra pas se connecter, mais le membre et ses rôles resteront dans le déploiement local de Console.
+
 .Étapes
 . Sélectionnez *Administration > Identité et accès*.
 . Sélectionnez *Members*.
-. Sélectionnez l'un des onglets membres : *Utilisateurs*, *Utilisateurs de l'annuaire* ou *Comptes de service*.
-. Depuis la page *Membres*, accédez à un membre dans le tableau, sélectionnez image:icon-action.png["Une icône composée de trois points côte à côte"] puis sélectionnez *Supprimer l'utilisateur*.
-. Confirmez que vous souhaitez retirer le membre de votre organisation.
+. Sélectionnez l'un des onglets membres : *Utilisateurs*, *Comptes de service* ou *Groupes fédérés*.
+. Sélectionnez le menu Actions image:icon-action.png["Une icône composée de trois points côte à côte"] à côté du membre, puis sélectionnez *Supprimer l'utilisateur*. Pour un groupe fédéré, sélectionnez *Supprimer le groupe fédéré*.
+. Confirmez la suppression.
 

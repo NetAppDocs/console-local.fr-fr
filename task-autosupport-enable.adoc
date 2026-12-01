@@ -1,0 +1,37 @@
+---
+sidebar: sidebar 
+permalink: task-autosupport-enable.html 
+keywords: AutoSupport, storage system health, system logs, alerts, support messages, message schedule, ASUP, netapp console local deployment 
+summary: Configurez AutoSupport dans le déploiement local de NetApp Console pour envoyer les journaux et les alertes du système de stockage au support NetApp, et modifiez la planification des messages. 
+---
+= Configurez AutoSupport
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Configurez AutoSupport dans le déploiement local de NetApp Console pour envoyer automatiquement les journaux et les alertes du système de stockage au support NetApp afin d'assurer une surveillance proactive et la résolution des problèmes.
+
+Vous pouvez également envoyer manuellement des messages AutoSupport si nécessaire. link:task-get-help.html["Découvrez comment envoyer manuellement des fichiers journaux à partager avec le support NetApp"].
+
+
+NOTE: Le déploiement local de Console active automatiquement AutoSupport. Utilisez cette tâche pour consulter la configuration ou modifier les paramètres d'envoi des messages.
+
+.Rôles requis
+Super administrateur ou administrateur des opérations Console. link:reference-iam-console-operations-roles.html["Découvrez les rôles des opérations de Console"].
+
+.Avant de commencer
+* Autorisez la machine virtuelle de déploiement local de Console à atteindre `https://support.netapp.com/put/AsupPut` via HTTPS (TCP 443). link:reference-ports-on-prem.html#required-outbound-url-for-autosupport["Découvrez l'URL sortante requise pour AutoSupport"].
+
+
+.Étapes
+. Sélectionnez *Administration > Console* pour afficher la page des configurations des systèmes.
+. Sélectionnez *Modifier* sur la vignette *AutoSupport messages* pour ouvrir la page de configuration AutoSupport.
+. Vérifiez les paramètres AutoSupport.
+. Pour modifier les paramètres, mettez à jour la case à cocher qui active les messages AutoSupport ou le jour et l’heure de leur envoi.
+. Sélectionnez *Enregistrer* pour enregistrer la configuration AutoSupport.
+

@@ -1,0 +1,6 @@
+= 
+:allow-uri-read: 
+
+
+
+NOTE: Avant d'ajouter des membres, configurez un serveur de messagerie, car le déploiement local de Console envoie les invitations par son intermédiaire. Pour ajouter des utilisateurs ou des groupes d'annuaire, intégrez également votre service d'annuaire. link:task-console-configure-notifications-delivery.html#configure-an-email-server["Apprenez à configurer un serveur de messagerie"]. link:task-iam-active-directory-integrate.html["Découvrez comment intégrer votre service d'annuaire"].

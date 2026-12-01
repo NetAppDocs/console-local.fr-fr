@@ -2,19 +2,20 @@
 :allow-uri-read: 
 
 
+.Étapes
 . Sélectionnez *Administration > Identifiants*.
-. Sélectionnez *Add Credentials* et suivez les étapes de l'assistant.
+. Sélectionnez *Identifiants Cloud*.
+. Sélectionnez *Ajouter des identifiants*.
+. Sélectionnez *Microsoft Azure* et le déploiement local de Console comme emplacement de l’identifiant.
+. Saisissez un nom d’identifiant et les informations suivantes relatives au principal de service :
 +
-.. *Emplacement des identifiants* : Sélectionnez *Microsoft Azure > Agent*.
-.. *Définir les identifiants* : Saisissez les informations relatives au principal de service Microsoft Entra qui accorde les autorisations requises :
-+
-*** ID de l'application (client)
-*** ID de répertoire (tenant)
-*** Secret du client
+** ID de l'application (client)
+** ID de répertoire (tenant)
+** Secret client
 
 
-.. *Abonnement Marketplace* : Associez un abonnement Marketplace à ces identifiants cloud en vous abonnant maintenant ou en sélectionnant un abonnement existant.
-.. *Vérification* : Confirmez les détails concernant les nouveaux identifiants cloud et sélectionnez *Ajouter*.
+. Vérifiez les informations et sélectionnez *Ajouter*.
 
 
-
+.Résultat
+Le déploiement local de Console stocke les identifiants. Il n’affiche pas le secret client après l’ajout des identifiants.

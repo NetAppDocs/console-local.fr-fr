@@ -27,5 +27,5 @@ Le provisionnement automatisé sélectionne généralement l'emplacement le plus
 == Avant de commencer
 
 * Assurez-vous qu'au moins un cluster ONTAP soit détecté dans la flotte cible.
-* Si vous souhaitez obtenir des résultats pilotés par la classe, assurez-vous que la classe de stockage existe et qu'elle est associée à la flotte.
+* Si vous souhaitez des résultats pilotés par les classes, assurez-vous que la classe de stockage existe.
 

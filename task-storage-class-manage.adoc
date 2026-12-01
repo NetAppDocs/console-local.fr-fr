@@ -36,8 +36,8 @@ Lorsqu’un utilisateur (ou un système automatisé) provisionne un volume ou un
 Vous devez disposer du rôle d'administrateur d'organisation, de dossier ou de flotte pour ajouter une classe de stockage.
 
 .Étapes
-. Sélectionnez *Stockage > Gestion*.
-. Sélectionnez *Classes de stockage*.
+. Sélectionnez *Stockage > Classes de stockage*.
+. Sélectionnez *Aperçu*.
 . Sélectionnez *Add*.
 . Sous *Informations de base*, saisissez les informations suivantes :
 +
@@ -58,9 +58,9 @@ Vous devez disposer du rôle d'administrateur d'organisation, de dossier ou de f
 Vous devez disposer du rôle d'administrateur d'organisation, de dossier ou de flotte pour personnaliser une classe de stockage existante.
 
 .Étapes
-. Sélectionnez *Stockage > Gestion*.
-. Sélectionnez *Classes de stockage*.
-. Pour la classe de stockage que vous souhaitez personnaliser, sélectionnez *…*, puis sélectionnez *Dupliquer*.
+. Sélectionnez *Stockage > Classes de stockage*.
+. Sélectionnez *Aperçu*.
+. Pour la classe de stockage que vous souhaitez personnaliser, sélectionnez le menu d’actions image:icon-action.png["Une icône composée de trois points côte à côte"], puis sélectionnez *Dupliquer*.
 . Sous la section *Informations de base*, mettez à jour les éléments suivants selon les besoins :
 +
 ** *Nom de la classe de stockage* : Saisissez un nom unique pour la classe de stockage.
@@ -80,9 +80,9 @@ Vous devez disposer du rôle d'administrateur d'organisation, de dossier ou de f
 Vous devez disposer du rôle d'administrateur de l'organisation, de dossier ou de flotte pour modifier une classe de stockage définie par l'utilisateur.
 
 .Étapes
-. Sélectionnez *Stockage > Gestion*.
-. Sélectionnez *Classes de stockage*.
-. Pour la classe de stockage que vous souhaitez modifier, sélectionnez *…*, puis sélectionnez *Modifier*.
+. Sélectionnez *Stockage > Classes de stockage*.
+. Sélectionnez *Aperçu*.
+. Pour la classe de stockage que vous souhaitez modifier, sélectionnez le menu d’actions image:icon-action.png["Une icône composée de trois points côte à côte"], puis sélectionnez *Modifier*.
 . Sous la section *Informations de base*, modifiez les éléments suivants selon vos besoins :
 +
 ** *Nom de la classe de stockage* : Saisissez un nom unique pour la classe de stockage.
@@ -102,9 +102,9 @@ Vous devez disposer du rôle d'administrateur de l'organisation, de dossier ou d
 Vous devez disposer du rôle d'administrateur de l'organisation, de dossier ou de flotte pour supprimer une classe de stockage définie par l'utilisateur.
 
 .Étapes
-. Sélectionnez *Stockage > Gestion*.
-. Sélectionnez *Classes de stockage*.
-. Pour la classe de stockage que vous souhaitez supprimer, sélectionnez *…*, puis sélectionnez *Supprimer*.
+. Sélectionnez *Stockage > Classes de stockage*.
+. Sélectionnez *Aperçu*.
+. Pour la classe de stockage que vous souhaitez supprimer, sélectionnez le menu d’action image:icon-action.png["Une icône composée de trois points côte à côte"], puis sélectionnez *Supprimer*.
 . Sélectionnez *Delete*.
 +
 Notez que cette action est irréversible. Si vous supprimez une classe de stockage en cours d'utilisation, les volumes ou LUN provisionnés avec cette classe continueront de fonctionner mais ne seront plus associés à la classe supprimée.

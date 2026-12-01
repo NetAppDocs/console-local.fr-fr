@@ -14,7 +14,7 @@ summary: Référence pour les catégories de conformité de sécurité des machi
 
 
 [role="lead"]
-Utilisez cette référence pour examiner les catégories de conformité de sécurité des machines virtuelles de stockage (SVM) affichées dans le déploiement local de la NetApp Console, y compris la valeur recommandée et si chaque catégorie affecte l'état de conformité global.
+Examinez les catégories de conformité de sécurité des SVM (storage VM) affichées dans le déploiement local de NetApp Console, notamment la valeur recommandée et si chaque catégorie a une incidence sur le statut de conformité global.
 
 Ces catégories sont basées sur les contrôles de posture de sécurité ONTAP.
 

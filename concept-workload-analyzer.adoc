@@ -72,5 +72,8 @@ Analyse des capacités:: Visualisez l'évolution de l'espace physique et de l'es
 
 Utilisez le bouton de prévision dans chaque section d'analyse pour étendre la chronologie du graphique au-delà de l'heure actuelle et projeter les valeurs futures en fonction de la tendance observée. Une ligne pointillée distingue les valeurs prévues des données réelles. L'analyseur affiche également un message d'information lorsque la prévision indique qu'un dépassement de seuil est probable, ainsi qu'une estimation du temps restant avant ce dépassement.
 
+
+NOTE: Si vous avez effectué une migration depuis Active IQ Unified Manager, certains graphiques affichent votre historique importé. link:reference-aiqum-metrics-mapping.html["Découvrez quels graphiques affichent l'historique importé et quel historique n'est pas conservé."]
+
 .Informations connexes
 link:task-analyzer-volume-latency-investigate.html["Enquêter sur la latence élevée sur un volume"]. link:task-analyzer-volume-throughput-investigate.html["Étudier la demande de débit élevé sur un volume"]. link:task-analyzer-volume-capacity-investigate.html["Étudier la croissance de la capacité sur un volume"]. link:reference-workload-analyzer-metrics.html["Découvrez les métriques de Workload Analyzer dans le déploiement local de NetApp Console"].

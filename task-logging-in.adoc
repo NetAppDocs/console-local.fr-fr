@@ -16,6 +16,8 @@ summary: Après votre inscription au déploiement local de NetApp Console, vous 
 [role="lead"]
 Vous pouvez vous connecter au déploiement local de NetApp Console après que l’administrateur de votre organisation vous a invité à votre compte utilisateur d’organisation pour le déploiement local de la Console. Pour vous connecter, utilisez l’adresse e-mail associée à votre connexion.
 
+Si vous êtes le premier utilisateur à vous connecter à un nouveau déploiement, vous recevez automatiquement les rôles *Administrateur de l'organisation* et *Administrateur des opérations de la Console*, et aucun autre. link:task-iam-fleet-mgmt-get-started.html#sign-in-for-the-first-time["Découvrez ce que le premier utilisateur peut faire"].
+
 Si vous vous connectez mais ne voyez aucune ressource, contactez l'administrateur de votre organisation. link:task-user-settings.html#contact-admin["Contactez l'administrateur de votre organisation"].
 
 .Étapes

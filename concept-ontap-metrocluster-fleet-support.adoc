@@ -1,0 +1,54 @@
+---
+sidebar: sidebar 
+permalink: concept-ontap-metrocluster-fleet-support.html 
+keywords: metrocluster, mcc, protection relationships, snapmirror, disaster recovery, ontap, netapp console local 
+summary: 'Découvrez comment le déploiement local de NetApp Console détecte les systèmes ONTAP MetroCluster et affiche l"état des relations de protection avec le reste de votre parc.' 
+---
+= Découvrez la prise en charge de ONTAP MetroCluster dans le déploiement local de NetApp Console
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Le déploiement local de NetApp Console détecte les systèmes ONTAP MetroCluster et affiche l'état de santé de leur relation de protection avec le reste de votre parc, de sorte que vous n'avez pas besoin d'un outil distinct pour suivre l'état de MetroCluster.
+
+Utilisez la prise en charge de MetroCluster dans le déploiement local de Console pour :
+
+* Découvrez et ajoutez les systèmes principal et secondaire dans une configuration MetroCluster.
+* Analysez l'état de santé des relations MetroCluster au même titre que les autres relations de protection au sein de votre flotte.
+* Distinguez les relations MetroCluster des autres types de relations de protection ONTAP, tels que la réplication asynchrone SnapMirror et SnapMirror Active Sync.
+
+
+
+NOTE: La création ou la reconfiguration des relations MetroCluster, ainsi que les opérations de basculement ou de prise de contrôle, ne sont pas prises en charge à partir du déploiement local de Console.
+
+
+
+[[detect-metrocluster-relationships]]
+== Détecter les relations MetroCluster
+
+Lorsque vous ajoutez les deux clusters partenaires d'une configuration MetroCluster à la même flotte, le déploiement local de Console détecte la relation et l'affiche. Vous n'avez pas besoin de créer vous-même cette relation.
+
+Dans Canvas, une ligne relie les deux systèmes. Sélectionnez la ligne pour afficher la relation MetroCluster et son état de connexion. Dans la vue tableau, ouvrez la vue des relations du cluster pour voir le système source et le système de destination.
+
+Si les clusters partenaires se trouvent dans des flottes différentes, la section *Connexion* indique que le site homologue n'est pas disponible dans la flotte actuelle.
+
+
+
+[[protection-relationship-types]]
+== Types de relations de protection
+
+ONTAP prend en charge plusieurs types de relations de protection entre les systèmes. Le déploiement local de Console permet de les différencier afin que vous puissiez identifier le type de protection applicable à une relation donnée :
+
+* *MetroCluster* : relation de protection synchrone et bidirectionnelle entre deux clusters ONTAP, généralement utilisée pour une disponibilité continue.
+* *SnapMirror réplication asynchrone* : relation de réplication unidirectionnelle planifiée entre un volume source et un volume de destination.
+* *SnapMirror Active Sync*: Une relation de réplication synchrone qui prend en charge le basculement automatique pour les workloads critiques de l’entreprise.
+
+
+.Informations connexes
+* link:task-add-systems.html["Ajouter des systèmes de stockage au déploiement local de la NetApp Console"]
+
