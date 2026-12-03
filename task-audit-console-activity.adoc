@@ -16,7 +16,7 @@ summary: Recherchez dans les journaux des audits, examinez les requêtes API et 
 [role="lead"]
 Identifiez les personnes qui ont modifié des ressources dans le déploiement local de NetApp Console en recherchant, en retraçant, en téléchargeant et en exportant les journaux des audits afin de prendre en charge les enquêtes sur les incidents et les examens de conformité.
 
-.Rôles requis
+.Rôles d'accès requis
 Super administrateur, administrateur d'organisation, administrateur de dossier ou de flotte, analyste du support des opérations, super visionneur ou visionneur d'organisation. link:reference-iam-predefined-roles.html["Découvrez les rôles d'accès"].
 
 

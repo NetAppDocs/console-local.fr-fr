@@ -21,7 +21,7 @@ Vous pouvez également envoyer manuellement des messages AutoSupport si nécessa
 
 NOTE: Le déploiement local de Console active automatiquement AutoSupport. Utilisez cette tâche pour consulter la configuration ou modifier les paramètres d'envoi des messages.
 
-.Rôles requis
+.Rôles d'accès requis
 Super administrateur ou administrateur des opérations Console. link:reference-iam-console-operations-roles.html["Découvrez les rôles des opérations de Console"].
 
 .Avant de commencer

@@ -26,17 +26,14 @@ Si vous vous connectez mais ne voyez aucune ressource, contactez l'administrateu
 . Selon la méthode d'authentification associée à votre connexion, vous serez invité à saisir vos identifiants.
 +
 ** Un compte NetApp Console utilisant votre adresse e-mail et un mot de passe
-
-
 +
 [NOTE]
 ====
-** Si l'authentification multifacteur est activée : après avoir saisi votre mot de passe, vous serez invité à entrer un code TOTP (depuis votre application d'authentification) ou à utiliser un code de récupération.
-** Si vous vous connectez avec des codes de récupération, utilisez-les dans l'ordre indiqué dans l'interface utilisateur lors de l'invite de saisie du code de récupération.
+*** Si l'authentification multifacteur est activée : après avoir saisi votre mot de passe, vous serez invité à entrer un code TOTP (depuis votre application d'authentification) ou à utiliser un code de récupération.
+*** Si vous vous connectez avec des codes de récupération, utilisez-les dans l'ordre indiqué dans l'interface utilisateur lors de l'invite de saisie du code de récupération.
 
 
 ====
-+
 ** Un compte Active Directory utilisant votre adresse e-mail et votre mot de passe
 
 

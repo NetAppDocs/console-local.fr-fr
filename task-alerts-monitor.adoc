@@ -18,7 +18,7 @@ Surveillez et analysez les alertes dans le déploiement local de NetApp Console 
 
 Consultez les alertes actives dans l’ensemble de votre organisation ou pour une flotte spécifique, hiérarchisez-les par niveau de gravité et zone d’impact, et identifiez les causes profondes afin de résoudre les problèmes avant qu’ils ne s’aggravent. Lorsqu’une alerte inclut *Review and fix*, vous pouvez passer directement de l’investigation à la remédiation.
 
-.Rôle d'accès requis
+.Rôles d'accès requis
 Tous les rôles. Les alertes ne s'affichent que pour les ressources que vous êtes autorisé à consulter. Si une ressource n'apparaît pas dans la liste des ressources disponibles, vous n'êtes pas autorisé à consulter ses alertes. link:reference-iam-predefined-roles.html["Découvrez les rôles d'accès"].
 
 Pour les alertes ONTAP, vous pouvez accéder à des outils tels que System Manager et Workload Analyzer directement depuis la page Alertes pour examiner et résoudre les problèmes.

@@ -32,8 +32,8 @@ Vérifiez que votre type de proxy, votre protocole et votre emplacement d'héber
 
 * Serveurs proxy transparents
 * Serveurs proxy explicites
-* HTTP et HTTPS.
-* Le serveur proxy peut se trouver dans le cloud ou sur votre réseau.
+* HTTP et HTTPS
+* Serveurs proxy dans le cloud ou dans votre réseau
 
 
 
@@ -53,21 +53,18 @@ Acheminez le trafic Internet sortant du déploiement local de Route Console via 
 .. Spécifiez le serveur proxy HTTP et le port.
 .. Téléversez un fichier de certificat au format PEM, si le serveur proxy l'exige.
 .. Spécifiez un nom d'utilisateur et un mot de passe si le serveur requiert une authentification de base.
-
-
 +
 Remarque :
 
 +
-+
-
-+
-** L'utilisateur peut être un utilisateur local ou un utilisateur de domaine.
-** Pour un utilisateur de domaine, vous devez saisir le code ASCII du caractère \ comme suit : nom-de-domaine%92nom-d'utilisateur
+*** L'utilisateur peut être un utilisateur local ou un utilisateur de domaine.
+*** Pour un utilisateur de domaine, vous devez saisir le code ASCII du caractère \ comme suit : nom-de-domaine%92nom-d'utilisateur
 +
 Par exemple : netapp%92proxy
 
-** La Console ne prend pas en charge les mots de passe contenant le caractère @.
+*** Le déploiement local de Console ne prend pas en charge les mots de passe contenant le caractère @.
+
+
 
 
 . Si vous avez sélectionné un proxy transparent comme type de proxy :
