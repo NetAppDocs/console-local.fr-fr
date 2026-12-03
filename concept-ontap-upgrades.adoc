@@ -26,6 +26,7 @@ Utilisez les mises à niveau ONTAP dans le déploiement local de Console pour :
 * Consultez la distribution des versions d'ONTAP et l'état de préparation à la mise à niveau sur l'ensemble des systèmes de votre parc.
 * Identifiez les systèmes exposés à des vulnérabilités connues (CVEs) et combien de systèmes ou de flottes sont affectés.
 * Avant de procéder à la mise à niveau, vérifiez l'état de préparation de chaque système et résolvez les problèmes éventuels.
+* Mettez à niveau un ou plusieurs systèmes à la fois, avec jusqu'à 10 mises à niveau de systèmes en parallèle.
 * Suivez l'état des mises à niveau en cours et consultez l'historique des mises à niveau.
 
 

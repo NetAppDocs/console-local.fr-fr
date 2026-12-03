@@ -188,7 +188,7 @@ Vous pouvez désormais consulter les groupes d’alertes que vous pouvez corrige
 
 ==== Planifier et surveiller les mises à niveau d'ONTAP
 
-Vous pouvez désormais consulter l'état de préparation aux mises à niveau à l'échelle du parc, l'exposition aux CVE et la répartition des versions d'ONTAP depuis le tableau de bord des mises à niveau, et planifier des mises à niveau sur des systèmes individuels grâce à des vérifications automatisées avant et après la mise à niveau. Suivez les mises à niveau en cours et consultez l'historique des mises à niveau de votre parc. Les mises à niveau ONTAP sont une préversion technologique dans le déploiement local de NetApp Console. https://docs.netapp.com/us-en/console-local/concept-ontap-upgrades.html["Découvrez les mises à niveau d'ONTAP"^] et https://docs.netapp.com/us-en/console-local/task-ontap-upgrades-monitor.html["En savoir plus sur la surveillance des mises à niveau"^].
+Vous pouvez désormais consulter, depuis le tableau de bord des mises à niveau, l’état de préparation à la mise à niveau à l’échelle du parc, l’exposition aux CVE et la répartition des versions d’ONTAP, et planifier des mises à niveau pour jusqu’à 10 systèmes en parallèle, avec des vérifications préalables et postérieures automatisées. Suivez les mises à niveau en cours et consultez l’historique des mises à niveau à l’échelle de votre parc. Les mises à niveau d’ONTAP sont une préversion technologique dans le déploiement local de NetApp Console https://docs.netapp.com/us-en/console-local/concept-ontap-upgrades.html["Découvrez les mises à niveau d'ONTAP"^] et https://docs.netapp.com/us-en/console-local/task-ontap-upgrades-monitor.html["En savoir plus sur la surveillance des mises à niveau"^].
 
 
 

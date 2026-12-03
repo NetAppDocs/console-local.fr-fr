@@ -76,26 +76,26 @@ Sélectionnez un nom de système dans le tableau de préparation pour examiner p
 
 
 
-[[upgrade-a-single-system]]
-== Mettre à niveau un seul système
+[[upgrade-one-or-more-systems]]
+== Mettre à niveau un ou plusieurs systèmes
 
-Mettez à niveau un seul système directement depuis l'onglet Readiness.
+Mettez à niveau un ou plusieurs systèmes directement depuis l'onglet Readiness. Vous pouvez exécuter jusqu'à 10 mises à niveau de système en parallèle.
 
 .Étapes
 . Sélectionnez *Stockage > Flottes*.
 . Sélectionnez *Mises à niveau > Inventaire ONTAP*.
 . Sélectionnez l'onglet *Readiness*.
-. Pour le système que vous souhaitez mettre à niveau, sélectionnez la *version cible* que vous souhaitez utiliser. La version recommandée est sélectionnée par défaut.
+. Pour chaque système que vous souhaitez mettre à niveau, sélectionnez la *version cible* que vous souhaitez utiliser. La version recommandée est sélectionnée par défaut.
 +
 
 TIP: Sélectionnez *Afficher les avantages* pour comparer plus en détail les options de version cible. Le panneau affiche un résumé des points forts de chaque version et un onglet *Impact des vulnérabilités* indiquant les risques que chaque version corrige, ainsi qu’un bouton *Planifier la mise à niveau* qui vous permet de choisir une version et de commencer la planification depuis ce même panneau.
 
-. Cochez la case correspondant au système.
+. Cochez la case correspondant à chaque système que vous souhaitez mettre à niveau.
 . Sélectionnez *Plan upgrade*.
-. Le déploiement local de Console exécute une validation préliminaire par rapport à la version cible sélectionnée et ouvre un panneau affichant les résultats.
+. Le déploiement local de Console exécute une validation préalable pour les systèmes sélectionnés et ouvre un panneau avec les résultats.
 +
 ** Si aucun problème n'est détecté, sélectionnez *Mettre à niveau*.
-** S'il y a des avertissements, examinez chaque avertissement, les nœuds concernés et la zone d'impact, puis sélectionnez *Mettre à niveau avec les avertissements* pour continuer, ou *Fermer* pour annuler et d'abord résoudre les avertissements.
+** Si des avertissements sont détectés, examinez chaque avertissement, son système, ses nœuds affectés et sa zone d'impact, puis sélectionnez *Mise à niveau avec avertissements* pour continuer, ou *Fermer* pour annuler et résoudre d'abord les avertissements.
 +
 
 NOTE: Les systèmes bloqués ne peuvent pas être sélectionnés pour une mise à niveau, donc la validation préalable ne signale que des avertissements, et non des blocages, à cette étape. Résolvez les blocages d'un système avant qu'il ne puisse être sélectionné. <<review-upgrade-readiness,En savoir plus>>.
@@ -103,8 +103,16 @@ NOTE: Les systèmes bloqués ne peuvent pas être sélectionnés pour une mise �
 
 
 . Sur la page *Télécharger une image*, vous pouvez éventuellement modifier le *Nom de la mise à niveau* par défaut.
-. Sous *ONTAP images*, indiquez une URL d’image auto-hébergée pour la version cible du système. Si la source de l’image nécessite une authentification, activez *Image source authentication* et fournissez les informations d’identification.
-. Sélectionnez *Suivant*.
++
+
+NOTE: Vous devez confirmer la réplication, SnapMirror, et les dépendances de l’application avant la mise à niveau.
+
+. Sous *ONTAP images*, indiquez une URL d’image ONTAP auto-hébergée pour chaque système. L’URL doit être un fichier .tgz. Si la source de l’image nécessite une authentification, activez *Image source authentication* et fournissez les informations d’identification.
++
+
+NOTE: Les images existantes portant le même nom seront écrasées lors de la mise à niveau. Si vous mettez à niveau plusieurs systèmes et qu'une source d'image requiert des informations d'identification différentes, effectuez une mise à niveau distincte pour ces systèmes.
+
+. Sélectionnez *Suivant* pour passer à l’étape *Révision*.
 
 
 Pour suivre la progression de la mise à niveau, rendez-vous dans l'onglet *Mise à niveau en cours*. <<monitor-upgrades-in-progress,Apprenez comment suivre les mises à niveau en cours>>.

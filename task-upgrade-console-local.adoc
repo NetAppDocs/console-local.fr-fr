@@ -54,7 +54,7 @@ NOTE: Vous avez défini le mot de passe de maintenance lors du déploiement de l
 Téléchargez l'ISO de mise à niveau afin que la console de maintenance puisse vérifier et appliquer la nouvelle version.
 
 .Étapes
-. Téléchargez l’ISO de déploiement local de Console à partir du https://mysupport.netapp.com/site/products/all/details/cloud-manager/downloads-tab["Site de support NetApp"^].
+. Téléchargez l’ISO de déploiement local de Console à partir du https://mysupport.netapp.com/site/products/all/details/ncl/downloads-tab["Site de support NetApp"^].
 
 
 
