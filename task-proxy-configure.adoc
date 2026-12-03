@@ -1,8 +1,8 @@
 ---
 sidebar: sidebar 
 permalink: task-proxy-configure.html 
-keywords: proxy, proxy server, proxy, internet, HTTP, http, https, console local, local deployment, transparent proxy, explicit proxy, proxy certificate 
-summary: Configurez un serveur proxy explicite ou transparent pour le déploiement local de NetApp Console afin d’acheminer le trafic Internet sortant via un proxy. 
+keywords: proxy, proxy server, internet, HTTP, HTTPS, console local, local deployment, transparent proxy, explicit proxy, proxy certificate, AutoSupport, endpoints 
+summary: Configurez un serveur proxy explicite ou transparent pour le déploiement local de NetApp Console afin d’acheminer le trafic Internet sortant, y compris AutoSupport, via un proxy. 
 ---
 = Configurez le déploiement local de NetApp Console pour utiliser un serveur proxy
 :hardbreaks:
@@ -19,6 +19,10 @@ Configurez un serveur proxy explicite ou transparent pour le déploiement local 
 .Rôles d'accès requis
 Super administrateur, administrateur de l'organisation ou administrateur des opérations de Console link:reference-iam-console-operations-roles.html["Découvrez les rôles des opérations de Console"].
 
+.Avant de commencer
+* Configurez votre proxy pour autoriser le trafic du déploiement local de Console vers les points de terminaison dont il a besoin, tels que  `https://support.netapp.com` et  `https://mysupport.netapp.com` pour AutoSupport. link:reference-ports-on-prem.html#required-outbound-access["Découvrez les accès sortants requis"].
+
+
 
 
 [[supported-proxy-configurations]]
@@ -34,8 +38,8 @@ Vérifiez que votre type de proxy, votre protocole et votre emplacement d'héber
 
 
 
-[[enable-an-explicit-proxy-for-netapp-console-local-deployment]]
-== Activer un proxy explicite pour le déploiement local de NetApp Console
+[[configure-an-explicit-or-transparent-proxy-for-netapp-console-local-deployment]]
+== Configurez un proxy explicite ou transparent pour le déploiement local de NetApp Console
 
 Acheminez le trafic Internet sortant du déploiement local de Route Console via le proxy de votre organisation afin de respecter les politiques réseau exigeant un accès via un proxy.
 

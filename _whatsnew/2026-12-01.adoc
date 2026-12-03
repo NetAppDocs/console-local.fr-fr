@@ -7,7 +7,13 @@
 [[administration-features]]
 === Fonctionnalités d'administration
 
-Les fonctionnalités d’administration vous aident à configurer, sécuriser et maintenir le déploiement local de NetApp Console, y compris l’accès, les connexions réseau, l’audit, les données de support, la migration et la VM. Avant la mise à niveau, examinez la modification du port entrant, car les connexions sur les ports bloqués cessent de fonctionner.
+Les fonctionnalités d’administration vous aident à configurer, sécuriser et maintenir le déploiement local de NetApp Console, y compris l’accès, les connexions réseau, l’audit, les données de support, la migration et la VM.
+
+
+
+==== Déplacez les connexions hors des ports entrants bloqués avant la mise à niveau
+
+La version 5.1.0 bloque tout le trafic entrant vers le déploiement local de NetApp Console, à l’exception des ports TCP 22, 443 et 6443. Les intégrations et les processus de gestion qui utilisent d’autres ports, comme l’accès à l’interface web sur le port TCP 9083, cessent de fonctionner après l’installation ou la mise à niveau, sans que la mise à niveau ne vous avertisse. Avant la mise à niveau, déplacez-les vers un port autorisé, tel que HTTPS sur le port 443. Le fait de ne laisser ouverts que les ports strictement nécessaires améliore considérablement votre posture de sécurité. https://docs.netapp.com/us-en/console-local/reference-ports-on-prem.html["Découvrez les ports réseau pour le déploiement local de NetApp Console"^].
 
 
 
@@ -74,12 +80,6 @@ Vous pouvez désormais exporter les journaux d'audit du déploiement local de Ne
 ==== Activer AutoSupport et envoyer les journaux à NetApp Support
 
 AutoSupport est désormais disponible et activé par défaut. Vous pouvez l’activer ou le désactiver et choisir le jour de la semaine et l’heure auxquels les journaux sont envoyés à NetApp Support. Vous pouvez également envoyer un message AutoSupport à la demande https://docs.netapp.com/us-en/console-local/task-autosupport-enable.html["Découvrez la configuration de AutoSupport"^].
-
-
-
-==== Déplacez les connexions hors des ports entrants bloqués avant la mise à niveau
-
-La version 5.1.0 bloque tout le trafic entrant vers le déploiement local de NetApp Console, sauf sur les ports TCP 22, 443 et 6443. Les intégrations qui utilisent d'autres ports, comme le port TCP 9083 pour l'interface Web, cessent de fonctionner après l'installation ou la mise à niveau. Déplacez-les donc vers un port autorisé, comme le port HTTPS 443, avant la mise à niveau. Le fait de ne laisser ouverts que les ports strictement nécessaires améliore considérablement votre niveau de sécurité https://docs.netapp.com/us-en/console-local/reference-ports-on-prem.html["Découvrez les ports réseau pour le déploiement local de NetApp Console"^].
 
 
 
