@@ -81,7 +81,7 @@ Si le test échoue, revérifiez les paramètres que vous avez saisis et vérifie
 [[configure-a-webhook]]
 == Configurer un webhook
 
-Configurez des webhooks pour envoyer des notifications depuis le déploiement local de la Console vers d'autres outils ou services. Vous pouvez configurer plusieurs webhooks, chacun pointant vers un point de terminaison différent. Par exemple, un pour un SIEM et un autre pour un service de notification d'astreinte.
+Configurez des webhooks pour envoyer des notifications depuis le déploiement local de Console vers d'autres outils ou services. Vous pouvez configurer plusieurs webhooks, chacun pointant vers un point de terminaison différent. Par exemple, vous pouvez en configurer un pour un SIEM et un autre pour un service d'alerte d'astreinte.
 
 Les webhooks peuvent également recevoir des journaux des audits. link:task-audit-console-activity.html#export-audit-logs-to-external-applications["Découvrez comment exporter les journaux d'audit vers un webhook"].
 
@@ -104,7 +104,7 @@ Vérifiez que le déploiement local de la Console peut atteindre l'application d
 ** Un nom descriptif pour le webhook.
 ** *Description* : à quoi sert le webhook, par exemple pour le routage des notifications ou le routage du journal des audits.
 ** L'URL du point de terminaison fournie par l'application réceptrice.
-** méthode HTTP
+** La méthode HTTP à utiliser.
 ** Facultatif : un certificat auto-signé au format PEM.
 ** Tous les en-têtes ou secrets requis (paramètres d'authentification).
 ** Format à utiliser pour l'envoi du webhook. Les formats JSON et OTEL (OpenTelemetry) sont pris en charge.

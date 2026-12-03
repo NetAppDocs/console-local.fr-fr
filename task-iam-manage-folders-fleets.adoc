@@ -26,10 +26,10 @@ NetApp Console le déploiement local crée une flotte par défaut lors de la cr�
 [[using-folders-and-fleets-to-organize-resources]]
 == Utilisation de dossiers et de flottes pour organiser les ressources
 
-Les dossiers et les flottes sont les deux éléments fondamentaux qui vous permettent d'organiser votre organisation selon le mode de fonctionnement réel de vos équipes. Par exemple, un dossier par région avec une flotte de production et une flotte de développement à l'intérieur de chacun.
+Les dossiers et les flottes sont les deux éléments fondamentaux que vous utilisez pour structurer votre organisation de manière à refléter le fonctionnement réel de vos équipes. Par exemple, vous pouvez créer un dossier par région, avec dans chacun une flotte de production et une flotte de développement.
 
 * Les dossiers regroupent les flottes apparentées et prennent en charge l'administration déléguée et l'héritage des rôles.
-* Les flottes sont l’endroit où vous associez des ressources à la gestion et où vous accordez aux utilisateurs un accès opérationnel.
+* Les flottes permettent d'associer des ressources pour la gestion et d'accorder aux utilisateurs un accès opérationnel.
 
 
 Vous pouvez créer des dossiers et des flottes en premier, puis ajouter des ressources et des accès membres ultérieurement. Cela vous permet de planifier votre hiérarchie de ressources avant d’ajouter des utilisateurs et des ressources dans le déploiement local de NetApp Console. Si votre structure est déjà définie, vous pouvez ajouter des ressources et attribuer des accès lors de la création de la flotte. Vous pouvez mettre à jour les flottes à tout moment.

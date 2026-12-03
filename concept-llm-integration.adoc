@@ -30,10 +30,10 @@ Le déploiement local sur console envoie les requêtes LLM uniquement au point d
 
 Lorsque vous activez l'intégration LLM, le déploiement local de la Console offre ces fonctionnalités via l'assistant de la Console :
 
-* *Provisionnement du stockage* Décrivez les exigences du workload en langage clair. Le déploiement local de Console recommande un plan à partir de vos classes de stockage. Vous choisissez de vérifier le volume avant sa création ou de laisser la modification s'exécuter.
-* *Métriques et analyses* Posez des questions sur la capacité de stockage, les performances et d'autres métriques prises en charge pour votre parc actuel. Cette fonctionnalité est en lecture seule.
-* *Gestion ONTAP* Demandez à l’assistant de consulter ou d’effectuer les opérations de gestion prises en charge sur les systèmes ONTAP enregistrés.
-* *Recherche et assistance* Posez vos questions sur votre environnement de stockage ou l'administration ONTAP. Le déploiement local de la NetApp Console fournit des réponses contextuelles issues de la documentation et de l'état actuel de votre parc.
+* *Provisionnement du stockage* : Décrivez les exigences du workload en langage clair. Le déploiement local de Console recommande un plan basé sur vos classes de stockage. Vous choisissez de vérifier le volume avant sa création ou de laisser la modification s’exécuter.
+* *Métriques et analyses* : Posez des questions sur la capacité de stockage, les performances et d’autres métriques prises en charge dans l’état actuel de votre parc. Cette fonctionnalité est en lecture seule.
+* *Gestion ONTAP* : demandez à l’assistant de consulter ou d’effectuer les opérations de gestion prises en charge sur les systèmes ONTAP enregistrés.
+* *Recherche et assistance* : posez des questions sur votre environnement de stockage ou sur l’administration d’ONTAP. Le déploiement local de Console renvoie des réponses contextuelles issues de la documentation et de l’état actuel de votre parc.
 
 
 

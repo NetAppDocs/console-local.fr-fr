@@ -160,7 +160,7 @@ Ces alertes signalent une configuration de disque, de batterie, de pool ou d'hô
 | Micrologiciel du disque non vérifié | Avertissement | Firmware de disque d’une révision antérieure détecté 
 
 
-| Technologie Flash non prise en charge | Primordial | La technologie Flash du disque n'est pas prise en charge sur ce système. Par exemple, un disque NVMe QLC dans un système qui ne prend pas en charge les disques QLC, ou un disque non-QLC dans un système qui requiert des disques QLC. 
+| Technologie Flash non prise en charge | Primordial | La technologie Flash du disque n'est pas prise en charge sur ce système. Par exemple, cette alerte s'affiche pour un disque NVMe QLC dans un système qui ne prend pas en charge les disques QLC, ou pour un disque non QLC dans un système qui requiert des disques QLC. 
 
 
 | Alignement incompatible pour le disque d'émulation | Primordial | Alignement incompatible pour le disque d'émulation 

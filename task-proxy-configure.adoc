@@ -81,7 +81,7 @@ Par exemple : netapp%92proxy
 
 Maintenez l’accès à Internet du déploiement local de Console et la transmission de AutoSupport lorsque les paramètres du proxy changent en mettant à jour la configuration pour qu’elle corresponde à votre réseau.
 
-Si la configuration du proxy de votre réseau change, votre déploiement local Console risque de perdre l’accès à internet et de ne plus pouvoir envoyer des messages AutoSupport. Par exemple, si quelqu’un modifie le mot de passe du serveur proxy ou met à jour le certificat.
+Si la configuration du proxy de votre réseau change, votre déploiement local de Console risque de perdre l'accès à Internet et de ne plus pouvoir envoyer de messages AutoSupport. Par exemple, quelqu'un pourrait modifier le mot de passe du serveur proxy ou mettre à jour le certificat.
 
 .Étapes
 . Sélectionnez *Administration > Console*.
