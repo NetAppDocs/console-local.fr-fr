@@ -216,7 +216,7 @@ image:screenshot-alerts-analyze.png["Consultez les détails de l'alerte et accé
 Exportez la liste des alertes dans le déploiement local de la NetApp Console vers un fichier CSV pour une analyse ou un reporting hors ligne. L’export reflète le périmètre actuel (organisation ou flotte), le texte de recherche et les filtres.
 
 .Étapes
-. Sélectionnez *Santé > Alertes*, puis sélectionnez l’onglet *Alertes*.
+. Sélectionnez *Santé > Alertes > Vue d'ensemble*, puis sélectionnez l'onglet *Alertes*.
 . Définissez la portée (organisation ou flotte) et appliquez tous les filtres ou le texte de recherche que vous souhaitez inclure dans l’export.
 . Sélectionnez l'icône de téléchargement pour exporter la liste des alertes vers un fichier CSV.
 

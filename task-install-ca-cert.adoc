@@ -29,8 +29,8 @@ Vous pouvez générer une demande de signature de certificat (CSR) dans la Conso
 Lorsque vous générez une demande de signature de certificat (CSR) dans la Console, celle-ci stocke la paire de clés sur le déploiement local de la Console et récupère la clé privée lorsque vous installez le certificat.
 
 .Étapes
-. Sélectionnez *Administration > Console*.
-. Sur la page *Configuration*, sélectionnez *Modifier* dans la vignette *Certificat*.
+. Sélectionnez *Administration > Console > Configuration*.
+. Sur la page *Configurations système*, sélectionnez *Configurer* sur la vignette *Certificat de sécurité*.
 . Sur la page *Configurer le certificat de sécurité*, saisissez le nom de l'hôte ou le DNS de l'hôte de déploiement local de Console (son nom commun), puis sélectionnez *Générer le CSR*.
 +
 La Console affiche une demande de signature de certificat.
@@ -51,8 +51,8 @@ Assurez-vous que le certificat que vous installez est au format X.509 encodé en
 Si vous avez généré la CSR en dehors de la Console, fournissez le certificat et la clé privée stockée en externe lors de son installation.
 
 .Étapes
-. Sélectionnez *Administration > Console*.
-. Sur la page *Configuration*, sélectionnez *Modifier* dans la vignette *Certificat*.
+. Sélectionnez *Administration > Console > Configuration*.
+. Sur la page *Configurations système*, sélectionnez *Configurer* sur la vignette *Certificat de sécurité*.
 . Sur la page *Configurer le certificat de sécurité*, sélectionnez *Installer le certificat signé par l'autorité de certification*.
 +
 Assurez-vous que le certificat que vous installez est au format X.509 encodé en Base-64 avec Privacy Enhanced Mail (PEM).
@@ -68,8 +68,8 @@ Assurez-vous que le certificat que vous installez est au format X.509 encodé en
 Renouvelez le certificat avant son expiration afin d'éviter un avertissement lorsque les utilisateurs accèdent au déploiement local de NetApp Console.
 
 .Étapes
-. Sélectionnez *Administration > Console*.
-. Sur la page *Configuration*, sélectionnez *Modifier* dans la vignette *Certificat*.
+. Sélectionnez *Administration > Console > Configuration*.
+. Sur la page *Configurations système*, sélectionnez *Configurer* sur la vignette *Certificat de sécurité*.
 +
 Détails concernant l'affichage du certificat, y compris la date d'expiration.
 
@@ -84,8 +84,8 @@ Détails concernant l'affichage du certificat, y compris la date d'expiration.
 Vous pouvez consulter les détails du certificat signé par l'autorité de certification pour vérifier la date d'expiration et d'autres informations pertinentes.
 
 .Étapes
-. Sélectionnez *Administration > Console*.
-. Sur la page *Configuration*, sélectionnez *Affichage* dans la vignette *Certificat*.
+. Sélectionnez *Administration > Console > Configuration*.
+. Sur la page *Configurations système*, sélectionnez *Afficher le certificat* dans la vignette *Certificat de sécurité*.
 +
 Détails concernant l'affichage du certificat, y compris la date d'expiration.
 

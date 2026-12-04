@@ -44,13 +44,12 @@ Vérifiez que votre type de proxy, votre protocole et votre emplacement d'héber
 Acheminez le trafic Internet sortant du déploiement local de Route Console via le proxy de votre organisation afin de respecter les politiques réseau exigeant un accès via un proxy.
 
 .Étapes
-. Sélectionnez *Administration > Console*.
-. Sur la page *Configurations système*, sélectionnez *Modifier* dans la vignette *Proxy*.
+. Sélectionnez *Administration > Console > Configuration*.
+. Sur la page *Configurations système*, sélectionnez *Configurer* sur la vignette *Proxy*.
 . Sélectionnez un type de proxy. Vous pouvez choisir entre explicite et transparent. Le type choisi détermine les étapes de configuration suivantes.
 . Si vous avez sélectionné un proxy explicite comme type de proxy :
 +
-.. Sélectionnez *Activer le proxy*.
-.. Spécifiez le serveur proxy HTTP et le port.
+.. Spécifiez le proxy réseau et le port.
 .. Téléversez un fichier de certificat au format PEM, si le serveur proxy l'exige.
 .. Spécifiez un nom d'utilisateur et un mot de passe si le serveur requiert une authentification de base.
 +
@@ -72,7 +71,7 @@ Par exemple : netapp%92proxy
 .. Téléversez un fichier de certificat au format PEM pour le serveur proxy transparent.
 
 
-. Sélectionnez *Enregistrer*.
+. Sélectionnez *Configurer*.
 
 
 
@@ -85,8 +84,8 @@ Maintenez l’accès à Internet du déploiement local de Console et la transmis
 Si la configuration du proxy de votre réseau change, votre déploiement local de Console risque de perdre l'accès à Internet et de ne plus pouvoir envoyer de messages AutoSupport. Par exemple, quelqu'un pourrait modifier le mot de passe du serveur proxy ou mettre à jour le certificat.
 
 .Étapes
-. Sélectionnez *Administration > Console*.
-. Sur la page *Configurations système*, sélectionnez *Modifier* dans la vignette *Proxy*.
-. Mettez à jour le type de proxy, l'adresse du serveur, le port ou les informations d'authentification selon vos besoins.
+. Sélectionnez *Administration > Console > Configuration*.
+. Sur la page *Configurations système*, sélectionnez *Modifier* sur la vignette *Proxy*.
+. Mettez à jour le type de proxy, le proxy réseau, le port ou les informations d'authentification selon vos besoins.
 . Sélectionnez *Enregistrer* pour appliquer les modifications.
 

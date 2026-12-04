@@ -23,14 +23,14 @@ L'inventaire est avant tout un espace de travail d'information et de diagnostic.
 [[access-inventory]]
 == Accès à l'inventaire
 
-Vous pouvez accéder à l'*Inventaire* depuis plusieurs zones du déploiement local de NetApp Console, notamment :
+Pour ouvrir *Inventaire*, sélectionnez *Stockage > Flottes > Inventaire*. Utilisez le filtre *Flotte* pour afficher une flotte ou toutes les flottes.
+
+Vous pouvez également ouvrir *Inventaire* depuis plusieurs autres zones du déploiement local de Console, notamment :
 
 * La page d'accueil
 * Pages de présentation de la flotte
 * Fiches de santé de la flotte et vues d'inventaire associées
 
-
-Selon l'endroit où vous saisissez *Inventaire*, la portée affichée peut être au niveau de l'organisation ou au niveau de la flotte.
 
 
 
